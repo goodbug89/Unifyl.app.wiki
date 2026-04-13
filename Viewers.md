@@ -1,6 +1,16 @@
-# Viewers
+# Viewers — Press F3 for Instant Preview
 
-Unifyl includes 10 built-in viewers for previewing and inspecting files without leaving the file manager. Every viewer opens as an independent, resizable window through the **ViewerWindowManager** system, supporting multiple simultaneous instances.
+> **One key. Any file.** Press `F3` on any file and the right viewer opens automatically — in its own resizable, independent window. No plugins. No configuration. It just works.
+
+Unifyl includes **10 built-in viewers** for previewing and inspecting files without leaving the file manager. Every viewer opens as an independent, resizable window through the **ViewerWindowManager** system, supporting multiple simultaneous instances.
+
+| PDF Viewer | Code Viewer (JavaScript) |
+|---|---|
+| ![PDF Viewer](images/viewer-pdf.png) | ![Code Viewer](images/viewer-code-js.png) |
+
+| Image Viewer | Code Viewer (Swift) |
+|---|---|
+| ![Image Viewer](images/viewer-image.png) | ![Code Viewer Swift](images/viewer-code-swift.png) |
 
 ![Hex Editor](images/hex-editor.png)
 
