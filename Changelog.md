@@ -4,6 +4,49 @@ All notable changes to Unifyl are documented in this file.
 
 ---
 
+## v1.0.0 — Post-Launch Fixes (2026-04-14)
+
+### Security
+- Feature gates added to all 47+ Command Palette Pro commands
+- Feature gates added to 9 right-click context menu Pro actions
+- Feature gates added to Ctrl+S, Ctrl+H, Ctrl+P keyboard shortcuts
+- Developer menu Git Panel, Git History, Log Viewer properly gated
+- Trial timestamp moved from UserDefaults to Keychain (tamper-resistant)
+- Trial expired ratchet prevents clock manipulation bypass
+
+### Stability
+- AdvancedSearch: file enumeration moved to Task.detached (no UI freeze)
+- FolderHeatmap: file limit applied during enumeration (memory fix)
+- SmartFolder: async file attribute loading
+- ThumbnailGrid: LRU cache + async image loading
+- FileMonitor: weak wrapper prevents use-after-free crash
+- LogViewer: cancel DispatchSource before closing FileHandle
+- IncrementalBackup: atomic file replacement
+- DockerExplorer: 1-second debounce on edit sync
+
+### UX
+- Delete confirmation dialogs for AdvancedSearch and Connections
+- File operation error handling (copy/move/delete report failures)
+- Paste and batchRename now register undo history
+- Cursor position preserved per tab
+- NotificationCenter observers registered once
+- Duplicate PRO badge removed from Command Palette
+- Smart Folder X button properly exits mode
+- Ctrl+S adds file to cart + opens Smart Folder panel
+- Docker Explorer opens as independent window
+- Git History, Port Viewer, Process Map as independent windows
+- Menu items disabled when no files selected
+- About view links point to correct URLs
+- Check for Updates uses shared Sparkle instance
+- Writing Tools and AutoFill removed from Edit menu
+- System window tabs disabled
+
+### Landing Page
+- Cloud provider claims updated (removed unimplemented OAuth providers)
+- Shortcut count corrected (110+)
+
+---
+
 ## v1.0.0 — Initial Release
 
 **Release Date:** 2026-04-13

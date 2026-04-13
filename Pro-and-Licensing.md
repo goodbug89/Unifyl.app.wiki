@@ -119,6 +119,10 @@ New users receive a **3-day free trial** of all Pro features:
 - An upgrade nudge banner appears as the trial nears expiration
 - After the trial expires, Pro features show a feature-locked overlay
 
+**Trial storage:** The trial start timestamp is stored in the **macOS Keychain** (not UserDefaults), making it tamper-resistant. Users cannot reset the trial by deleting preferences.
+
+**Expired ratchet:** Once the trial expires, a permanent `trialExpired` flag is written to the Keychain. Even if the system clock is set backwards, the expired flag prevents re-activation of the trial. This ratchet mechanism ensures the 3-day trial cannot be extended through clock manipulation.
+
 The `UpgradeSheet` and `UpgradeNudgeBanner` views handle trial-related UI prompts.
 
 ---
@@ -276,6 +280,20 @@ Every feature in Unifyl is declared in the `Feature` enum with its required tier
 The `FeatureGateManager` checks `Feature.requiredTier` against `AppTier.current`:
 - If the user's tier meets or exceeds the required tier, the feature is accessible
 - Otherwise, a `FeatureLockedOverlay` is displayed over the feature's view, with an upgrade prompt
+
+### Gated Entry Points
+
+Feature gates are enforced at **all** entry points into Pro features:
+
+| Entry Point | Coverage |
+|-------------|----------|
+| **Menu bar** | All 9 menus gate Pro items before executing actions |
+| **Command Palette** | 47+ Pro commands show upgrade prompt instead of executing |
+| **Right-click context menu** | 9 Pro actions (Multi Rename, Smart Folder, Compress, etc.) are gated |
+| **Keyboard shortcuts** | Ctrl+S (Smart Folder), Ctrl+H (Hex Editor), Ctrl+P (Process Map) check tier |
+| **Developer menu** | Git Panel, Git History, Log Viewer require Pro |
+
+This ensures there is no ungated path to any Pro feature, regardless of how the user attempts to access it.
 
 ---
 
