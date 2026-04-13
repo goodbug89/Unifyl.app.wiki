@@ -107,8 +107,7 @@ Unifyl Basic may request the following permissions:
 | Edition | Price | Key Features |
 |---------|-------|--------------|
 | **Free** | $0 | Single/dual pane, basic search, FTP/SFTP, 2 cloud services, ZIP archives |
-| **Pro** | $49.99 (one-time) | All features including AI, all cloud/protocols, multi-rename, compare/sync, advanced search |
-| **Team** | $29.99/user/year | Pro + team management, SSO, MDM support |
+| **Pro** | $39.99 (one-time) | All features including AI, all cloud/protocols, multi-rename, compare/sync, advanced search. Up to 3 devices per license. |
 
 ---
 

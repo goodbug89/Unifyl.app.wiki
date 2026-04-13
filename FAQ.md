@@ -104,9 +104,9 @@ These can be customized in Settings > Key Bindings.
 
 **A:** Contact support through the LemonSqueezy order page for educational and non-profit pricing inquiries.
 
-### Q: Is there a Team/Enterprise plan?
+### Q: How many devices can I use Pro on?
 
-**A:** Yes. The Team plan is $29.99 per user per year and includes Pro features plus team management, SSO, MDM configuration, audit logging, and policy engine.
+**A:** Up to **3 Macs** per license. You can deactivate a device from Settings to free up a slot for a new machine.
 
 ---
 
