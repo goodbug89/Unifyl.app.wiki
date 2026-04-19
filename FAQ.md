@@ -164,6 +164,22 @@ These can be customized in Settings > Key Bindings.
 
 **A:** Yes. Active file operations appear in the Operation Queue bar at the bottom. Click the pause button to pause, and the resume button to continue. You can also set speed limits.
 
+### Q: How do I extract a password-protected zip?
+
+**A:** Just extract it normally (F8, right-click → Extract, or navigate into the archive and press F5 on selected files). Unifyl detects encrypted archives automatically and shows a password prompt before running the extractor. Supports WinZip AES, LZMA, and PKZIP 5.1+ formats via the bundled 7zz binary — no need to install `p7zip` via Homebrew.
+
+If you enter the wrong password, the prompt re-opens with "Incorrect password. Please try again." so you can retry without navigating back.
+
+### Q: Can I add files to an existing archive without extracting it first?
+
+**A:** Yes. Drag the files from one panel and drop them onto the archive file (.zip, .7z, .tar.*) in the other panel. The archive row highlights during the drag, and the dropped files are added at the archive root. Works for external drags from Finder too.
+
+### Q: Why did my extracted HWP file come out as a folder?
+
+**A:** Some archive tools package HWP / Numbers / Keynote / Pages documents as a same-named folder (e.g. `X.hwp/X.hwp`) inside the zip. Unifyl's wrapper-folder unwrap detects this pattern on extraction and flattens it automatically so you get a single file at the destination. If the wrapper folder contains multiple real user files, Unifyl leaves it intact to avoid data loss.
+
+For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively convert to PDF. If Hancom Office or Polaris Office v9+ is installed, the conversion error dialog offers an **"Open in `<app>`"** button that opens the HWPX in that app where you can use File → Export as PDF directly.
+
 ### Q: How do I create an archive?
 
 **A:** Select files, then use File > Compress or right-click > Compress. Supported formats include ZIP, 7-Zip, TAR, GZ, BZ2, XZ, and ZSTD. Password-protected archives are supported for ZIP and 7z.

@@ -111,6 +111,7 @@ Move between directories, panels, and history.
 | `Cmd+Shift+H` | Home | Jump to the home directory |
 | `Cmd+Shift+G` | Go to Folder | Open the path input dialog |
 | `Cmd+B` | Bookmarks | Open the bookmarks panel |
+| *(menu only)* | Recent Folders | Frecency-ranked list of last 40 visited directories under `Go > Recent Folders` (added in v1.0.7) |
 | `Tab` | Switch Panel Focus | Toggle keyboard focus between left and right panels |
 | `Cmd+Shift+S` | Smart Folder Cart | Open the Smart Folder cart panel |
 | *(unassigned)* | File History | Show file operation history |

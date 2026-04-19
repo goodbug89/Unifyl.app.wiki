@@ -4,7 +4,7 @@
 
 **Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v1.0.6 (2026-04-19). See [Changelog](Changelog) for what's new.
+> **Latest release:** v1.0.7 (2026-04-19). See [Changelog](Changelog) for what's new.
 
 ---
 
@@ -45,8 +45,11 @@
 | **Theme Engine** | 12 built-in themes, custom theme editor (independent window, Apply button + Live Apply toggle), community `.ultratheme` sharing, distinct cursor / selection colors |
 | **Viewer Windows** | Log Viewer, Git Panel, Hex Editor, 3-Way Merge, EXIF Editor, File Diff, Directory Diff, Media Info — each as independent NSPanel (multi-instance, ESC to close) |
 | **Terminal pin / follow** | Every integrated terminal session starts 🔒 pinned to its cwd; click the lock to switch to ⇆ follow mode where the terminal's cwd tracks the active panel |
-| **Total Commander key compatibility** | F2 rename, Shift+F5 duplicate, Alt+F5 pack, Alt+F9 unpack, Insert toggle-select, Ctrl+U swap panels, Opt+← / Opt+→ copy path to opposite panel |
-| **HWP / HWPX → PDF** | Convert Korean Hangul Word Processor files to PDF via bundled LibreOffice |
+| **Total Commander key compatibility** | F2 rename, Shift+F5 duplicate, Alt+F5 pack, Alt+F9 unpack, Insert toggle-select, Ctrl+U swap panels, Opt+← / Opt+→ copy path to opposite panel, right-drag cursor tracking (1.0.7+), Shift/⌘/⌃ + click selection modifiers (1.0.7+) |
+| **HWP → PDF** | Convert Korean Hangul Word Processor files to PDF via bundled LibreOffice. HWPX (2010+) is handled via auto-retry and, on failure, an **Open in Hancom / Polaris Office** passthrough when those apps are installed. |
+| **Bundled 7zz** | Universal Mach-O (x86_64 + arm64, LGPL-2.1). Password-protected / WinZip AES / LZMA / PKZIP 5.1+ zips open out of the box — no `brew install p7zip` required (1.0.7+). |
+| **Recent Folders** | `Go > Recent Folders` surfaces the last 12 most-frecent directories by visit count × 7-day half-life (1.0.7+). Up to 40 entries stored; dead paths filtered before display. |
+| **AI Search onboarding** | First-time users who invoke AI semantic search while the index is empty see a focused pitch card with one-click `Index Home Folder` (1.0.7+). |
 
 ---
 
