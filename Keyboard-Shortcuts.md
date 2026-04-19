@@ -4,7 +4,7 @@ This is the complete reference of all keyboard shortcuts in Unifyl, organized by
 
 > **120+ remappable commands across 9 menu categories** (File / Edit / View / Go / Search / Compare / Tools / Developer / Automation). Remapping saves to Keychain-backed preferences; conflict detection flags any collision with an existing binding in real time.
 >
-> **Known limitation (as of v1.0.5):** remapped shortcuts take effect immediately for the action itself, but the **shortcut indicator next to each item in the macOS menu bar continues to display the default** until you quit and relaunch the app. The command runs correctly either way — only the menu-bar label lags. Fix is planned.
+> **Live sync (v1.0.6+):** remapping a shortcut in Settings updates both the command itself AND the indicator shown next to the menu item in the macOS menu bar — no quit-and-relaunch required. Clearing a binding (assigning no key) removes the indicator from the menu bar immediately.
 
 ![Keyboard Shortcuts Settings](images/keyboard-shortcuts.png)
 

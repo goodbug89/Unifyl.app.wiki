@@ -6,6 +6,22 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## Unreleased (1.0.6 preview)
+
+### Added
+- **Theme Editor opens as an independent window** — movable, resizable, multi-instance (via `ViewerWindowManager`, the same NSPanel pattern used by the Log Viewer / Git Panel / Hex Editor / etc.). Previously it was a modal sheet pinned to the main window.
+- **Apply as Active Theme** button and **Live Apply** toggle in the Theme Editor. `Apply` persists the theme and makes it the active app theme in one click — no more guessing why an edited custom theme never actually painted the chrome. `Live Apply` streams every ColorPicker / hex-field edit into the running app for real-time tuning.
+- **Cursor color token** in the theme system. File table rows now distinguish between "cursor" (the single keyboard-focused row) and "selection" (multi-select marks) — the cursor row is drawn with a 3-px left-edge stripe in the theme's cursor color, matching the Theme Editor's preview and making Total Commander-style single-focus navigation easier to follow visually.
+- **Right-drag selection** (Total Commander style): hold right mouse button and drag down/up over files to mark-select them. The cursor tracks the pointer so you can see exactly where the drag will land, and each new drag **accumulates** onto the existing selection instead of replacing it. A right-drag started on an already-marked file subtracts its range from the selection.
+- **Live keyboard-shortcut sync** — remapping any of the 120+ keyboard shortcuts in Settings now updates both the command AND the indicator next to the item in the macOS menu bar immediately, without quitting the app. Clearing a binding removes the menu-bar indicator immediately.
+
+### Fixed
+- **Theme Editor "Apply" silently did nothing** when the custom theme's id wasn't one of the 13 built-in presets. `ThemeManager.currentTheme` now falls back to the custom-theme store when the selected id isn't a preset, and a revision counter is bumped on every activation so `NSViewRepresentable` wrappers (file table / grid) don't short-circuit their update pass when color tokens happen to be byte-identical.
+- **Theme Editor crash** when opened as the independent window — `ViewerWindowManager`'s fresh `NSHostingView` does not inherit the main window's SwiftUI environment, so `ThemeEditorView`'s `@Environment(ThemeManager.self)` tripped a fatal "No Observable object" error on first render. Environment values are now re-injected at the panel's entry point.
+- **Pre-1.0.6 `.ultratheme` files** (4 chrome fields only) now decode cleanly: the legacy `textHex` / `selectionHighlightHex` keys are mapped to the new 8-field schema, and missing surface / altRow / cursor / textSecondary tokens are synthesised from the accent / background so imported themes don't come through half-black.
+
+---
+
 ## v1.0.5 — 2026-04-18
 
 ### Fixed
