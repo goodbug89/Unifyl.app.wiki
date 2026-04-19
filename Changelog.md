@@ -6,7 +6,21 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
-## Unreleased (1.0.6 preview)
+## Unreleased (1.0.7 preview)
+
+### Added
+- **Right-drag selection (Total Commander style)**: hold right mouse button and drag to mark files. The cursor tracks the pointer so you can see where the drag will land, and **sequential drags accumulate onto the existing marks** instead of replacing — start on an unmarked file to add a range, or on a marked file to subtract one. Previously each drag wiped earlier marks.
+- **Shift / Cmd / Ctrl + click** in the file list: Shift-click range-marks from the current cursor to the clicked row (Finder-style); Cmd-click or Ctrl-click toggles the clicked row's mark without disturbing existing marks; Both ⌘ and ⌃ are accepted so macOS-Finder users and Total Commander veterans get the same result.
+- **Bundled 7zz binary** (~5.6 MB universal Mach-O, LGPL-2.1) in the app package. Password-protected archives, WinZip AES, LZMA, and PKZIP 5.1+ archives now open without requiring `brew install p7zip`. The binary lives at `Unifyl.app/Contents/Resources/bin/7zz` alongside the LICENSE file.
+- **Password-protected archive extraction**: new `Password-Protected Archive` prompt with SecureField autofocus, used both when extracting a whole archive (F8 / context menu Extract) and when copying selected entries out of an archive via F5 / F6. Wrong password is reported with a clear "Incorrect password" message and the prompt re-opens so users can retry.
+- **Wrapper-folder unwrap for extracted files**: zips that package a file inside a same-named folder (`X.hwp/X.hwp` — common for HWP, Numbers, Keynote, Pages, Sparkle xcframework wrappers) now extract as a single file at the destination. Multi-child wrappers are left intact when their siblings are real user files; only macOS bookkeeping (`__MACOSX`, `.DS_Store`, `._*` AppleDouble) is discarded silently.
+- **Hancom / Polaris Office passthrough for HWPX** → PDF: LibreOffice doesn't support the 2010+ HWPX XML format natively, so if the auto-retry (rename-to-.hwp trick) also fails, Unifyl now shows a dialog with an **Open in `<installed-app>`** button. Detected apps: Hancom Office (any year), Hancom Viewer, Hangul.app, the Korean-named Hangul bundles, and Polaris Office v9+. When none are installed, the button opens hancom.com's download page.
+
+### Changed
+- **Inside-archive F5 / F6 routing**: pressing F5 / F6 on files browsed inside an archive now routes through `copyFromArchive` / `moveFromArchive` (which extract via 7zz into a scratch dir and relocate to the destination). Previously the operation fell through to the regular file-copy path which tried to copy synthetic archive URLs via `FileManager.copyItem` — at best a no-op, at worst silent failure.
+- **Destination path resolution for single-item archive extraction**: `FileOperationConfirmView` passes `destinationPath/<filename>` in the single-item rename form, which archive extraction used to treat as a parent directory and then append `<filename>` again — producing the `destination/X.hwp/X.hwp` wrapper folder the user kept seeing. Fixed.
+- **ZIP extraction prefers bundled 7zz over `ditto`**: `ditto -xk` wraps certain zips (especially CJK-named single-file archives) with an extra directory layer that doesn't match what the zip's central directory contains. 7z reads the same CD Unifyl reads, so the extracted tree matches what the user sees in the archive listing.
+- **Move-from-archive removal enumerates full entry list**: `zip -d` doesn't support glob patterns (POSIX Info-Zip matches entry names literally), so the previous `dir/*` hack silently left directory children inside the archive after a move. Fixed by collecting every entry path with the directory prefix.
 
 ### Added
 - **Theme Editor opens as an independent window** — movable, resizable, multi-instance (via `ViewerWindowManager`, the same NSPanel pattern used by the Log Viewer / Git Panel / Hex Editor / etc.). Previously it was a modal sheet pinned to the main window.

@@ -4,7 +4,7 @@
 
 **Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v1.0.5 (2026-04-18). See [Changelog](Changelog) for what's new.
+> **Latest release:** v1.0.6 (2026-04-19). See [Changelog](Changelog) for what's new.
 
 ---
 
