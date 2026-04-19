@@ -4,6 +4,8 @@
 
 **Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
+> **Latest release:** v1.0.5 (2026-04-18). See [Changelog](Changelog) for what's new.
+
 ---
 
 ## Table of Contents
@@ -40,7 +42,11 @@
 | **Remote Connections** | FTP, FTPS, SFTP, WebDAV, SMB, AFP, NFS, and cloud storage |
 | **Developer Tools** | Git panel, SSH tunnel manager, Docker container file editing |
 | **Custom Shortcuts** | Remap 120+ commands via Settings, with conflict detection |
-| **Theme Engine** | 12 built-in themes, custom theme editor, community `.ultratheme` sharing |
+| **Theme Engine** | 12 built-in themes, custom theme editor with "Apply as Active Theme" button, community `.ultratheme` sharing |
+| **Viewer Windows** | Log Viewer, Git Panel, Hex Editor, 3-Way Merge, EXIF Editor, File Diff, Directory Diff, Media Info — each as independent NSPanel (multi-instance, ESC to close) |
+| **Terminal pin / follow** | Every integrated terminal session starts 🔒 pinned to its cwd; click the lock to switch to ⇆ follow mode where the terminal's cwd tracks the active panel |
+| **Total Commander key compatibility** | F2 rename, Shift+F5 duplicate, Alt+F5 pack, Alt+F9 unpack, Insert toggle-select, Ctrl+U swap panels, Opt+← / Opt+→ copy path to opposite panel |
+| **HWP / HWPX → PDF** | Convert Korean Hangul Word Processor files to PDF via bundled LibreOffice |
 
 ---
 

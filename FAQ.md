@@ -277,6 +277,25 @@ Close unused tabs and panels to reduce memory usage.
 
 **A:** Mac App Store updates are handled by macOS automatically. Open the App Store and check the Updates tab.
 
+### Q: "Check for Updates" fails with "An error occurred while launching the installer"
+
+**A:** This typically means macOS is blocking Sparkle's installer helper under the **App Management** permission introduced in macOS Sonoma.
+
+1. Open **System Settings → Privacy & Security → App Management**.
+2. Turn ON the toggle next to **Unifyl** (if absent, click **+** and add `/Applications/Unifyl.app`).
+3. Quit Unifyl completely (Cmd+Q).
+4. Relaunch and try **Check for Updates** again.
+
+Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open System Settings" button whenever this specific Sparkle error occurs.
+
+### Q: "Check for Updates…" menu item is greyed out and unclickable
+
+**A:** This was a specific bug in **v1.0.4 (build 5)** where the menu item's enabled state was never published correctly after the initial KVO read. Users on build 5 need to download **v1.0.4 build 6 or newer** manually from [the releases page](https://github.com/goodbug89/Unifyl.app/releases) because the broken button blocks Sparkle from reaching the fix. Fixed permanently in all subsequent builds.
+
+### Q: I'm still on v1.0.4 — are there known issues I should update away from?
+
+**A:** Yes, **update to v1.0.5 immediately**. v1.0.4 shipped with LemonSqueezy Test-store credentials, so clicking "Upgrade to Pro" showed a checkout page with an orange "Test mode is currently enabled" banner, and **no real card could complete the purchase**. v1.0.5 corrects this — purchases now process normally. If you attempted to buy on v1.0.4, no charge was made on your card.
+
 ---
 
 ## Licensing
@@ -296,6 +315,14 @@ Close unused tabs and panels to reduce memory usage.
 ### Q: What happens if I am offline for a long time?
 
 **A:** Unifyl validates your license on each launch. If you are offline, a **30-day grace period** applies from the last successful validation. After 30 days, Pro features are locked until you can connect to the internet.
+
+### Q: Can I try Pro features before buying?
+
+**A:** Yes. Unifyl offers a **14-day Pro trial** — every Pro feature is fully unlocked, no credit card required. Start the trial from **Settings → License → Start Free Trial**. The trial timestamp is stored in the macOS Keychain (not UserDefaults), and a wall-clock ratchet prevents extending the trial by rolling the system clock backward.
+
+### Q: Is there a discount code?
+
+**A:** A promotional code **`PRODUCTHUNT`** offers **25% off** for Product Hunt launch week visitors (valid through 2026-05-13, limited to 100 uses). Apply at the LemonSqueezy checkout page.
 
 ---
 

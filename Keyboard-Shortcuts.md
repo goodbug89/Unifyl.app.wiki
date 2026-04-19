@@ -1,6 +1,10 @@
 # Keyboard Shortcuts
 
-This is the complete reference of all keyboard shortcuts in Unifyl Basic, organized by category. All shortcuts listed here are the **default bindings** -- you can customize any of them via **Settings** > **Keyboard Shortcuts**.
+This is the complete reference of all keyboard shortcuts in Unifyl, organized by category. All shortcuts listed here are the **default bindings** -- you can customize any of them via **Settings** > **Keyboard Shortcuts**.
+
+> **120+ remappable commands across 9 menu categories** (File / Edit / View / Go / Search / Compare / Tools / Developer / Automation). Remapping saves to Keychain-backed preferences; conflict detection flags any collision with an existing binding in real time.
+>
+> **Known limitation (as of v1.0.5):** remapped shortcuts take effect immediately for the action itself, but the **shortcut indicator next to each item in the macOS menu bar continues to display the default** until you quit and relaunch the app. The command runs correctly either way — only the menu-bar label lags. Fix is planned.
 
 ![Keyboard Shortcuts Settings](images/keyboard-shortcuts.png)
 
@@ -260,6 +264,31 @@ Classic file manager function key mappings (F1-F8).
 | `F8` | Delete | Move selected/cursor items to the Trash |
 
 > **Note:** On MacBooks with a Touch Bar, or if your keyboard requires `Fn` to access function keys, you can configure macOS to use function keys as standard keys: **System Settings** > **Keyboard** > **Keyboard Shortcuts** > **Function Keys** > enable "Use F1, F2, etc. keys as standard function keys."
+
+---
+
+## Total Commander Compatibility (added in v1.0.3)
+
+Shortcuts familiar to Total Commander users are bound by default. All are remappable.
+
+| Shortcut | Command | Description |
+|----------|---------|-------------|
+| `Shift+F5` | Duplicate in Same Folder | Create a copy of the cursor item alongside itself |
+| `Alt+F5` | Pack Files | Create a new archive from the selected/cursor items |
+| `Shift+F9` | Pack Files (alt) | Alternative pack binding |
+| `Alt+F9` | Unpack Archive | Extract the cursor archive to a named folder |
+| `Shift+F4` | New Text File + Edit | Create an empty text file and open it in the default editor |
+| `Shift+F6` | Rename (alt) | Alternative rename binding |
+| `Ctrl+U` | Swap Left / Right Panels | Swap the contents of the left and right panels |
+| `Opt+←` | Copy Path to Opposite Panel (left → right) | Sends the active panel's path to the opposite panel |
+| `Opt+→` | Copy Path to Opposite Panel (right → left) | Same, reversed direction |
+| `Alt+Shift+Enter` | Compute All Folder Sizes | Calculate size of every subfolder in view |
+| `Ctrl+\` | Go to Volume Root | Jump the active panel to the root of its current volume |
+| `Ctrl+B` | Branch View | Flatten subdirectories into a single list |
+| `Ctrl+M` | Multi-Rename (alias) | Open Multi-Rename (same as Opt+Cmd+R) |
+| `Insert` | Toggle Select + Advance Cursor | Classic TC behavior — space without cursor stay |
+
+> **Note:** `Opt+←` / `Opt+→` were originally bound to `Ctrl+←` / `Ctrl+→` (matching Total Commander literally). They were rebound in the v1.0.3 respin because macOS reserves `Ctrl+←` / `Ctrl+→` for Mission Control workspace switching and the original binding conflicted. See [Changelog](Changelog) for details.
 
 ---
 

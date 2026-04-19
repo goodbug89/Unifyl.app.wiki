@@ -2,9 +2,126 @@
 
 All notable changes to Unifyl are documented in this file.
 
+For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](https://github.com/goodbug89/Unifyl.app/blob/main/CHANGELOG.md) in the public repository. This wiki page summarises user-visible changes per release.
+
 ---
 
-## v1.0.0 — Post-Launch Fixes (2026-04-14)
+## v1.0.5 — 2026-04-18
+
+### Fixed
+- **Live LemonSqueezy checkout**: builds up through 1.0.4 shipped with LemonSqueezy Test-store credentials, so the checkout page showed "Test mode is currently enabled" and real cards could not complete a purchase. 1.0.5 is wired to the Live store — purchases now process normally. Users who attempted to buy on 1.0.4 saw no charge on their card.
+
+### Changed
+- **Tab bar / path bar chrome unified** — both rows now share a single background and 28 px height, removing the visible seam between them.
+- **Theme tokens applied to chrome** — panel background, folder tree, active-panel edge indicator, toolbar status badge, command-line output, and onboarding CTA now follow the selected theme instead of raw AppKit semantic colors. Non-"System Default" presets now visibly tint every piece of chrome.
+
+### Added
+- **`EmptyStateView` component** — reusable empty-state presentation (icon + title + optional message + optional CTA) used by empty folders, Smart Folder, advanced search with no matches, and Git panel states (not a repo, working tree clean, no diff selected).
+
+---
+
+## v1.0.4 — 2026-04-18
+
+Large consolidation release: four full scan passes across the codebase landed dozens of silent-failure fixes, data-integrity guards, and accessibility improvements, plus a native PRO badge system on menu items and real theme-system expansion.
+
+### Added
+- **Full theme system** — every visible surface (backgrounds, alternating rows, borders, text hierarchy) now follows the selected theme. 12 built-in presets across light/dark (Classic Navy, Midnight, Nord, Solarized Dark/Light, Dracula, One Dark, Gruvbox, Rosé Pine, GitHub Light, High Contrast, Unifyl Dark Pro) + full Theme Editor with Import / Export of `.ultratheme` files.
+- **PRO badges on menu items** — menu items tied to Pro features now show a small native `NSMenuItemBadge` on Free tier (auto-hidden on Pro).
+- **File size gauges for files** — file list rows now show a background gauge proportional to file size (separate scale from folder size gauges).
+
+### Fixed (respin builds 5 → 6 → 7 → 8)
+- **Respin 6 — "Check for Updates…" stuck disabled**: the menu item's `.disabled` modifier was wired through a KVO-mirrored view model that sometimes latched at `false`, permanently greying out the button. Button is now always clickable; Sparkle's internal session guard prevents double-check.
+- **Respin 7 — crash navigating to the top-level folder**: `GitStatusProvider.runGitCommand` passed the panel's `currentPath` directly into `Process.currentDirectoryURL`, which raises `NSInvalidArgumentException` if the URL isn't a file URL or if the path contains unresolved `..` segments. Guards added for both conditions.
+- **Respin 8 — `file:///..` crash from `goUp` at root**: build 7's guards still let Foundation reject `Process.currentDirectoryURL` because `deletingLastPathComponent()` on `/` returns `/..`. `GitStatusProvider` now normalises via `.standardizedFileURL` before assignment; `PanelViewModel.goUp` bails when already at `/`.
+
+### Fixed
+- **Mirror Active Panel / Back / Forward / Cmd+R in Smart Folder & archives**: all used to do nothing silently because `PanelViewModel.navigate` bails inside special modes. Each now exits the mode first, then navigates.
+- **F3 (Preview) / F4 (Edit) fallback**: now use cursor item when nothing marked (project-wide `selectedOrCursorItems` rule).
+- **AI Smart Tag / Classification apply** — tag-assignment failures (sandbox / permission / disk errors) were silently swallowed by `try?`; now logged and surfaced via `aiError`.
+- **Archive tar removal** — partial-failure silent rollback replaced with accumulated-failure throw.
+- **VectorIndex schema migration** — silent `try?` on `ALTER TABLE` replaced with `Logger.fault`-level error.
+- **LLM model update check / Automation manager load / Script library install** — every `try?` replaced with a logged specific error.
+- **Per-sheet state leakage** — Multi-Rename, Regex Rename, AI Rename, Advanced Search all reset on `.onAppear` to prevent ghost state.
+- **Duplicate Detector hardlink guard** — hardlinks to same inode no longer grouped as "duplicates" (was destroying the underlying file on bulk-delete).
+- **AudioPlayer timer leak** — `Timer.scheduledTimer` replaced with `DispatchSourceTimer` that `nonisolated deinit` can cancel.
+- **Circular symlink traversal** — file enumeration now tracks `(st_dev, st_ino)` to detect cycles.
+- **Zip-slip / decompression bomb pre-checks** — archives inspected before `ditto`/`tar`/`7z` runs; `>50×` and `>2 GiB` claims rejected with actionable error.
+- **AppleScript injection via malicious filename** — PDF convert sheet's AppleScript interpolation now escapes `\`, `"`, `\n`, `\r`.
+- **Regex ReDoS in Advanced Search** — `NSRegularExpression` (bounded backtracking) + 4 KB filename cap.
+- **OneDrive `idCache` staleness** — mutating operations invalidate cache entries for affected URL and descendants.
+- **Case-insensitive rename** (`Photo.jpg` → `photo.jpg`) — `(st_dev, st_ino)` self-collision check allows the 2-step staging path.
+- **Undo move / copy with rename-on-conflict** — history records carry actual per-source destinations so renamed-suffix files are correctly reversed.
+- **Workspace JSON schema evolution** — every field is now optional with defaults + explicit `schemaVersion`. A new required field no longer wipes the user's tab layout on upgrade.
+- **KeyBindingManager orphan customizations** — renamed commands now preserve the binding in `orphanedCustomizations` instead of silently dropping it.
+- **PanelViewModel tab-close race** — async load now captures tab UUID instead of index, re-resolves after every await, and bails cleanly if the tab was closed.
+
+### Security
+- **Markdown preview XSS** — `WKWebView.loadHTMLString` now sanitises `javascript:` / `vbscript:` / `data:text/html` schemes, inline `on*=` handlers, and `<script>` blocks. Content-Security-Policy header applied. `baseURL = nil` prevents relative-path escapes.
+- **License trial clock-rollback** — wall-clock ratchet persists the highest observed time to Keychain; clock-rollback attempts are capped.
+
+### i18n
+- **CJK dictionary-order sort** — Korean/Japanese/Chinese names now sort as users expect (via `localizedStandardCompare`) instead of by Unicode codepoint.
+- **Turkish / Greek case folding** — filter searches use `localizedCaseInsensitiveContains` instead of `.lowercased().contains()`.
+- **File-copy speed readout locale** — German/French users now see "1,5 GB/s" correctly.
+- **CommandPalette NFC / NFD match** — queries typed composed match titles stored decomposed.
+
+### UX
+- **Inline Terminal PATH** — now uses zsh login shell (`-l`), so Homebrew / nvm / pyenv / rbenv paths from `~/.zprofile` are visible.
+- **Password-protected PDF preview** — actionable placeholder with "Open in Preview" button instead of a blank pane.
+- **Text preview size cap** — 5 MB cap with "Open in TextEdit" fallback prevents UI freeze on multi-GB log files.
+- **Text preview encoding detection** — BOM sniffing for UTF-16/UTF-32, Windows-1252 fallback for Windows-generated text.
+- Accessibility: SSH tunnel / Docker status icons now include SF Symbol overlay for color-blind users; hex editor / HTML preview / archive extract dialog all have proper VoiceOver labels.
+
+---
+
+## v1.0.3 — 2026-04-17
+
+Large-scale quality release. Focus areas: data integrity, Swift 6 concurrency safety, Korean/CJK filename correctness, Total Commander keyboard compatibility, and discoverable UI.
+
+### Added
+- **Total Commander key compatibility**: F2 = Rename, Shift+F5 = Duplicate in same folder, Alt+F5 = Pack, Shift+F9 = Pack (alt), Alt+F9 = Unpack, Shift+F4 = New text file + edit, Ctrl+U = Swap panels, Opt+← / Opt+→ = Copy path to opposite panel (remapped from Ctrl+← / Ctrl+→ because of the macOS Mission Control reservation), Alt+Shift+Enter = Compute folder sizes, Ctrl+\ = Volume root, Ctrl+B = Branch view, Ctrl+M = Multi-rename alias, Insert = Toggle select + advance cursor.
+- **Volume / drive picker** in the toolbar — click the external drive icon to switch the active panel between any mounted volume.
+- **Bottom terminal toggle button** in the function-key bar so users discover Cmd+Opt+T.
+- **Toolbar status center** — product name + version + Free/Pro capsule + active-panel selection/free-space summary.
+- **HWP / HWPX → PDF** conversion via LibreOffice's HWP import filter.
+- **Terminal pin / follow mode** (respin) — every session defaults to 🔒 pinned; click the lock to switch to ⇆ follow mode where the cwd tracks the active panel.
+
+### Changed
+- **Pro price**: $49.99 → **$39.99**.
+- Incremental backup: failed files tracked individually with reason + "Retry Failed" button.
+- Sparkle auto-update failures now show an actionable "enable App Management" dialog with a one-click Settings link.
+- First launch one-time prompt guides users to enable App Management for auto-updates.
+
+### Fixed (critical)
+- **Checksum verification**: typing `"error"` into the verify field falsely matched files where the checksum computation errored. Error states now isolated from hash strings.
+- **Mass-delete risk**: `DirectorySyncEngine` / `DiffEngine` swallowed `contentsOfDirectory` errors via `try? … ?? []`, making a permission-denied folder look empty and generating a mass-delete plan under one-way sync. Both engines now throw.
+- **Silent move failures**: AI Organization "Apply recommendation" used `try? fm.moveItem`, so failed moves vanished while UI claimed success. Failures are now surfaced per-recommendation with a Retry button.
+- **Duplicate false positives**: Vision FeaturePrint failure was being treated as `distance = 0`, flagging unrelated images as identical.
+- **FSEvents use-after-free**: `PluginFSEventsWatcher` context pointer lifetime fixed (passRetained + explicit release on stop).
+- **NSFileCoordinator race**: concurrent `.cancel()` from three tasks serialized through a lock-held `CoordinatorBox`.
+- **Enterprise audit log compliance**: `AuditLogger` silently swallowed persistence failures (SOX/GDPR incident). Now emits `Logger.fault`.
+
+### Fixed (CJK / i18n)
+- **Korean filename corruption on cloud**: APFS stores CJK filenames in NFD, but S3, Dropbox, OneDrive, WebDAV, SMB, SFTP, FTP, and Google Drive all store NFC. Added `String.asRemoteFilename` normalization to every remote adapter — Korean/Japanese/Chinese filenames round-trip correctly.
+- **Legacy CJK text preview**: Text viewer and AI content extractor only tried UTF-8 and isoLatin1, turning EUC-KR / CP949 / Shift-JIS / GB18030 / Big5 files into mojibake. Added statistical encoding detection with CJK fallback chain.
+
+### Fixed (respin build 4)
+- **Auto-update configuration lost** in the earlier 1.0.3 build: `project.yml` contained a duplicate orphaned `info:` block that clobbered Sparkle settings during `xcodegen generate`, shipping without `SUFeedURL` / `SUPublicEDKey`. Users on the earlier 1.0.3 must reinstall from the replaced DMG to regain auto-update capability.
+
+### Developer
+- DEBUG builds bypass the login keychain and use `~/Library/Application Support/<bundle-id>/debug-keychain.json` instead — eliminates the "wants to access key 'Unifyl'" prompt on every rebuild.
+
+---
+
+## v1.0.2 — 2026-04-16
+
+Sparkle re-signing infrastructure fix. Sparkle nested binaries (Autoupdate, Installer.xpc, Downloader.xpc) now re-signed with `--preserve-metadata=entitlements,flags` to preserve the `com.apple.application-identifier` entitlement — without it, auto-update failed at the "launch installer" step with a generic error.
+
+---
+
+## v1.0.1 — 2026-04-15
+
+Bug-fix release following v1.0.0 launch.
 
 ### Security
 - Feature gates added to all 47+ Command Palette Pro commands
@@ -15,7 +132,7 @@ All notable changes to Unifyl are documented in this file.
 - Trial expired ratchet prevents clock manipulation bypass
 
 ### Stability
-- AdvancedSearch: file enumeration moved to Task.detached (no UI freeze)
+- AdvancedSearch: file enumeration moved to `Task.detached` (no UI freeze)
 - FolderHeatmap: file limit applied during enumeration (memory fix)
 - SmartFolder: async file attribute loading
 - ThumbnailGrid: LRU cache + async image loading
@@ -25,19 +142,14 @@ All notable changes to Unifyl are documented in this file.
 - DockerExplorer: 1-second debounce on edit sync
 
 ### UX
-- Delete confirmation dialogs for AdvancedSearch and Connections
+- Delete confirmation dialogs for Advanced Search and Connections
 - File operation error handling (copy/move/delete report failures)
-- Paste and batchRename now register undo history
+- Paste and batch rename register undo history
 - Cursor position preserved per tab
-- NotificationCenter observers registered once
-- Duplicate PRO badge removed from Command Palette
 - Smart Folder X button properly exits mode
 - Ctrl+S adds file to cart + opens Smart Folder panel
-- Docker Explorer opens as independent window
-- Git History, Port Viewer, Process Map as independent windows
 - Menu items disabled when no files selected
 - About view links point to correct URLs
-- Check for Updates uses shared Sparkle instance
 - Writing Tools and AutoFill removed from Edit menu
 - System window tabs disabled
 
@@ -47,249 +159,22 @@ All notable changes to Unifyl are documented in this file.
 
 ---
 
-## v1.0.0 — Initial Release
+## v1.0.0 — 2026-04-13 — Initial Release
 
-**Release Date:** 2026-04-13
+First public release. Covers the core feature set (see other wiki pages for each area):
 
-Unifyl Basic v1.0.0 is the first public release of the macOS AI-powered dual-pane file manager. This release delivers a comprehensive file management experience combining the power of Total Commander, the design quality of ForkLift, and AI-driven innovation -- all in a native macOS application.
-
----
-
-### Core File Management
-
-- **Dual-pane file browser** with single, dual, triple, and free-split layout modes
-- **Tab support** with Cmd+T/Cmd+W and tab groups
-- **Workspace manager** for saving and restoring panel layouts
-- **Path bar** with breadcrumb navigation, click-to-navigate, and Git branch display
-- **File list** with configurable columns (name, size, date, kind, permissions), sortable headers, and file type color coding
-- **Thumbnail grid view** as an alternative to the list view
-- **Hidden files toggle** (Cmd+Shift+.) following macOS convention
-- **Quick Look** integration (Space bar)
-- **Drag and drop** for copy/move between panels and to/from external apps
-- **File operations engine** with copy, move, delete, rename, and compress
-- **Operation queue** with pause/resume, speed limiting, and progress display
-- **Undo/Redo** for file operations (Cmd+Z: copy reversal, move reversal, trash restore)
-- **Conflict resolution dialog** for handling name collisions during copy/move
-- **File permissions editor** with Unix permission bit display and editing
-- **Bookmarks** for quick access to frequently used directories
-
-### Search and Filtering
-
-- **Real-time filter** (Cmd+F) for instant filename filtering in the current directory
-- **Advanced Search** with multi-criteria conditions (name, size, date, type, content)
-- **Content Search** for searching inside file contents (text, PDF, Office documents)
-- **Spotlight integration** for leveraging macOS Spotlight indexes
-- **Smart Folder** (file cart) for collecting files from multiple directories for batch operations
-
-### Archives
-
-- **Archive browsing** -- enter ZIP, 7-Zip, TAR, GZ, BZ2, XZ, RAR, ZSTD archives as virtual folders
-- **Archive creation** -- compress files to ZIP, 7-Zip, TAR, GZ, BZ2, XZ, ZSTD
-- **Password-protected archives** -- create and extract encrypted ZIP (-e -P) and 7z (-p) archives
-- **Archive preview** for viewing archive contents without extraction
-
-### Comparison and Synchronization
-
-- **File diff** -- text diff with syntax highlighting, side-by-side and unified views
-- **Binary diff** -- hex-level comparison for binary files
-- **Image diff** -- overlay comparison for image files
-- **Directory diff** -- recursive directory comparison with status indicators
-- **3-Way Merge** -- diff3-based merge with per-conflict Accept Left/Right/Both
-- **Folder sync** -- bidirectional and unidirectional synchronization, local and remote
-- **Diff heatmap** -- treemap visualization of directory comparison results
-
-### Multi-Rename
-
-- **Regex rename** -- search/replace with regular expressions and capture groups
-- **Numbering** -- sequential numbering with configurable start, step, and padding
-- **Case conversion** -- uppercase, lowercase, title case, sentence case
-- **EXIF-based rename** -- use camera date, model, or other EXIF fields in filenames
-- **AI rename** -- content-aware rename suggestions using local AI models
-- **Preset management** -- save and load rename rule sets
-- **Preview** -- real-time preview of rename results before applying
-- **Undo** -- revert all renames in a batch
-
-### Git Integration
-
-- **Git status badges** in the file list (modified, added, deleted, untracked, conflict)
-- **Branch display** in the path bar for directories inside Git repositories
-- **Git Panel** -- full staging, committing, push/pull interface with inline diff viewer
-- **Git History** -- per-file commit log with diff viewer and version restore
-- **Repository initialization** -- create a new Git repo from the Git Panel
-
-### Developer Tools
-
-- **Inline Terminal** with variable insertion ($F, $D, $S, $f, $e, $n)
-- **Log Viewer** -- real-time file tailing with color-coded log levels and keyword filtering
-- **Process File Map** -- view open file handles by process or by file using lsof
-- **Port / Socket Viewer** -- list listening TCP ports with process identification and kill capability
-- **SSH Tunnel Manager** -- create, save, and manage SSH port forwarding profiles
-- **Docker Container Explorer** -- browse and edit files inside Docker containers
-- **File Monitor** -- real-time FSEvents monitoring with event type filtering
-
-### Inspection and Analysis Tools
-
-- **File X-Ray** -- deep metadata inspection with hierarchical tree and hex dump
-- **Checksum verification** -- CRC32, MD5, SHA-1, SHA-256, SHA-512, SHA3, Blake3 with verify-against-hash
-- **Folder Size Heatmap** -- treemap visualization of directory contents by file size
-- **Large File Finder** -- scan for the biggest files in a directory tree
-- **Duplicate File Finder** -- hash-based and AI-enhanced duplicate detection
-- **Hex Editor** -- binary file editor with pattern search, Go to Offset, and save
-- **File split/merge** -- split large files and reassemble them
-- **Batch extension change** -- change file extensions in bulk
-
-### Media Tools
-
-- **Media Converter** -- video conversion with presets (YouTube 1080p/4K, Instagram, TikTok, ProRes)
-- **Audio Converter** -- audio conversion with presets (CD Quality, Hi-Res, MP3, AAC, ALAC, FLAC)
-- **EXIF Batch Editor** -- edit date, author, copyright, camera, GPS for multiple images
-- **PDF Tools** -- merge multiple PDFs, split by page range with thumbnail preview
-- **Media Info** -- detailed codec and format information for media files
-- **Audio Player** -- built-in audio playback with metadata display
-- **Video Preview** -- built-in video playback
-
-### File Viewers and Previews
-
-- **Text preview** with syntax highlighting for 50+ languages
-- **Markdown preview** with rendered formatting
-- **JSON preview** with collapsible tree view
-- **Plist preview** with property list browser
-- **CSV preview** with column-aligned table display
-- **HTML preview** with rendered web view
-- **SVG preview** with vector rendering
-- **Office document preview** (Word, Excel, PowerPoint via QuickLook)
-- **Font preview** with sample text rendering
-- **3D Scene preview** (USDZ, OBJ, STL)
-- **Subtitle preview** for SRT and VTT files
-- **SQLite preview** with table browser
-
-### AI Features
-
-- **Semantic Search** -- natural language file search using local embeddings and vector database
-- **AI Auto-Classify** -- content-aware file classification with folder suggestions
-- **Smart Tagging** -- NLP keyword extraction with macOS native tag integration
-- **AI Rename** -- intelligent file renaming based on image recognition and document content
-- **Duplicate Intelligence** -- perceptual hashing + embedding comparison for near-duplicate detection
-- **File Summarization** -- AI-generated text and image summaries
-- **Natural Language Commands** -- plain English commands in the Command Palette
-- **Organization Recommendations** -- proactive suggestions for file organization
-- **All AI processing is local** -- Apple Neural Engine / CoreML, no cloud APIs
-
-### Remote and Cloud Connections
-
-- **FTP** and **FTPS** (FTP over TLS)
-- **SFTP** with password, SSH key (RSA, Ed25519), PPK, FIDO2, and 2FA support
-- **WebDAV** and **WebDAVS**
-- **SMB** (Windows/Samba file sharing)
-- **AFP** (Apple Filing Protocol, legacy)
-- **NFS** (Network File System)
-- **Google Drive** via OAuth2 and Drive API
-- **Dropbox** via OAuth2 and Dropbox API
-- **OneDrive** via OAuth2 and Microsoft Graph API
-- **iCloud Drive** via local mount point
-- **Amazon S3** with Signature V4 authentication
-- **Backblaze B2** via B2 Cloud Storage API
-- **Google Cloud Storage** via JSON API
-- **Azure Blob Storage** with Shared Key authentication
-- **Connection Manager** with saved connections and cloud drive auto-detection
-- **Drag and drop** between local and remote panels
-
-### Automation
-
-- **Command Palette** (Cmd+Shift+P) with fuzzy search across 120+ commands
-- **Macro Recorder** -- record, save, and replay file operation sequences with variable substitution
-- **Scheduled Tasks** -- cron-based task scheduler integrated with AutomationManager
-- **Script Runner** -- execute JavaScript, AppleScript, and shell scripts
-- **Automation Manager** with trigger-based automation
-
-### App Management
-
-- **App Uninstaller** -- complete application removal with support file detection (Application Support, Caches, Containers, Preferences, Group Containers)
-- **Incremental Backup** -- delta-based backup with change detection (new, modified, unchanged)
-
-### Customization
-
-- **Theme system** with light/dark auto-switching
-- **12 built-in theme presets** (Classic Navy, Midnight, Nord, Solarized, and more)
-- **Custom Theme Editor** with 20+ color elements
-- **Theme sharing** via .ultratheme files
-- **File type color coding** with customizable colors per file category
-- **Icon theme selection** with multiple icon sets
-- **Custom keyboard shortcuts** for 120+ commands with conflict detection
-- **Configurable terminal** (shell, font, colors)
-
-### Viewer Window System
-
-- **Independent floating windows** for all viewer tools (NSPanel-based)
-- **Multi-instance support** -- open multiple viewers simultaneously
-- **ESC to close** all viewer windows
-- **ViewerWindowManager** for centralized window lifecycle management
-
-### Plugin System
-
-- **6 plugin types**: Viewer, Packer, Content, FileSystem, Action, AI
-- **Plugin SDK** (UnifylPluginSDK package) with manifest, permissions, and XPC isolation
-- **Plugin Manager** for installing, enabling/disabling, and configuring plugins
-- **Plugin consent system** for security permissions
-- **FSEvents-based plugin watcher** for hot-reload during development
-
-### Licensing and Distribution
-
-- **Free tier** with core features (dual pane, basic search, FTP/SFTP, ZIP, terminal, checksum, bookmarks)
-- **Pro tier** ($39.99 one-time) with all features including AI, developer tools, media tools, and team management
-- **3-day free trial** of Pro features
-- **LemonSqueezy** integration for license activation and validation
-- **Keychain-based** license storage
-- **3-device activation limit** with deactivation support
-- **30-day offline grace period**
-- **Sparkle auto-updater** for seamless updates
-
-### Companion Features
-
-- **iOS Companion** protocol with WebSocket server for mobile device connection
-- **Bonjour advertising** for local network device discovery
-- **File transfer** between Mac and iOS devices
-- **Clipboard sharing** between devices
-- **Pairing with encryption** for secure connections
-
-### Team and Enterprise
-
-- **Team management** with SSO authentication
-- **Policy engine** for enforcing organizational rules
-- **Audit logging** for tracking file operations
-- **Shared bookmarks and themes** across team members
-- **MDM configuration** support
-
-### Accessibility
-
-- **VoiceOver support** throughout the interface
-- **Keyboard navigation** for all features
-- **High contrast** support via system accessibility settings
-- **Reduced motion** support
-
-### Localization
-
-- **English** (primary)
-- **Korean/CJK** character support throughout (path handling, search, rename)
-- Infrastructure for additional languages
-
----
-
-### Known Issues
-
-- Hex Editor file size limit is 10 MB; larger files are truncated
-- MP3 encoding via afconvert may not be available on all systems; install FFmpeg for full support
-- Docker Explorer requires Docker Desktop to be installed and running
-- SSH Tunnel Manager profiles are stored in UserDefaults (will be migrated to Keychain in a future update)
-
----
-
-### System Requirements
-
-| Requirement | Specification |
-|-------------|---------------|
-| Operating System | macOS 14 Sonoma or later |
-| Processor | Apple Silicon (recommended) or Intel |
-| Memory | 4 GB minimum, 8 GB recommended |
-| Disk Space | 150 MB for app, 200-500 MB for AI models |
-| Network | Required for license validation and remote connections |
+- Dual-pane file management (single/dual/triple/free-split layouts, tabs, workspaces)
+- AI-powered semantic search, auto-classification, smart tagging, AI rename
+- Archive virtual folders (ZIP, 7-Zip, TAR, GZ, BZ2, XZ, RAR, ZSTD)
+- File comparison (text diff, binary HEX, image overlay, directory recursive)
+- 3-Way merge (diff3-based conflict resolution)
+- Directory sync (bidirectional/one-way, local↔remote)
+- Multi-rename with regex / numbering / EXIF / AI
+- Command palette (Cmd+Shift+P) with natural-language commands
+- Inline terminal with variable insertion
+- Plugin system (6 types: Viewer, Packer, Content, FileSystem, Action, AI)
+- 110+ keyboard shortcuts, customizable via Settings
+- Remote connections: FTP/SFTP/FTPS, WebDAV, SMB, AFP, NFS
+- Cloud: Google Drive, Dropbox, OneDrive, iCloud, Amazon S3, Backblaze B2, GCS, Azure Blob
+- Developer tools: Git integration, Docker container file editing, SSH tunnel manager
+- Sparkle auto-update, 12 built-in themes
