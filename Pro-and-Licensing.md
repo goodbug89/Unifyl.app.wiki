@@ -7,7 +7,7 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 ## Table of Contents
 
 1. [Free vs Pro Feature Comparison](#free-vs-pro-feature-comparison)
-2. [3-Day Free Trial](#3-day-free-trial)
+2. [14-Day Free Trial](#14-day-free-trial)
 3. [Purchasing Pro](#purchasing-pro)
 4. [License Activation](#license-activation)
    - [Entering Your License Key](#entering-your-license-key)
@@ -109,9 +109,9 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 
 ---
 
-## 3-Day Free Trial
+## 14-Day Free Trial
 
-New users receive a **3-day free trial** of all Pro features:
+New users receive a **14-day free trial** of all Pro features:
 
 - The trial begins when Unifyl is first launched
 - During the trial, all Pro features are fully functional
@@ -121,7 +121,7 @@ New users receive a **3-day free trial** of all Pro features:
 
 **Trial storage:** The trial start timestamp is stored in the **macOS Keychain** (not UserDefaults), making it tamper-resistant. Users cannot reset the trial by deleting preferences.
 
-**Expired ratchet:** Once the trial expires, a permanent `trialExpired` flag is written to the Keychain. Even if the system clock is set backwards, the expired flag prevents re-activation of the trial. This ratchet mechanism ensures the 3-day trial cannot be extended through clock manipulation.
+**Expired ratchet:** Once the trial expires, a permanent `trialExpired` flag is written to the Keychain. Even if the system clock is set backwards, the expired flag prevents re-activation of the trial. This ratchet mechanism ensures the 14-day trial cannot be extended through clock manipulation.
 
 The `UpgradeSheet` and `UpgradeNudgeBanner` views handle trial-related UI prompts.
 

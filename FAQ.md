@@ -94,11 +94,11 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: Is there a free trial?
 
-**A:** Yes. New users receive a **3-day free trial** of all Pro features. No credit card required.
+**A:** Yes. New users receive a **14-day free trial** of all Pro features. No credit card required.
 
 ### Q: Can I try Pro features before buying?
 
-**A:** Yes, the 3-day trial gives you full access to all Pro features. Pro-only features show a lock overlay after the trial expires.
+**A:** Yes, the 14-day trial gives you full access to all Pro features. Pro-only features show a lock overlay after the trial expires.
 
 ### Q: Is there an educational or non-profit discount?
 
