@@ -6,6 +6,41 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.1.0 — 2026-04-30
+
+Quality + standards-compliance release. Big focus on legacy-format
+compatibility, Total Commander parity, and silent failures that had
+been swept under the rug.
+
+### Added
+- **Legacy CJK ZIP filename auto-decoding.** Chinese (CP936/GBK), Japanese (CP932/Shift-JIS) and Korean (CP949/EUC-KR) ZIPs created on legacy Windows now decode correctly. Previously Chinese ZIPs (e.g. `新建文件夹.zip`) garbled into Korean jumble (`劤쉔匡숭셸`) because the decoder always tried EUC-KR first; the new decoder trusts UTF-8 when bytes parse cleanly and otherwise scores GBK / EUC-KR / Shift-JIS candidates by Hangul / Kana / Hanja distribution.
+- **HWP / HWPX → PDF with Hancom-app fallback.** When LibreOffice's HWP filter rejects a file (embedded objects, password sections, newer-than-5.0 features), the alert now offers a one-click "Open in Hancom" button when Hancom Office, Hancom Viewer, Hancom Office Hangul, 한컴오피스 or Polaris Office is installed.
+- **Main window remembers its size and position across launches.** AppKit's frame-autosave (key: `NSWindow Frame UnifylMainWindow`) wired in via a one-shot NSViewRepresentable bridge.
+- **Overwrite confirmation when extracting archives or copying out of them.** Same Skip / Rename / Overwrite dialog used by normal copies, with "Apply to all remaining conflicts" defaulting on.
+- **Archive entry timestamps preserved on extract.** ZIP DOS times + 7z `Modified =` fields decoded in local timezone and restored via `setAttributes`. Fixes the "extracted file is 9 hours off" symptom on KST machines.
+- **`make build-fast`** parallel SwiftPM build (8.0s → 0.5s no-op rebuild) and **`make doctor`** environment pre-flight check.
+
+### Changed
+- **F2 = Inline Rename** (Total Commander standard). Refresh moved to `⌘R`. Shift+Arrow now extends the text selection inside the rename field; ⌘A selects all; Esc cancels.
+- **F3 = Viewer Window** that survives app switching (Preview-app style). Quick Look stays on `Space`.
+- **F7 New Folder positions the cursor on the new folder** so Enter / F2 / ⌘↓ act on it without an extra search step.
+- **Function-key bar height bumped** 18 → 26pt; font 11 → 12pt for legibility on Retina.
+- **EXIF Editor uses cursor fallback** — point at an image without multi-selecting and the editor opens with that file (was opening at "0 image(s)").
+- **Sheet padding tokenised** — design-system Spacing scale across all modals.
+- **Design tokens grow** semantic colors (success / warning / error / info), shadow scale (card / popover / modal), text 4-tier (added `textTertiary`), `bgSelectedActive` for the focused panel's selection, and a `focusRing` token.
+
+### Fixed
+- **Drag initiation regression** that an earlier audit's `@MainActor` annotation on `UnifylTableView` had silently introduced — reverted with a sentinel comment so it doesn't get re-introduced.
+- **Sparkle update auto-detection** when migrating from very old builds (1.0.7).
+- **Saved remote connections + recorded macros** survive schema changes (`PersistenceBackup` helper preserves the corrupt blob to a timestamped sidecar before the next save can clobber it).
+- **Multi-file remote download / upload** accumulates per-file failures into a "3 of 10 failed:" summary instead of last-error overwrites.
+- **`LocalFileSystem` errors** no longer all collapse to "directory not found"; permission denied / I/O errors / network unreachable each get distinct typed errors.
+- **`GitStatusProvider` cache eviction** — was append-only behind a 5s TTL; now caps at 256 entries with TTL-based pruning.
+- **Cloud-status `lstat` skipped** outside iCloud-rooted paths (huge listing-time win on 100K-file local directories).
+- **Folder-size flush** O(N×M) → O(batch_size) via URL→index snapshot.
+
+---
+
 ## v1.0.7 — 2026-04-19
 
 Major archive rework + Total Commander-style selection modifiers + AI onboarding + HWPX fallback, and 8 bug-hunt fixes that landed the same day.

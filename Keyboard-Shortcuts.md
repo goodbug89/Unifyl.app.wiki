@@ -83,7 +83,7 @@ Control how files are displayed.
 | Shortcut | Command | Description |
 |----------|---------|-------------|
 | `Cmd+Shift+.` | Toggle Hidden Files | Show or hide dotfiles and hidden system files |
-| `F2` | Refresh | Reload the current directory from disk |
+| `Cmd+R` | Refresh | Reload the current directory from disk (was on `F2` pre-1.1.0; F2 is now inline rename per Total Commander standard) |
 | `Ctrl+Q` | Preview Panel | Toggle the inline preview panel |
 | `Ctrl+G` | Thumbnail Grid | Toggle thumbnail grid mode |
 | `Ctrl+T` | Folder Tree | Toggle the folder tree sidebar |
@@ -256,13 +256,13 @@ Classic file manager function key mappings (F1-F8).
 | Shortcut | Command | Description |
 |----------|---------|-------------|
 | `F1` | Help | Open context-sensitive help |
-| `F2` | Refresh | Reload the current directory listing |
-| `F3` | Quick Look | Preview the cursor item using macOS Quick Look |
+| `F2` | Inline Rename | Edit the cursor row's filename in place (Total Commander standard). Shift+Arrow extends the selection within the field, ⌘A selects all, Esc cancels. **Refresh moved to `⌘R` in 1.1.0.** |
+| `F3` | Viewer Window | Open the cursor item in an independent viewer window that survives app switching (Preview-app style). For inline Quick Look, use `Space`. |
 | `F4` | Edit | Open the cursor item in the default text editor |
-| `F5` | Copy | Copy selected/cursor items to the opposite panel |
+| `F5` | Copy | Copy selected/cursor items to the opposite panel (overwrite/skip/rename dialog on conflict) |
 | `F6` | Move | Move selected/cursor items to the opposite panel |
-| `F7` | New Folder | Create a new folder |
-| `F8` | Delete | Move selected/cursor items to the Trash |
+| `F7` | New Folder | Create a new folder; cursor lands on the new folder so Enter / F2 / ⌘↓ act on it |
+| `F8` | Delete | Move selected/cursor items to the Trash (`⌘⌫` is equivalent) |
 
 > **Note:** On MacBooks with a Touch Bar, or if your keyboard requires `Fn` to access function keys, you can configure macOS to use function keys as standard keys: **System Settings** > **Keyboard** > **Keyboard Shortcuts** > **Function Keys** > enable "Use F1, F2, etc. keys as standard function keys."
 

@@ -405,6 +405,6 @@ In Smart Folder mode, an additional **Path** column appears showing the source d
 | `Ctrl+G` | Toggle Thumbnail Grid mode |
 | `Ctrl+T` | Toggle Folder Tree sidebar |
 | `Cmd+Shift+.` | Toggle hidden files |
-| `F2` | Refresh current directory |
+| `Cmd+R` | Refresh current directory (was `F2` pre-1.1.0) |
 | `Cmd+=` | Increase font size |
 | `Cmd+-` | Decrease font size |

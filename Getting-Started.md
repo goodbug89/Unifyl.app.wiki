@@ -60,7 +60,7 @@ The Unifyl window is divided into several key regions:
 |  └─────────────────────────┘  |  └──────────────────────────┘    |
 |  5 items, 2 selected (1.2 MB) |  4 items                         |
 +-------------------------------+----------------------------------+
-|  F1 Help | F2 Refresh | F3 View | F4 Edit | F5 Copy | F6 Move   |
+|  F1 Help | F2 Rename | F3 View | F4 Edit | F5 Copy | F6 Move   |
 |  F7 MkDir | F8 Delete                                            |
 +------------------------------------------------------------------+
 ```
@@ -133,8 +133,8 @@ The function key bar at the bottom of the window provides quick access to the mo
 | Key | Action | Description |
 |-----|--------|-------------|
 | `F1` | Help | Open context-sensitive help |
-| `F2` | Refresh | Reload the current directory |
-| `F3` | Quick Look | Preview the cursor item (macOS Quick Look) |
+| `F2` | Inline Rename | Edit cursor filename in place. Refresh moved to `⌘R` in 1.1.0. |
+| `F3` | Viewer Window | Open in independent viewer window (survives app switching). For Quick Look use `Space`. |
 | `F4` | Edit | Open the cursor item in the default editor |
 | `F5` | Copy | Copy selected/cursor items to the opposite panel |
 | `F6` | Move | Move selected/cursor items to the opposite panel |
