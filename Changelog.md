@@ -6,6 +6,80 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.2.0 — 2026-05-01
+
+Polish + UX clarity sweep across 19 surface areas (41 fixes / 25 additions / 7 changes), plus full UI translations for 13 additional languages.
+
+### Added
+- **Tab middle-click closes** (browser convention). Pinned tabs ignore middle-click so saved locations can't be lost.
+- **Cloud chip on remote tabs.** Tabs sitting on a remote VFS (SFTP / S3 / WebDAV / OAuth cloud) show a small cyan `cloud.fill` icon so users see at a glance which tabs are local vs over the network.
+- **Connections sidebar open/closed state persists** across launches.
+- **Status bar shows "Space preview" hint** when the cursor is on a file — boosts Quick Look discoverability.
+- **One rotating "Did you know?" tip per launch** in the status bar (pool of 12 tips). Opt-out via `defaults write … unifyl.showLaunchTips -bool false`.
+- **Cursor item info in Finder style** in the status bar — "filename · 1.5 MB · Apr 15, 2026 14:30" when nothing is marked.
+- **Recent Folders dropdown in the toolbar** (clock-arrow icon, same store as Go ▸ Recent Folders).
+- **Filter field placeholder + tooltip teach the syntax** — "Filter — try *.png or /regex/".
+- **Permission-denied panel banner offers a one-click "Open Settings"** jump straight to System Settings ▸ Privacy & Security ▸ Files and Folders.
+- **Status-bar Free space refreshes every 10 s** instead of only on first appear.
+- **Clipboard ⌘C / ⌘X / ⌘V show confirmation toasts** so the action is visible.
+- **Onboarding slide 4 — "Pick a folder to begin"** with three concrete entry actions (drag from Finder / ⌘⇧G / ⌘K).
+- **Help button in the toolbar** (`?` icon, ⌘?).
+- **Empty-folder state suggests next actions** instead of just stating the obvious.
+- **Folder Bookmarks can be reordered** by drag or right-click context menu.
+- **Go ▸ Connect to Server… (⌘K)** — standard ForkLift / Cyberduck / Finder convention.
+- **Sort By submenu now has keyboard shortcuts** (⌃⌥N / ⌃⌥S / ⌃⌥D / ⌃⌥K for Name / Size / Date / Kind).
+- **Newly bound shortcuts**: File Permissions ⌥⌘I, File History ⌥⌘J, Theme Editor ⌥⇧⌘T, Download from Remote ⇧⌘↓, Upload to Remote ⇧⌘↑.
+- **F-key labels in menus**: "Compress… (⌥F5)", "Extract to Folder… (⌥F9)", "Duplicate in Same Folder (⇧F5)", "New Text File + Edit (⇧F4)" — bindings always worked, the labels now make them discoverable.
+- **Full UI translations for 13 additional languages** — Japanese, Simplified Chinese, Traditional Chinese, German, French, Spanish, Brazilian Portuguese, Italian, Russian, Turkish, Arabic, Thai, Vietnamese — each expanded from a 57-key starter to the full 343-key surface English and Korean already shipped. Pro upgrade sheet, Settings panes, Audit Log, Team Management, AI tools, onboarding, error messages, and About view all native per locale.
+
+### Changed
+- **Destructive confirmations now follow a "name what + offer the safer alternative" pattern.** Permanent delete (⇧F8), Port Viewer Force Quit, and Duplicate Finder bulk delete each name the target and recommend the safer route ("Use F8 instead to move to Trash safely").
+- **Pro upgrade sheet explains what the locked feature does, not just its name.** 30+ Pro features got a `shortDescription`. Headline names the trigger; body answers "what does this thing do?".
+- **Trial-active chip on the upgrade sheet** — orange hourglass capsule reads "Free trial active · N days remaining".
+- **Toolbar Back / Forward / Up disable when there's nowhere to go**, with a tooltip explaining why.
+- **Toast / status messages name the file and the action result** — "Cleared all tags from 'file.txt'" instead of "Tags removed: file.txt".
+- **Move-to-Trash confirmation reads as a question, not an interrogation** — "Move 'filename' to the Trash? You can restore it from the Trash if you change your mind."
+- **Settings ▸ Timing labels rewritten in plain language** — "Spring-loaded folder delay" → "Folder hover-to-open delay".
+
+### Fixed
+- **Folder move appearing "to do nothing" after a stuck drag flag.** Added a 10-second watchdog so the panel always recovers if AppKit's `endedAt` callback is missed.
+- **File drag in CloudStorage / iCloud / OneDrive folders no longer "snaps back" mid-drag.** Cloud-status monitor short-circuits when status hasn't actually changed.
+- **`FileTableView` defers `updateItems` while a drag session is active** — background updates from the file watcher / folder-size calc / git status no longer abort the drag.
+- **Bookmark row reorder works on the row content, not just the separator** — replaced `List` + `.onMove` with `ScrollView` + per-row `.draggable`.
+- **Status bar item count now matches the size total** — both numbers come from a single cached pass that excludes the synthetic `..` row.
+- **Delete now refreshes the inactive panel too** — when both panels point at the same directory, both reload.
+- **⌘F now toggles the toolbar filter** — pressing it again clears and returns focus.
+- **New Folder (⌘N) and New Text File (⇧F4) are now undoable via ⌘Z.**
+- **Pasting from the clipboard skips deleted sources cleanly** instead of bailing on the first miss; surfaces a humane message naming the missing files.
+- **Corrupt `unifyl_file_history` JSON no longer silently wipes the user's full Recent-Files list** — routes through `PersistenceBackup.stashCorruptUserDefaultsBlob` recovery.
+- **Theme preset switch invalidates the file-table row cache** so colours don't lag.
+- **FTP transfers no longer hang forever when the server stalls mid-stream** — added `--max-time 300`.
+- **Anonymous FTP via saved connections now actually connects** — `--anonymous-ftp` was an rclone flag pasted into curl; replaced with `-u anonymous:anonymous@unifyl.local`.
+- **Failed copy no longer leaves a half-written destination file on disk.**
+- **`cd ~/Documents` (and any tilde-prefixed path) now works in the inline command bar.**
+- **Go to Folder (⇧⌘G) accepts paths copied from Terminal or Finder** — strips `file://` prefix, unescapes `\ `.
+- **Status-bar total size no longer recomputes O(N) on every render** — cached and refreshed only on `items.count` change.
+- **Filter that hides every item now shows "No Matches" with a Clear Filter button** instead of "Empty Folder".
+- **Cancelling a running file operation from the queue bar actually stops it.**
+- **Connections sidebar rows are click-anywhere and keyboard-activatable** with proper VoiceOver labels.
+- **Toolbar buttons have proper VoiceOver labels** — Back / Forward / Up / Bookmarks / Connections / Hidden Files / font-size were icon-only with `.help(...)` tooltips that VoiceOver doesn't read.
+- **Korean translations added for Git Panel / AI Classify / Checksum / About surfaces** — buttons that were appearing in English under Korean system locale.
+- **AI Classify empty state no longer renders broken plurals in non-English locales** — separate templates for `Analyse 1 file …` vs `Analyse %d files …`.
+- **Settings ▸ Keyboard Shortcuts ▸ Reset All / Reset Category now confirm** before destroying customisations.
+- **Cancel button on the file-operation progress dialog reflects the press immediately** — title flips to "Cancelling…" and the button disables.
+- **Overall progress bar can no longer jump backward between files** — clamped monotonic.
+- **Loading spinner no longer flashes on fast directory loads** — debounced 250 ms.
+- **Spring-loaded folder no longer auto-opens the wrong folder** when the listing mutates mid-drag.
+- **`UnifylFileError` and `VectorIndexError` conform to `LocalizedError`** — no more "error 4" raw enum dumps.
+- **Right-click on a file moves the cursor to the clicked row** (TC parity).
+- **Selection survives switching to another window and back** — remap by URL across the listing swap.
+- **Stale error banner clears on each directory reload** — no more sticky red banner across navigation.
+- **Inline rename commit returns keyboard focus to the file table.**
+- **⌃⇥ tab cycling lands keyboard focus back on the file table** even if a filter field had it.
+- **Closing a tab clamps `cursorIndex` to the surviving tab's item count** — no more silent arrow-key no-ops.
+
+---
+
 ## v1.1.0 — 2026-04-30
 
 Quality + standards-compliance release. Big focus on legacy-format

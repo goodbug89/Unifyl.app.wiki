@@ -48,10 +48,13 @@ These shortcuts control file and tab management operations.
 | `Cmd+Shift+D` | Move to Opposite Panel | Alternative shortcut for moving to the opposite panel |
 | `F8` | Delete | Move selected/cursor items to the Trash |
 | `Cmd+Delete` | Delete Selected | Alternative shortcut for deleting selected items |
-| `Shift+F5` | Compress to ZIP | Compress selected items into a ZIP archive |
-| `Shift+F9` | Extract to Folder | Extract an archive to a named folder |
+| `Shift+F5` | Duplicate in Same Folder | Duplicate cursor item in the current folder |
+| `Opt+F5` | Compress | Open the Compress dialog (zip/7z/tar) |
+| `Opt+F9` | Extract to Folder | Extract an archive to a named folder |
+| `Shift+F4` | New Text File + Edit | Create a blank text file and open it for editing |
 | `Cmd+I` | Get Info | Show detailed file information (size, dates, permissions) |
-| *(unassigned)* | File Permissions | Edit POSIX file permissions |
+| `Opt+Cmd+I` | File Permissions | Edit POSIX file permissions (added in v1.2.0) |
+| `Opt+Cmd+J` | File History | Show file operation history (added in v1.2.0) |
 | *(unassigned)* | Regex Rename | Open the Regex Rename tool |
 | *(unassigned)* | Batch Change Extension | Change file extensions in batch |
 | *(unassigned)* | Extract Here | Extract archive contents to the current directory |
@@ -89,11 +92,12 @@ Control how files are displayed.
 | `Ctrl+T` | Folder Tree | Toggle the folder tree sidebar |
 | `Cmd+=` | Increase Font Size | Make the file list font larger (max 24pt) |
 | `Cmd+-` | Decrease Font Size | Make the file list font smaller (min 9pt) |
-| *(unassigned)* | Sort by Name | Sort the file list by filename |
-| *(unassigned)* | Sort by Size | Sort the file list by file size |
-| *(unassigned)* | Sort by Date | Sort the file list by modification date |
-| *(unassigned)* | Sort by Kind | Sort the file list by file type/extension |
-| *(unassigned)* | Theme Editor | Open the theme customization editor |
+| `Ctrl+Opt+N` | Sort by Name | Sort the file list by filename (added in v1.2.0) |
+| `Ctrl+Opt+S` | Sort by Size | Sort the file list by file size (added in v1.2.0) |
+| `Ctrl+Opt+D` | Sort by Date | Sort the file list by modification date (added in v1.2.0) |
+| `Ctrl+Opt+K` | Sort by Kind | Sort the file list by file type/extension (added in v1.2.0) |
+| `Opt+Shift+Cmd+T` | Theme Editor | Open the theme customization editor (added in v1.2.0) |
+| `Cmd+?` | Help | Open the in-app help (added in v1.2.0; toolbar `?` button mirrors this) |
 
 > **Note:** Sort by column can also be triggered by clicking the column header directly.
 
@@ -110,11 +114,13 @@ Move between directories, panels, and history.
 | `Cmd+Up` | Up | Navigate to the parent directory |
 | `Cmd+Shift+H` | Home | Jump to the home directory |
 | `Cmd+Shift+G` | Go to Folder | Open the path input dialog |
-| `Cmd+B` | Bookmarks | Open the bookmarks panel |
-| *(menu only)* | Recent Folders | Frecency-ranked list of last 40 visited directories under `Go > Recent Folders` (added in v1.0.7) |
+| `Cmd+B` | Bookmarks | Open the bookmarks panel (rows are reorderable via drag or right-click in v1.2.0) |
+| `Cmd+K` | Connect to Server… | Open the new-connection sheet (SFTP/FTP/WebDAV/S3/cloud) — added in v1.2.0; mirrors ForkLift / Cyberduck / Finder convention |
+| *(toolbar / menu)* | Recent Folders | Toolbar dropdown (clock-arrow icon, added in v1.2.0) plus `Go > Recent Folders` menu — frecency-ranked list of last 40 visited directories |
+| `Cmd+Shift+Down` | Download from Remote | Pull selected files from a remote panel down to local (added in v1.2.0) |
+| `Cmd+Shift+Up` | Upload to Remote | Push selected files from local up to a remote panel (added in v1.2.0) |
 | `Tab` | Switch Panel Focus | Toggle keyboard focus between left and right panels |
 | `Cmd+Shift+S` | Smart Folder Cart | Open the Smart Folder cart panel |
-| *(unassigned)* | File History | Show file operation history |
 | *(unassigned)* | Save Layout | Save the current panel/tab layout |
 | *(unassigned)* | Restore Layout | Restore a previously saved layout |
 
