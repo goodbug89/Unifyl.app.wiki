@@ -4,7 +4,7 @@
 
 **Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v1.1.0 (2026-04-30). Highlights: legacy CJK ZIP filename auto-decoding (Chinese GBK / Japanese Shift-JIS / Korean EUC-KR), HWP / HWPX → PDF with Hancom-app fallback, F2 inline rename (Total Commander standard; refresh moved to ⌘R), main-window frame autosave across launches, F3 viewer windows that survive app-switching, archive-extract overwrite confirmation dialog, EXIF Editor cursor fallback, function-key bar height bump, archive entry mtime preservation. See [Changelog](Changelog) for the full list.
+> **Latest release:** v1.2.0 (2026-05-01). Highlights: 19-surface UX polish sweep (41 fixes / 25 additions / 7 changes), tab middle-click closes, cloud chip on remote tabs, Recent Folders toolbar dropdown, ⌘K Connect to Server, Sort By keyboard shortcuts (⌃⌥N/S/D/K), reorderable Folder Bookmarks, ⌘? Help button, status bar Quick Look hint + Finder-style cursor item info, "Did you know?" launch tips, Pro upgrade sheet now explains each locked feature, destructive confirmations name what + offer the safer alternative, drag stability across CloudStorage/iCloud/OneDrive, monotonic progress bars, debounced loading spinners, undoable New Folder / New Text File, and **full UI translations for 13 additional languages** (ja / zh-Hans / zh-Hant / de / fr / es / pt-BR / it / ru / tr / ar / th / vi). See [Changelog](Changelog) for the full list.
 
 ---
 
