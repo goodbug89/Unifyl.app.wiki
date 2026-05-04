@@ -10,6 +10,14 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 Polish + UX clarity sweep across 19 surface areas (41 fixes / 25 additions / 7 changes), plus full UI translations for 13 additional languages.
 
+> **Same-day respin builds (2026-05-05).** ShortVersionString remained `1.2.0` while CFBundleVersion bumped through 16 → 17 → 18 → 19 to fix shipped UI that had silent backends:
+> - **build 16** — In-app Help / User Manual updated end-to-end for v1.2.0 (was v1.0 era), now shipped in **all 15 languages** (was English + Korean only). Fixes a Help locale bug where the WKWebView always rendered Korean regardless of system language (un-localized base `manual.html` masked lproj resolution).
+> - **build 17** — Drops a v1.0-era 4-tier (FREE/PRO/AI/TEAM) Edition Comparison table from every shipped manual; current model is just Free + Pro, with all AI tools included in Pro.
+> - **build 18** — Hides Tools ▸ Team Management… (menu + Command Palette) behind a `unifyl.enableTeamPilot` opt-in default. The team UI shipped publicly but the `TeamSyncClient` backend doesn't, so Send Invite silently no-op'd.
+> - **build 19** — Hides the three "Native OAuth" connection types (Google Drive / Dropbox / OneDrive Native) from the New Connection picker — their `OAuth2Configuration` ships placeholder client IDs (`YOUR_GOOGLE_CLIENT_ID` etc.) so Authorize always failed PKCE handshake. The rclone-based variants stay visible. Settings ▸ Companion now shows an "iOS Companion app pending App Store" notice above the server toggle so users don't read "Enable Companion Server" + "0 paired devices" as a broken feature.
+>
+> Sparkle picks up each build-number bump.
+
 ### Added
 - **Tab middle-click closes** (browser convention). Pinned tabs ignore middle-click so saved locations can't be lost.
 - **Cloud chip on remote tabs.** Tabs sitting on a remote VFS (SFTP / S3 / WebDAV / OAuth cloud) show a small cyan `cloud.fill` icon so users see at a glance which tabs are local vs over the network.
