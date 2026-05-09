@@ -6,6 +6,16 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.2.1 — 2026-05-10
+
+Patch release closing two more "shipped UI, missing gate or stale copy" gaps caught during a deep audit five days after 1.2.0 build 19.
+
+### Fixed
+- **`Ctrl+M` (Total Commander Multi-Rename alias) now goes through the Pro feature gate.** The keyboard shortcut opened the Multi-Rename sheet directly without the `isUnlocked(.multiRename)` check the menu and Command Palette already had — Free users could trigger a Pro feature for free via the alias. Now request-upgrade-sheet on Free, open-the-sheet on Pro.
+- **Help / User Manual FAQ no longer cites the dropped 4-tier pricing model.** A leftover sentence from the v1.0-era pricing — "Requires the AI tier ($59.99) or higher." — sat in every shipped manual's FAQ even after the 1.2.0 build-17 sweep cleaned the Edition Comparison table. All 15 localized manuals now read "Included with Pro." in the user's language. Mirrors the rest of the now-2-tier pricing copy elsewhere in the app.
+
+---
+
 ## v1.2.0 — 2026-05-01
 
 Polish + UX clarity sweep across 19 surface areas (41 fixes / 25 additions / 7 changes), plus full UI translations for 13 additional languages.
