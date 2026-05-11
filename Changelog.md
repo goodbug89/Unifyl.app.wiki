@@ -6,6 +6,33 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.2.2 — 2026-05-11
+
+Multi-axis polish pass on top of 1.2.1, accumulated across multiple audit-driven sessions.
+
+### Added
+- **193 previously-hardcoded UI strings localized into all 14 non-English locales** (ja, ko, zh-Hans, zh-Hant, de, fr, es, pt-BR, it, ru, tr, ar, th, vi). Roughly half of the app's `Text(...)` literals — mostly inside viewer / tool sheets (Checksum, AI Auto-Classify, AI Search, App Uninstaller, Audio Converter, SSH Tunnel, Git History, File X-Ray, PDF Convert, Theme presets, etc.) — had no entries in `Localizable.strings`, so non-English locale users saw English fallback text in those surfaces despite the rest of the app being native. Each locale now ships +193 entries (343 → 536 keys).
+- **Onboarding slide 4 ("Pick a folder to begin") now localized in all 15 languages.** The slide was added in 1.2.0 but its 5 `NSLocalizedString` keys were never added to `Localizable.strings`, so 14 non-English locale users saw the English `value:` fallback for the post-onboarding "now what?" guidance.
+- **`.stringsdict` plural rules for 5 hardcoded English `(s)` patterns.** AppViewModel (clipboard sources missing), AIRenameView ×2 (rename suggest / will-rename count), EnterpriseTeamView (member count), DuplicateFinderView (will-go-to-Trash count) used to render "5 파일s" / "5 ファイルs" in non-English locales because the code embedded `count == 1 ? "" : "s"`. macOS plural infrastructure (CLDR rules per locale) now picks the right form.
+- **`Error.humaneMessage` extension** maps low-level Foundation / POSIX / NSURLError codes to localized user-facing strings. Falls through to `errorDescription` for `LocalizedError` types and to `localizedDescription` as last resort.
+- **Viewer NSPanel windows now persist size + position across launches.** The Hex / Log / Git / EXIF / Compare / Dir Compare / Media / Docker / Git History / Process Map / Port Viewer / Theme Editor / 3-Way Merge / File Preview viewer windows used to open at the same default-centered + offset rect every time. They now derive a per-viewer autosave key from the title prefix (e.g. "Hex: foo.bin" → key "Hex"), so AppKit persists the frame and restores it on the next open.
+
+### Changed
+- **All ~112 user-facing error banners now route through `error.humaneMessage`** instead of `error.localizedDescription`. AppViewModel (26 sites), FileOperationManager (10), AIEngineViewModel (7), PanelViewModel (5), ConnectionViewModel (1), TeamSettingsView (4), TeamOnboardingSheet (2), AuditLogView (2), plus 55 sites across 43 view-layer files. Result: localized messages for `EACCES` / `ENOSPC` / `ENOENT` / `EBUSY` / etc. instead of raw English `localizedDescription` from the system.
+- **93 semantic color literals migrated to DesignTokens.** `.foregroundStyle(.green / .red / .orange)` for success / error / warning intent now route through `DesignTokens.Colors.success / .error / .warning` so the status palette can be re-tuned in one place. Visual values unchanged (`#34D399` / `#F87171` / `#F59E0B`).
+
+### Fixed
+- **18 Xcode build warnings cleared.** PortViewerView's `errData` was a captured `var Data()` mutated from `Pipe.readabilityHandler` callbacks while the outer `Task.detached` owned the closure scope — Swift 6 strict concurrency flagged it as a real data race; wrapped in a lock-protected `ErrDataBox`. UnifylTests' `override func setUp() / tearDown()` were declared without `async throws` in `@MainActor` classes, breaking MainActor isolation; converted to async-throws variants. Cloud HTTP calls (Dropbox/Google/OneDrive — `post`/`patch`/`delete` × 8) had unused results that look like silent fails — made the discard explicit with `_ = try await ...`. Plus 1 var→let cleanup and 3 unused-let → `_` cleanups in tests.
+- **Hidden-file toggle (⌘⇧.) now persists across launches.** `AppViewModel.showHiddenFiles` was a plain `var` initialised to `false`, so every relaunch reset it. Added a `didSet` observer mirroring the existing `splitRatio` / `bookmarks` persistence pattern (`@AppStorage` doesn't compose with `@Observable`'s init-accessor synthesis).
+- **OAuth callback URL scheme now declared in `Info.plist`.** `OAuth2Configuration` ships `redirectURI = "com.unifyl.basic://oauth2/callback"` for Native Google Drive / Dropbox / OneDrive providers, but `CFBundleURLTypes` was missing — macOS had nowhere to route the callback, so the auth flow would hang forever. (Native OAuth providers are still gated behind `unifyl.enableOAuthPilot` while their client IDs remain placeholders.)
+- **Smart quote / dash / period / text-replacement substitutions disabled app-wide.** macOS NSTextField default was ON, silently mangling file names typed into inline rename, ⇧⌘G Go to Folder, and the inline command bar. Per-app default, doesn't touch system-wide settings.
+- **CustomTheme load + import use PersistenceBackup on schema drift.** `try?` was returning nil when the on-disk theme JSON failed to decode (typical after an upgrade adds a new color token), and the next `save()` overwrote the disk file with `[]`. Now stashes the corrupt file via `PersistenceBackup.stashCorruptFile`.
+- **`applicationWillTerminate` flushes UserDefaults before quit.** Quick ⌘Q after a bookmark add could lose the entry on systems that hadn't auto-synced defaults yet.
+- **URLSession `timeoutInterval`.** TeamSyncClient gets 15s (matches LemonSqueezyClient); IconThemeManager per-asset SVG fetch caps at 30s and the manifest JSON download at 60s.
+- **A11y polish on tab bar + status bar.** TabBar's `xmark` close button gained `.accessibilityLabel("Close Tab")` (was announcing as generic "button"); the `pin.fill` and `cloud.fill` chips on the tab title and PanelStatusBar's optional toast icon gained `.accessibilityHidden(true)` because they're decorative.
+
+---
+
 ## v1.2.1 — 2026-05-10
 
 Patch release closing two more "shipped UI, missing gate or stale copy" gaps caught during a deep audit five days after 1.2.0 build 19.
