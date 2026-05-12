@@ -96,17 +96,6 @@ Unifyl은 **Free**와 **Pro** 두 가지 티어로 제공됩니다. Free 티어�
 | 강화된 중복 탐지 | - | Yes |
 | 정리 추천 | - | Yes |
 
-### 팀 기능 (Pro 전용)
-
-| 기능 | Free | Pro |
-|---------|:----:|:---:|
-| 팀 관리 | - | Yes |
-| 감사 로그 | - | Yes |
-| 정책 엔진 | - | Yes |
-| SSO 인증 | - | Yes |
-| 공유 북마크 | - | Yes |
-| 공유 테마 | - | Yes |
-
 ---
 
 ## 14일 무료 체험
@@ -275,7 +264,7 @@ Unifyl의 모든 기능은 필요한 티어와 함께 `Feature` enum에 선언�
 
 **Free 기능** (11개): `dualPane`, `basicSearch`, `ftpSftp`, `zipRead`, `bookmarks`, `commandPalette`, `inlineTerminal`, `fileHistory`, `checksum`, `filePermissions`, `gitStatus`
 
-**Pro 기능** (40개 이상): 모든 도구, AI 기능, 팀 관리를 포함한 그 외 모든 기능.
+**Pro 기능** (40개 이상): 모든 고급 도구와 AI 기능을 포함한 그 외 모든 기능.
 
 `FeatureGateManager`는 `Feature.requiredTier`를 `AppTier.current`와 대조합니다.
 - 사용자의 티어가 필요한 티어 이상이면 기능에 접근할 수 있습니다

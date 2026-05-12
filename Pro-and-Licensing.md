@@ -96,17 +96,6 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 | Enhanced Duplicates | - | Yes |
 | Organization Recommendations | - | Yes |
 
-### Team Features (Pro Only)
-
-| Feature | Free | Pro |
-|---------|:----:|:---:|
-| Team management | - | Yes |
-| Audit log | - | Yes |
-| Policy engine | - | Yes |
-| SSO authentication | - | Yes |
-| Shared bookmarks | - | Yes |
-| Shared themes | - | Yes |
-
 ---
 
 ## 14-Day Free Trial
@@ -275,7 +264,7 @@ Every feature in Unifyl is declared in the `Feature` enum with its required tier
 
 **Free features** (11): `dualPane`, `basicSearch`, `ftpSftp`, `zipRead`, `bookmarks`, `commandPalette`, `inlineTerminal`, `fileHistory`, `checksum`, `filePermissions`, `gitStatus`
 
-**Pro features** (40+): Everything else, including all tools, AI features, and team management.
+**Pro features** (40+): Everything else, including all advanced tools and AI features.
 
 The `FeatureGateManager` checks `Feature.requiredTier` against `AppTier.current`:
 - If the user's tier meets or exceeds the required tier, the feature is accessible
