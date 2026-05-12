@@ -1,5 +1,7 @@
 # Unifyl Basic - macOS AI-Powered Dual-Pane File Manager
 
+> 🇰🇷 [한국어로 보기 (Read in Korean)](Home-ko)
+
 ![Unifyl Dual Pane Interface](images/hero-dual-pane.png)
 
 **Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
