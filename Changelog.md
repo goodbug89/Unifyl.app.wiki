@@ -6,6 +6,72 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.3.1 — 2026-05-26
+
+CJK power-user focus + Mac App Store infrastructure. F4–F7 of the CJK wedge shipped together with the parallel sandbox-ready Xcode target.
+
+### Added — CJK wedge (cont. from 1.3.0)
+- **F4 Messenger / cloud folder auto-bookmarks.** `AutoBookmarkScanner` detects 12 known attachment paths — KakaoTalk, LINE, WeChat, Telegram, Discord, Slack, iCloud Drive, Google Drive, Dropbox, OneDrive, Box, pCloud — and surfaces them as sidebar bookmarks when present on disk. Removes the "where did my KakaoTalk download go?" hunt.
+- **F5 Full-width ↔ half-width search folding.** Typing `Unifyl` matches `Ｕｎｉｆｙｌ` (and vice versa). Implemented via CFStringTransform with an opt-out toggle in Settings → General → Search. Pure-ASCII queries pay zero cost (early-exit).
+- **F6 Encoding conversion action.** Right-click a CP949 / EUC-KR / Shift-JIS / GBK / Big5 text file → "Convert to UTF-8". Detection sweeps the file header (chardet-style); Replace-Original writes a `.unifyl-bak.<unixtime>.<ext>` sidecar BEFORE rewriting so power-cut interruptions leave recoverable bytes on disk. The whole batch is one `FileOperationHistory.encodingConvert` op — Cmd-Z restores every converted file at once.
+- **F7-lite Korean government form heuristic detection.** `KoreanGovFormDetector` recognises 31 high-density Korean form signature phrases (주민등록번호, 사업자등록번호, 신청인, 별지 제 X 호 서식, etc.); threshold of 3 distinct hits keeps single-mention false positives out. 256 KB scan window caps latency at ~100 ms on 1 MB documents. HWPX preview shows a tinted pill badge for matched documents with the matched phrases on hover. Foundation work for the full F7 fingerprint database (3 of 50 seed entries committed; corpus capture user-driven).
+
+### Added — Mac App Store readiness
+- **Parallel `UnifylMASLite` Xcode target.** Same source tree as Direct, different settings: `com.unifyl.app.maslite` bundle ID (vs `com.unifyl.app`), `Info.MASLite.plist` (no Sparkle keys, no custom URL scheme), `Unifyl.MASLite.entitlements` with `app-sandbox=true`, no Sparkle SPM dependency, no 7zz / unalz `Resources/bin/` postBuildScript. Both targets `xcodebuild` BUILD SUCCEEDED. The two `.app` bundles can be installed side-by-side on one Mac.
+- **9 / 9 `[drop]` Process() sites wrapped with `#if MAS_LITE`.** ScriptRunner, InlineTerminal, CommandLineBar, SSHTunnel, DockerExplorer, PortViewer, ProcessFileMap, NewConnectionSheet ssh-keygen, MediaConverter ffmpeg, AudioConverter afconvert, PDFConvertSheet osascript, AboutView git fallback. Each MAS_LITE branch returns or throws a localized "feature unavailable" message via a typed `LocalizedError` enum.
+- **First true `[lib]` migration.** `PDFConvertSheet.convertDocToPDF` no longer spawns `/usr/bin/textutil` — reads `Data(contentsOf:)` off-main, constructs `NSAttributedString(data:options:documentAttributes:)` on the main actor (TextKit Cocoa importers sniff the document type from the data prefix — the same path textutil(1) wraps internally), renders to PDF via a new `renderAttributedToPDF` helper shared with the existing text-to-PDF path.
+
+### Changed
+- **Hangul → Hanja search expansion: 15.6× faster** (563 ms → 36 ms on 10K items). Switched single-character Hanja candidates from substring scan to `Set<Character>` membership over haystack chars. Multi-character candidates (Romaji segments, fullwidth-folded forms) still use the substring path. Korean type-ahead is now instant on listings up to 50K items.
+- **15-locale stub messages** for all new MAS-Lite "feature unavailable in the Mac App Store variant — use the direct download from unifyl.app …" surfaces. `make audit` parity at 0 drift across en / ko / ja / zh-Hans / zh-Hant / de / fr / es / pt-BR / it / ru / tr / ar / th / vi.
+
+### Fixed
+- **AzureBlobFileSystem paging loop force-unwrap** rewritten as a safer `marker.map { !$0.isEmpty } ?? false` so a future contributor doesn't trip over the unwrap.
+- **CustomTheme.exportTheme write failures** now surface to the UI instead of being silently swallowed by `try?`.
+- **EncodingConvertSheet main-actor blocking** during multi-file batches: detect + convert now hop to `Task.detached`; `Detection` and `ConversionResult` marked `Sendable` for the boundary crossing.
+
+---
+
+## v1.3.0 — 2026-05-17
+
+CJK power-user wedge — F1, F2, F3 — plus the global outer shell (15-language landing pages, 14 translated READMEs, all 15 locales for `InfoPlist.strings`, RTL Arabic support, 5-language marketing copy files, 4 business planning docs).
+
+### Added — CJK wedge
+- **F1 ALZ archive support.** `.alz` (Korean legacy format from ESTsoft's ALZip) now extracts via a bundled `unalz` binary (kippler/unalz, BSD-licensed, universal arm64 + x86_64, codesigned). Read-only — listing, extract-all, selective-extract. EGG (also ESTsoft) deferred to a 1.3.x patch — no maintained open-source extractor exists.
+- **F2 HWPX inline preview.** Hancom Office's XML format (`.hwpx`) previews inline in the file panel via a pure-Swift section-XML text extractor. 6 parser tests cover empty / multi-paragraph / XML entities / multi-run paragraphs / real HWPX fixture.
+- **F3 Multilingual filename search.** Type `wen` → matches `文書 / 文件 / 文字` (Pinyin → Hanzi via CC-CEDICT-derived map); type `tokyo` → matches `東京` (Romaji → Kana → Kanji); type `한글` → matches `韓國語` (Hangul → Hanja via Unihan map). Bundled JSON resource data; per-transform tests. Opt-out toggle in Settings → General; telemetry counts expansion-driven hits for future tuning.
+
+### Added — Global outer shell
+- **Landing page in 15 languages.** `docs/landing/` is now built per-locale from `keys.{locale}.json` + a shared template via `scripts/build_landing_i18n.py`. Each variant ships with the correct `lang`/`dir` attribute, hreflang map (15 + x-default), OG locale tag, and an in-nav language switcher. Arabic gets `dir="rtl"`. Hosting layout: `/` is English (canonical), `/ja/`, `/de/`, `/zh-Hans/`, etc.
+- **Translated READMEs** for the top 5 locales: `README.ja.md`, `README.zh-Hans.md`, `README.de.md`, `README.es.md`, `README.fr.md`. Language-switcher banner on the canonical English README.
+- **InfoPlist.strings × 15.** `Unifyl/Resources/{locale}.lproj/InfoPlist.strings` localizes `NSHumanReadableCopyright` in all 15 locales.
+- **Marketing copy files for 5 languages.** `docs/marketing/i18n/copy.{ja,zh-Hans,de,es,fr}.md` ship reusable per-locale tagline / long description / category tags / pricing phrasing / CTA variants.
+
+### Fixed
+- **RTL (Arabic) navigation directionality.** 7 SF Symbols that used literal-direction variants now use auto-mirroring directional variants. Toolbar back/forward, breadcrumb separators in PathBarView and ArchivePathBarView, rename-flow indicators in MultiRenameView / RegexRenameView / LargeFileFinderView. Bidirectional icons (`arrow.left.arrow.right`) left as-is.
+
+---
+
+## v1.2.3 — 2026-05-13
+
+Polish pass on top of 1.2.2, accumulated across multiple audit-driven sessions.
+
+### Added
+- **Universal undo for encoding conversion.** Predecessor work for F6 — the Replace-Original write path records a `FileOperationHistory.encodingConvert` op with `.unifyl-bak.<unixtime>` sidecars so Cmd-Z restores the original bytes for the whole batch.
+- **10K-item search performance benchmark suite.** New `PerformanceTests` suite in UnifylCore exercises ASCII substring, CJK substring, multilingual expansion, fullwidth fold, regex, and glob paths against a 10K-item synthetic listing. Budget assertions catch regressions before release.
+
+### Changed
+- **2 NSAlert sites in sheet-hosted views switched to `beginSheetModal(for:)`** instead of `runModal()`. NLCommandPreviewSheet and AIEngineViewModel.applyKeepBest — same family as the PDF Tool sheet-modal fix earlier in 1.2.x.
+- **15 persistence sites route corrupt blobs through `PersistenceBackup`** instead of `try?`-wiping user data. SSHTunnels, ScheduledTasks, OAuth tokens (Keychain), IncrementalBackup profiles, FileColorSettings, IconThemeManager × 3, SSOAuthManager × 2 (Keychain), KeychainService.debugLoadAll, SecurityBookmarkManager, RecentPathsStore, Companion SessionManager, CompanionServerConfig.
+- **AIEngine no longer crashes when every vector-index disk path fails.** Falls back to SQLite `:memory:` so AI search keeps working for the session.
+
+### Fixed
+- **`Select PDF…`** (and every other Browse-for-file button inside a sheet) now actually opens the panel. 9 sites across 7 views (PDF Tool, Folder Report export, SSH Tunnel key chooser, Large-File Finder scan root, Scheduled Task pickers, Audio Converter output folder, Audio Metadata album-art) plus 14 more found in an audit follow-up.
+- **All 7 hardcoded English alert + confirmation-dialog titles** now ship native translations in all 15 locales.
+- **Companion error messages** now ship native translations in all 15 locales instead of always rendering in Korean.
+
+---
+
 ## v1.2.2 — 2026-05-11
 
 Multi-axis polish pass on top of 1.2.1, accumulated across multiple audit-driven sessions.

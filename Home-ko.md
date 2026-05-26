@@ -6,7 +6,7 @@
 
 **Unifyl Basic**은 macOS를 위해 네이티브로 제작된 차세대 AI 기반 듀얼패인 파일 매니저입니다. Total Commander의 파워 유저 기능성, ForkLift의 디자인 품격, 그리고 로컬 AI 처리의 지능을 하나의 프리미엄 파일 관리 경험으로 결합했습니다.
 
-> **최신 릴리스:** v1.2.2 (2026-05-11). 다축 폴리시 패스 — 193개의 하드코드된 UI 문자열을 14개 비영어 로케일로 현지화 (Checksum / AI / SSH Tunnel / Git History / File X-Ray 등); 5개의 하드코드된 영어 복수형 패턴을 `.stringsdict`로 이전하여 15개 로케일에 CLDR 복수형 규칙 적용; 새로운 `Error.humaneMessage` 확장 + 약 112개의 사용자 대상 오류 지점을 원시 `.localizedDescription`에서 전환; 뷰어 NSPanel 창이 이제 뷰어 유형별 자동 저장으로 크기+위치를 유지; 93개의 `.green/.red/.orange` 리터럴을 `DesignTokens.Colors` 시맨틱 토큰으로 마이그레이션; 18개의 Xcode 빌드 경고 해소 (PortViewerView 데이터 레이스, UnifylTests `setUp/tearDown` async-throws, Cloud HTTP 미사용 결과); 숨김 파일 토글 ⌘⇧.이 이제 실행 간에 유지됨; OAuth 콜백 URL 스킴 등록; 스마트 따옴표/대시 자동 치환 비활성화 (파일 이름 변경 시 `"file.txt"`를 더 이상 망가뜨리지 않음); TeamSync/IconTheme에 URLSession `timeoutInterval` 추가; 탭 바 + 상태 표시줄 a11y 레이블. 전체 목록은 [변경 로그](Changelog-ko)를 참조하세요.
+> **최신 릴리스:** v1.3.1 (2026-05-26). CJK 파워 유저 집중 + MAS-Lite 인프라. **CJK wedge F4–F7 출하**: 메신저 / 클라우드 폴더 자동 북마크 (KakaoTalk · LINE · WeChat · iCloud Drive — 12개 경로), 全角 ↔ 半角 검색 폴딩 (`Ｕｎｉｆｙｌ`로도 `Unifyl` 매칭), EUC-KR / Shift-JIS / GBK → UTF-8 인코딩 변환 + 범용 Undo (`.unifyl-bak.<unixtime>` sidecar), 한국 정부서식 휴리스틱 검출 (31개 시그니처 phrase, threshold 3, 1MB 문서 ≤100ms) + HWPX 미리보기에 배지 표시. **MAS-Lite Xcode 타겟**이 Direct 배포와 나란히 sandboxed로 출하 — `com.unifyl.app.maslite` bundle ID, Sparkle / 7zz / unalz 모두 부재, 9 / 9 `[drop]` Process() 사이트 `#if MAS_LITE` wrap, 첫 번째 진짜 `[lib]` 마이그레이션 완료 (PDFConvertSheet textutil → NSAttributedString 인-프로세스). 성능: Hangul → Hanja 검색 expansion **15.6배 가속** (10K items에서 563ms → 36ms). 1.3.0 (CJK wedge F1–F3: ALZ 아카이브 추출, HWPX 인라인 미리보기, Pinyin / Romaji / 한글-한자 파일명 검색)는 2026-05-17 출하. 전체 목록은 [변경 로그](Changelog-ko)를 참조하세요.
 
 ---
 
