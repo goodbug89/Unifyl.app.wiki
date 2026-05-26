@@ -33,7 +33,7 @@
 |---------|-------------|
 | **Dual-Pane Layout** | Side-by-side panels with independent tabs, navigation history, and sort orders |
 | **Tabbed Browsing** | Multiple tabs per panel, workspace save/restore across sessions |
-| **Function Key Bar** | F1-F8 classic file manager commands always visible at the bottom |
+| **Function Key Bar** | F1-F8 classic file manager commands shown at the bottom (ON by default — toggle via View → Show Function Key Bar or Settings → General) |
 | **Advanced Search** | Multi-criteria boolean search with filename, extension, size, date, content, tags, and regex |
 | **Smart Folders** | Virtual file cart -- collect files from any directory and operate on them as a batch |
 | **Preview Mode** | Inline preview panel for images, text, PDFs, and media files |
