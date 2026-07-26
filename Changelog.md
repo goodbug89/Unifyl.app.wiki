@@ -6,6 +6,146 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.6.3 — 2026-07-22
+
+### Added
+- **Tips.** A card-per-feature tour of everything Unifyl can do: one tip on every launch (rotating through the whole catalog), Previous/Next to browse all of them, and a "Don't show tips at launch" checkbox for opting out. Help ▸ Tips… and the command palette reopen it any time. Cards are generated from the localized feature catalog, so all 15 languages come along; a curated set carries handwritten usage hints with real shortcuts; Pro features wear a PRO badge with an unlock button on the free tier; and the Mac App Store build automatically skips cards for features that edition doesn't include.
+
+---
+
+## v1.6.2 — 2026-07-20
+
+Mac App Store hardening plus a batch of visibility and cloud-safety fixes.
+
+### Added
+- **File ▸ New Window (⌘N).** Closing the main window previously left no menu item to reopen it. The File menu's standard New Window now recreates it, with the conventional macOS shortcut.
+- **Unifyl ▸ Unifyl Pro…** A direct menu path to the upgrade sheet (one-time Pro purchase + Restore Purchases), instead of only reaching it through the upgrade banner or a Pro-gated feature.
+- **Grant Access… actually grants access (Mac App Store build).** The permission-denied banner's button now opens a folder picker pre-pointed at the blocked folder and persists the grant as a security-scoped bookmark for future launches — previously it opened System Settings, which cannot pierce the app sandbox. If the bookmark can't be persisted, the banner says so instead of silently forgetting the grant.
+- **A well-timed ask for a rating (Mac App Store build).** After your second 1 GiB+ transfer lands cleanly, Unifyl may show the standard macOS rating prompt — once per version at most, and only right after something went well.
+
+### Changed
+- **The paywall stops promising what Pro doesn't deliver.** The upgrade sheet advertised "60+ professional tools" (the audited count is 50+) and a "Team Management · SSO · Audit Log" row for a feature set behind an off-by-default pilot flag no buyer can reach. The count is corrected everywhere and the team row is replaced with shipped Pro value (Multi-Rename · Saved Searches · Verify-After-Copy). The Pro-unlock subheading is now actually localized, too — its lookup key never existed in the string tables, so every locale silently fell back to English.
+- **The Mac App Store paywall no longer advertises features absent from that build.** Docker, the Git panel and other sandbox-dropped items were purged from the upgrade sheet's Pro list.
+- **Descriptive consent prompts (Mac App Store build).** The Downloads/Documents/Desktop sandbox dialogs now explain what Unifyl does with each folder instead of showing a generic one-liner.
+
+### Fixed
+- **Marked files are visible again on dark themes.** Marked filenames were painted with the theme's `selection` token — a row-highlight *band* colour that is deliberately dark and near-surface — so on Unifyl Dark Pro a marked file's text sat at roughly 1.6:1 contrast and was effectively invisible. Marks now use a dedicated mark-text colour derived from each palette's bright red, following Total Commander's red-marking convention.
+- **⌘A marks files in red like every other marking path,** instead of blue-washing the whole list. Select All from the keyboard (and select-by-pattern, Invert Selection — anything that sets marks from outside the table) mirrored the marked set into the table's native row selection, which looked nothing like the same marks made with Insert or right-click. The native blue selection is reserved for the cursor row again.
+- **The right-click menu and ⌘⌫ act on the marked files again.** With the marking fix above, the context-menu actions and the table-level delete handlers still read the native selection — so with five files marked they silently operated on the cursor row alone. They now use the marked set with the cursor row as fallback, matching every other operation path.
+- **The cursor row no longer drowns its own filename.** The keyboard-focus row painted the theme's cursor colour as a solid band while cell text kept its file-type colour. The band is now a 30% tint and the solid 3-px left-edge stripe continues to mark the cursor position.
+- **Free tier no longer gets Pro remote protocols, clouds, or archive editing.** WebDAV/SMB, S3/B2/GCS/Azure/Google Drive/Dropbox/OneDrive, and editing archives in place had no tier gate at any entry point. They now show the upgrade prompt on Free; FTP/FTPS/SFTP, archive browsing and extraction, and creating new ZIPs stay free.
+- **Restore Purchases now tells you what happened.** Restored, "no purchase on this Apple Account", and "App Store sync failed" all looked like a dead button. Each outcome now has its own message, with a spinner while it runs; an Ask to Buy purchase gets an "awaiting approval" notice, and a failed product load surfaces the real StoreKit reason.
+- **Deleting a folder of online-only cloud files no longer downloads everything first — and Cancel actually cancels.** A folder of OneDrive/iCloud online-only files usually stats as materialized, so it slipped into the Trash path, where the file provider hydrates every child before the folder can leave the sync root. Delete now scans for dataless descendants and routes such folders to the cloud-delete confirmation, and every blocking call is awaited abandonably.
+- **3-way merge no longer silently drops a side it couldn't read.** A file that isn't UTF-8 (CP949, Shift-JIS) was treated as empty, so the merge looked clean while one side's entire content vanished. It now aborts with a message naming the unreadable file.
+- **No more surprise "enter your login keychain password" dialogs.** Saved connection passwords, licenses and trial state moved to the data-protection keychain, which is gated by app identity rather than per-item ACLs. Existing entries migrate automatically and losslessly on first read.
+- **Assorted main-thread stalls removed** — AI duplicate scan, AI Keep-Best, macro replay, cloud-only tooltips, the copy-progress size probe on slow network volumes, and stale AI search results overwriting newer ones.
+
+---
+
+## v1.6.1 — 2026-07-10
+
+The release that closed the long-running "drag stops working until you restart" bug.
+
+### Fixed
+- **The chronic drag-breakage root cause: an exception inside AppKit's drag-completion procedure.** `UnifylTableView.draggingEnded(_:)` called `super.draggingEnded(sender)` — but `draggingEnded:` is an *optional* `NSDraggingDestination` method that NSTableView and NSView do not implement, so the super call raised an unrecognized-selector exception inside AppKit's drag-completion proc on every single drag. The aborted completion meant the session was never closed out and stayed stranded in AppKit's registry; once enough state accumulated, every new drag was refused and left-drags degraded to band selection until relaunch. `super` is now called only when an ancestor actually implements the selector.
+- **Drags no longer come loose mid-motion after the display-wake fix.** The earlier recovery for post-display-sleep drag corruption recreated both panels' file tables on every display-parameter notification — but macOS also posts that for Night Shift, HDR headroom changes and Dock geometry churn. If one landed mid-drag, the drag's source view was torn out of the hierarchy and the drag died silently. Recreation is now gated on a material display-layout change and deferred while any drag is in flight.
+- **Deleting an online-only cloud file no longer just fails.** Moving a OneDrive/iCloud online-only file to the Trash failed with a cryptic "the volume doesn't contain the item" — the local Trash cannot accept a file with no local data. Unifyl now detects these and, after one confirmation, deletes them from the cloud instead (recoverable from your provider's own trash).
+- **One-click Restart (⌥⌘R) to recover drag after the display sleeps.** macOS can corrupt this process's drag promotion at the window-server level after a display sleep or monitor change, and no in-app rebuild fully escapes it once it sets in. **Restart Unifyl…** (Unifyl menu, ⌥⌘R, or the command palette) saves your workspace and relaunches; tabs and panels come right back.
+
+---
+
+## v1.6.0 — 2026-06-13
+
+Value pass, information density, and a small fun layer.
+
+### Added
+- **Compact list density (View ▸ Compact List Density).** Total Commander-style tight rows: row height drops from 28 to 19 px at the default font size, icons shrink to 16 px, and the macOS edge inset goes away — roughly 50% more files per screen. On by default; the View menu toggles back to the airy Comfortable layout.
+- **Statistics (Tools ▸ Statistics…).** Unifyl counts what you do with it — bytes copied and moved, files renamed and deleted, archives handled, searches run — bucketed by month, entirely on-device, with a reset button and an off switch in Settings ▸ General. The numbers never leave your Mac.
+- **Verify file integrity after copy and move (Pro).** A new Settings ▸ Confirmations toggle: after each copy — and after the copy half of a cross-volume move, *before* the original is deleted — both sides are re-read and their SHA-256 checksums compared, streaming in 1 MB chunks off the main thread. Mismatches are reported per file and never modify the original. Closes the classic "did 40 GB really arrive intact on the NAS?" question.
+- **Saved Searches.** Find Files criteria — the full condition list, scope folder, and subfolder toggle — can be saved as named templates and re-applied from a "Saved" menu next to Add Condition. Applying a template fills the form without auto-running, so it can be tweaked first.
+- **Undo History timeline (Edit ▸ Undo History…).** Every undoable file operation of the session, newest first — operation type, file count, destination, relative timestamp — each row expandable to the exact files, with a plain-language note of what undoing it would do. The top entry carries a "Next Undo" badge, so ⌘⌥Z stops being a leap of faith.
+- **Folder Sync shows its execution plan.** After Compare, every row gets a plan column — "→" / "←" (will copy) or "–" (will skip) — with a tooltip explaining exactly why, and the status line summarizes the totals. The executor routes through the same planner the preview uses, so what you see is what Execute does.
+- **Automation run history.** Every automation run is recorded (start time, duration, trigger, success or failure with the error, and a tail of the script output) in a 200-entry persistent log. An automation whose last run failed shows an error badge in the list — a silently failing scheduled job is no longer invisible.
+- **Folder Heatmap: file-type breakdown.** The heatmap aggregates the scanned tree by category into a proportional stacked bar with a legend — "this folder is 50 GB of video" at a glance.
+- **Multi-Rename shows exactly what happened.** After applying, the sheet switches to a result phase: "Renamed N file(s)" with a per-file old → new list audited against what actually landed on disk, and failures broken out with the reason.
+- **Smart Tagging learns your folder's own taxonomy.** Suggestions now include tags already applied to sibling files in the same folder, weighted by how widely each is used there. Every chip explains where it came from on hover.
+- **AI indexing and AI Rename report their failures.** Files that fail to write to the semantic index are counted instead of hidden behind an unqualified "Done", a vector index that fell back to temporary storage now warns you, and AI Rename rows that produced nothing say why — with a "Retry Failed" button for just those files.
+- **Transient network errors auto-retry.** Remote transfers retry (1 s, then 3 s) on timeouts, dropped connections and resets. Permanent errors — auth, missing file, disk full — still fail immediately.
+- **A little celebration for big transfers.** When a 1 GiB+ copy or move lands with zero failures, the progress card's checkmark does one happy bounce. Respects Reduce Motion, never appears on errors, and Settings ▸ General ▸ "Playful touches" turns it off.
+- **A hidden something.** Type a certain word into the command palette. Norton Commander fans will know which one.
+
+### Changed
+- **Default panel font size is now 11 pt (was 13).** With the new compact density this matches Total Commander's information density out of the box. Anyone who ever adjusted the size keeps their setting.
+- **Folders always sort by name, pinned above files.** Sorting by Size, Date or Kind reorders only the files; folders keep their alphabetical order at the top, as in Total Commander. Only the Name column's direction applies to folders. Trade-off: ranking computed folder sizes via the Size column no longer reorders folders.
+- **Design-token sweep across 24 views.** Status colours that had drifted to raw literals now use the semantic palette, so every "done", "failed" and "in progress" reads the same hue app-wide; all rounded corners are continuous squircles on the shared radius scale; ad-hoc animation timings collapsed onto the standard motion presets.
+
+### Fixed
+- **F2 rename no longer freezes the app on Return.** Committing an inline rename handed keyboard focus back to the table while the field editor was still resigning, re-entering AppKit's end-editing machinery in infinite recursion. Focus is now restored after editing has fully ended. The hazardous call shipped as far back as 1.2.0.
+- **List row height no longer depends on whether you ever touched the font size.** The table started at a hardcoded 28 px but recomputed as fontSize + 10 after any ⌘+/⌘− press, so two users at the same font size saw different densities. One formula now drives both.
+- **Batch delete no longer abandons the rest of the batch on one failure.** Each item is attempted independently and a partial result is reported explicitly.
+- **Folder Sync uploads to remotes are now atomic.** Uploads went straight to the final filename, so a dropped connection left a truncated file where the real one should be — and the next Compare could read it as identical by date. Uploads now land on a hidden temp name and are renamed into place.
+- **Undo of a rename no longer claims success when nothing was undone**, and copy/paste failures now say how far they got.
+- **Cloud folders no longer masquerade as empty on a bad listing** — an unparseable `rclone lsjson` result surfaces a listing error instead of an empty folder.
+- **Stale error banners cleared on retry** across Git History, Media Info, File Diff and the video preview.
+
+---
+
+## v1.5.0 — 2026-06-09
+
+A Total Commander parity sweep, plus the first root-cause fix in the drag saga.
+
+### Added
+- **Thumbnail grid keyboard parity.** The grid (⌃G) previously only moved with arrow keys; it now matches the list view's core navigation — type-ahead (case- and diacritic-insensitive, Hangul partial-jamo aware), Return to open, Backspace for the parent folder.
+- **Left-drag marquee selection in the list view.** Press and drag from the empty area below the file list to sweep a selection rectangle over rows, Finder-style, with Shift/Cmd to add to existing marks.
+- **Compare Directories (Mark Newer).** Marks, in each panel, the files unique to that side or newer than the same-named file opposite — the files you'd copy outward. Name matching is case-insensitive with a 2-second mtime tolerance. (Pro.)
+- **Select / Unselect by pattern (Total Commander Num+ / Num−).** Mark or unmark every item matching a TC-style mask. Multiple masks separated by `;`, `,` or space are OR'd (`*.txt;*.doc`); a `|` splits include from exclude (`*.* | *.bak;*.tmp`). Closes a long-standing group-selection gap.
+- **Numpad gray keys.** Keypad `+` opens Select by Pattern, keypad `−` Unselect by Pattern, keypad `*` inverts the selection — matched by keypad key code, so the top-row `+ − *` still flow into type-ahead.
+- **Select Same Extension (TC Alt+Num+).** One keystroke to add every file sharing the cursor item's extension to the selection.
+- **Test Archive Integrity.** Verifies one or more selected archives without extracting — per-entry CRC for ZIP/7z/RAR, a full-stream walk for the tar family, stream tests for gzip and zstd, a listing probe for ALZ. Reports the first corrupt archive with the tool's diagnostics.
+- **"Open in New Tab" and "Open in Other Panel" on folders.** Right-clicking a directory (or `..`, which resolves to the real parent) now offers both.
+- **Drag a tab to reorder it.** Tabs can be dragged onto each other to change their order; the active tab stays selected as it moves.
+- **Content search and Find Files accept multiple masks.** `*.h;*.cpp` in the content-search Pattern field, and `pdf;doc;txt` in the advanced-search Extension criterion.
+
+### Fixed
+- **Drag-and-drop no longer stops working after a long session.** The recurring symptom was a `reloadData()` corrupting the table's drag machinery in the brief window after the drag ended but before NSTableView finishes unwinding its own session state. Earlier fixes guarded the live drag window, but that flag clears synchronously at the end, leaving the unwind tail unguarded — a background refresh landing there fired a reload mid-unwind, and over a long session the coincidence eventually corrupted the table for good. The deferral now extends one runloop turn past the end of the drag, in both the list view and the thumbnail grid.
+- **Type-ahead search now shows what you've typed.** A small capsule appears at the bottom-left of the list while you type and fades out when the buffer resets.
+- **SFTP: filenames with multiple consecutive spaces are no longer mangled.** The listing parser split the whole line on spaces and rejoined with single spaces, so `my  file.txt` became an un-openable `my file.txt`. It now splits only the eight leading metadata columns.
+- **SMB: directory entries no longer vanish under a non-English locale.** smbclient now runs with `LC_ALL=C`; a `ko_KR` or `ja_JP` client locale previously made every entry fail the listing parser's English date regex and disappear.
+- **FTP: you can finally enter remote subdirectories.** Listings used NLST, which returns bare filenames with no type information, so every subfolder showed up as a file you couldn't open. Listings now use a full LIST, falling back to NLST only for unrecognized formats.
+- **Quick Terminal (backtick) now expands `$F` / `$D` / `$S` / `$f` / `$e` / `$n`,** matching the Integrated Terminal.
+- **Folder Sync no longer treats local and remote hidden files asymmetrically,** and no longer counts skipped entries as synced.
+
+### Changed
+- **Cleaner chrome and a useful toolbar center.** The toolbar keeps the Unifyl brand lockup and turns the once-inert current-folder label into an action hub — Reveal in Finder, Copy Path, Open in Terminal Here, Add to Favorites, Recent Folders. The font-size stepper, theme picker and palette button collapse into a single trailing **⋯** menu. The bottom upgrade nudge loses its orange gradient pill for a quiet accent text link, and can now be dismissed.
+
+---
+
+## v1.4.0 — 2026-05-29
+
+**Unifyl is now free to download.**
+
+> **Pre-1.4.0 Pro users — your Pro stays Pro.** A LemonSqueezy license bought before 1.4.0 restores from Keychain on first launch of the new build exactly as before: no action required, no re-activation. The freemium switch only changes what new users see.
+
+### Added
+- **Freemium business model.** Anyone can install Unifyl — from the Direct download or the Mac App Store — and use the full free tier: dual/triple/free-split panes, command palette, F1–F8 function bar, FTP/SFTP, ZIP reading, basic search, bookmarks, inline terminal, file history, checksums and permissions, git status badges, plus every CJK power-user feature already shipped, all 15 UI locales including RTL Arabic, and all 12 built-in themes. The 50+ Pro features stay behind a single one-time purchase.
+- **Mac App Store distribution — Pro via In-App Purchase.** The sandboxed build gains a StoreKit 2 path to Pro: a non-consumable in-app purchase at the same $39.99, with Family Sharing and a Restore Purchases button for "I bought it on a different Mac". The upgrade sheet shows Apple's localized price on that build; Direct builds still use LemonSqueezy, unchanged.
+- **Either purchase path unlocks the same Pro.** Whichever of the two resolves to Pro wins, so a LemonSqueezy license and an App Store purchase are interchangeable from the app's point of view.
+
+---
+
+## v1.3.2 — 2026-05-27
+
+Mostly internal: the Mac App Store build's remaining subprocess dependencies were replaced with pure-Swift equivalents, so features that had been stubbed out in that edition now work. Two user-visible changes:
+
+### Changed
+- **The F1–F8 function key bar is visible by default again.** 1.0.8's design overhaul had defaulted the Total Commander-style hint bar to off; feedback after 1.3.1 was that TC migrators expect it at first launch. Anyone who explicitly turned it off keeps that preference — only new installs and users who accepted the old default see the change. View ▸ Show Function Key Bar still toggles it.
+- **The Mac App Store build asks for a folder on first launch.** A sandboxed app cannot read any folder until you grant access, so that edition now opens a folder picker once on first launch and remembers the choice.
+
+### Added — Mac App Store parity
+- Creating ZIP, TAR and TAR.GZ archives, searching file contents, 3-way merge, xlsx preview, and File X-Ray's ZIP / Mach-O / disk-image analysis all work in the App Store edition now, via in-process implementations rather than command-line tools. Git integration and ffmpeg-based media conversion remain unavailable there — both need binaries the sandbox forbids. Use the direct download if you need them.
+
+---
+
 ## v1.3.1 — 2026-05-26
 
 CJK power-user focus + Mac App Store infrastructure. F4–F7 of the CJK wedge shipped together with the parallel sandbox-ready Xcode target.

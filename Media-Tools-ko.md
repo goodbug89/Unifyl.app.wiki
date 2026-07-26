@@ -6,29 +6,29 @@ Unifyl은 비디오 변환, 오디오 변환, EXIF 메타데이터 편집 및 PD
 
 ## 목차
 
-1. [미디어 컨버터 (비디오)](#media-converter-video)
-   - [미디어 컨버터 열기](#opening-the-media-converter)
-   - [변환 프리셋](#conversion-presets)
-   - [커스텀 출력 형식](#custom-output-format)
-   - [출력 디렉터리](#output-directory)
-   - [변환 프로세스](#conversion-process)
-   - [FFmpeg 감지](#ffmpeg-detection)
-2. [오디오 컨버터](#audio-converter)
-   - [오디오 프리셋](#audio-presets)
-   - [오디오 출력 형식](#audio-output-formats)
-   - [커스텀 오디오 설정](#custom-audio-settings)
-3. [EXIF 일괄 에디터](#exif-batch-editor)
-   - [에디터 열기](#opening-the-editor)
-   - [편집 가능 필드](#editable-fields)
-   - [일괄 편집 워크플로](#bulk-editing-workflow)
-   - [지원되는 이미지 형식](#supported-image-formats)
-4. [PDF 도구](#pdf-tools)
-   - [PDF 병합](#merge-pdfs)
-   - [PDF 분할](#split-pdf)
-   - [페이지 썸네일](#page-thumbnails)
-5. [기능 등급](#feature-tier)
-6. [스크린샷](#screenshots)
-7. [문제 해결](#troubleshooting)
+1. [미디어 컨버터 (비디오)](#미디어-컨버터-비디오)
+   - [미디어 컨버터 열기](#미디어-컨버터-열기)
+   - [변환 프리셋](#변환-프리셋)
+   - [커스텀 출력 형식](#커스텀-출력-형식)
+   - [출력 디렉터리](#출력-디렉터리)
+   - [변환 프로세스](#변환-프로세스)
+   - [FFmpeg 감지](#ffmpeg-감지)
+2. [오디오 컨버터](#오디오-컨버터)
+   - [오디오 프리셋](#오디오-프리셋)
+   - [오디오 출력 형식](#오디오-출력-형식)
+   - [커스텀 오디오 설정](#커스텀-오디오-설정)
+3. [EXIF 일괄 에디터](#exif-일괄-에디터)
+   - [에디터 열기](#에디터-열기)
+   - [편집 가능 필드](#편집-가능-필드)
+   - [일괄 편집 워크플로](#일괄-편집-워크플로)
+   - [지원되는 이미지 형식](#지원되는-이미지-형식)
+4. [PDF 도구](#pdf-도구)
+   - [PDF 병합](#pdf-병합)
+   - [PDF 분할](#pdf-분할)
+   - [페이지 썸네일](#페이지-썸네일)
+5. [기능 등급](#기능-등급)
+6. [스크린샷](#스크린샷)
+7. [문제 해결](#문제-해결)
 
 ---
 
@@ -39,7 +39,7 @@ Unifyl은 비디오 변환, 오디오 변환, EXIF 메타데이터 편집 및 PD
 ### 미디어 컨버터 열기
 
 1. 파일 목록에서 **미디어 파일 하나 이상 선택**
-2. **메뉴**: Tools > Media Converter
+2. **메뉴**: 도구 > 미디어 > 미디어 변환
 3. **명령 팔레트**: `Cmd+Shift+P`, "Media Converter" 입력
 4. **컨텍스트 메뉴**: 선택한 파일 마우스 오른쪽 클릭 > "Convert Media"
 
@@ -161,7 +161,7 @@ EXIF 일괄 에디터를 사용하면 여러 이미지 파일의 EXIF 메타데�
 ### 에디터 열기
 
 1. 파일 목록에서 **이미지 파일 하나 이상 선택**
-2. **메뉴**: Tools > EXIF Editor
+2. **메뉴**: 도구 > 미디어 > EXIF 편집기
 3. **컨텍스트 메뉴**: 선택한 이미지 마우스 오른쪽 클릭 > "Edit EXIF Metadata"
 
 에디터는 편집 가능한 메타데이터 필드와 함께 모든 선택된 이미지의 테이블을 보여주는 플로팅 패널로 열립니다.
@@ -208,7 +208,7 @@ PDF 도구 패널은 두 가지 핵심 작업을 제공합니다: 여러 PDF를 
 
 ### PDF 도구 열기
 
-1. **메뉴**: Tools > PDF Tools
+1. **메뉴**: 도구 > 미디어 > PDF 도구
 2. **명령 팔레트**: `Cmd+Shift+P`, "PDF Tools" 입력
 3. **PDF 파일의 컨텍스트 메뉴**: 마우스 오른쪽 클릭 > "PDF Tools"
 

@@ -96,7 +96,7 @@ Changing the language updates all menus, labels, dialogs, and messages. A restar
 | **Window opacity** | 50% - 100% slider | 100% |
 | **Sidebar transparency** | On/Off | Off |
 
-See [Themes and Customization](Themes-and-Customization.md) for detailed theme information.
+See [Themes and Customization](Themes-and-Customization) for detailed theme information.
 
 ### File List Options
 
@@ -609,7 +609,7 @@ To install a custom SVG icon theme:
 
 Alternatively, place the theme directory in `~/Library/Application Support/Unifyl/IconThemes/` and restart Unifyl.
 
-See [Themes and Customization > Custom SVG Icons](Themes-and-Customization.md#custom-svg-icons) for the `theme.json` manifest format and SVG requirements.
+See [Themes and Customization > Custom SVG Icons](Themes-and-Customization#custom-svg-icons) for the `theme.json` manifest format and SVG requirements.
 
 ### Icon Theme Management
 
@@ -625,4 +625,4 @@ Right-click any installed theme for options:
 
 ---
 
-*See also: [Themes and Customization](Themes-and-Customization.md) for the theme editor and file color details, [Command Palette](Command-Palette.md) for quick access to settings, [Multi-Rename](Multi-Rename.md) for AI rename settings, [Tags](Tags.md) for tag configuration.*
+*See also: [Themes and Customization](Themes-and-Customization) for the theme editor and file color details, [Command Palette](Command-Palette) for quick access to settings, [Multi-Rename](Multi-Rename) for AI rename settings, [Tags](Tags) for tag configuration.*

@@ -10,25 +10,25 @@ Multi-Rename 도구는 Unifyl의 가장 강력한 일괄 파일 관리 기능 �
 
 ## 목차
 
-- [개요](#overview)
-- [Multi-Rename 인터페이스](#the-multi-rename-interface)
-- [이름 변경 모드](#rename-modes)
-  - [찾기 및 바꾸기](#find-and-replace)
-  - [정규 표현식 (Regex)](#regular-expression-regex)
-  - [번호 매기기 (시퀀스)](#numbering-sequence)
-  - [대소문자 변환](#case-conversion)
-  - [EXIF 날짜 삽입](#exif-date-insertion)
-  - [AI 리네임](#ai-rename)
-- [일괄 확장자 변경](#batch-extension-change)
-- [실시간 미리보기](#live-preview)
-- [이름 변경 적용](#applying-the-rename)
-- [이름 변경 후 실행 취소](#undo-after-rename)
-- [프리셋](#presets)
-  - [프리셋 저장](#saving-a-preset)
-  - [프리셋 로드](#loading-a-preset)
-  - [프리셋 관리](#managing-presets)
-- [고급 팁](#advanced-tips)
-- [키보드 단축키](#keyboard-shortcuts)
+- [개요](#개요)
+- [Multi-Rename 인터페이스](#multi-rename-인터페이스)
+- [이름 변경 모드](#이름-변경-모드)
+  - [찾기 및 바꾸기](#찾기-및-바꾸기)
+  - [정규 표현식 (Regex)](#정규-표현식-regex)
+  - [번호 매기기 (시퀀스)](#번호-매기기-시퀀스)
+  - [대소문자 변환](#대소문자-변환)
+  - [EXIF 날짜 삽입](#exif-날짜-삽입)
+  - [AI 리네임](#ai-리네임)
+- [일괄 확장자 변경](#일괄-확장자-변경)
+- [실시간 미리보기](#실시간-미리보기)
+- [이름 변경 적용](#이름-변경-적용)
+- [이름 변경 후 실행 취소](#이름-변경-후-실행-취소)
+- [프리셋](#프리셋)
+  - [프리셋 저장](#프리셋-저장)
+  - [프리셋 로드](#프리셋-로드)
+  - [프리셋 관리](#프리셋-관리)
+- [고급 팁](#고급-팁)
+- [키보드 단축키](#키보드-단축키)
 
 ---
 
@@ -521,4 +521,4 @@ Unifyl은 생성된 파일명을 다음과 같이 자동으로 정리합니다.
 
 ---
 
-*참고: macOS 태그를 기반으로 파일 이름을 변경하는 [태그](Tags.md), Multi-Rename 단축키를 사용자 지정하는 [설정 > 키보드 단축키](Settings.md#keyboard-shortcuts).*
+*참고: macOS 태그를 기반으로 파일 이름을 변경하는 [태그](Tags), Multi-Rename 단축키를 사용자 지정하는 [설정 > 키보드 단축키](Settings#keyboard-shortcuts).*

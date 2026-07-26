@@ -7,21 +7,21 @@ Unifyl은 파일 구조 점검, 무결성 검증, 상세 메타데이터 조회�
 ## 목차
 
 1. [File X-Ray](#file-x-ray)
-   - [File X-Ray 열기](#opening-file-x-ray)
-   - [Structure 탭](#structure-tab)
-   - [Hex Dump 탭](#hex-dump-tab)
-   - [매직 디스크립션](#magic-description)
-   - [메타데이터 트리](#metadata-tree)
-2. [체크섬 검증](#checksum-verification)
-   - [체크섬 뷰 열기](#opening-checksum-view)
-   - [지원 알고리즘](#supported-algorithms)
-   - [체크섬 계산](#computing-checksums)
-   - [알려진 해시와 대조 검증](#verifying-against-a-known-hash)
-   - [여러 파일](#multiple-files)
-3. [파일 정보 (Get Info)](#file-info-get-info)
-4. [기능 등급](#feature-tier)
-5. [스크린샷](#screenshots)
-6. [문제 해결](#troubleshooting)
+   - [File X-Ray 열기](#file-x-ray-열기)
+   - [Structure 탭](#structure-탭)
+   - [Hex Dump 탭](#hex-dump-탭)
+   - [매직 디스크립션](#매직-디스크립션)
+   - [메타데이터 트리](#메타데이터-트리)
+2. [체크섬 검증](#체크섬-검증)
+   - [체크섬 뷰 열기](#체크섬-뷰-열기)
+   - [지원 알고리즘](#지원-알고리즘)
+   - [체크섬 계산](#체크섬-계산)
+   - [알려진 해시와 대조 검증](#알려진-해시와-대조-검증)
+   - [여러 파일](#여러-파일)
+3. [파일 정보 (Get Info)](#파일-정보-get-info)
+4. [기능 등급](#기능-등급)
+5. [스크린샷](#스크린샷)
+6. [문제 해결](#문제-해결)
 
 ---
 
@@ -31,7 +31,7 @@ File X-Ray는 Unifyl의 심층 파일 검사 도구입니다. 파일의 내부 �
 
 ### File X-Ray 열기
 
-1. **메뉴**: Tools > File X-Ray
+1. **메뉴**: 도구 > File X-Ray
 2. **명령 팔레트**: `Cmd+Shift+P`를 누른 뒤 "File X-Ray" 입력
 3. **컨텍스트 메뉴**: 파일을 우클릭 > "File X-Ray"
 
@@ -110,7 +110,7 @@ X-Ray 헤더의 우측 상단에는 캡슐 모양 배지가 파일의 매직 디
 ### 체크섬 뷰 열기
 
 1. 파일 목록에서 **하나 이상의 파일 선택**
-2. **메뉴**: Tools > Checksum
+2. **메뉴**: 도구 > 체크섬
 3. **컨텍스트 메뉴**: 선택한 파일을 우클릭 > "Checksum"
 4. **명령 팔레트**: `Cmd+Shift+P`를 누른 뒤 "Checksum" 입력
 

@@ -6,28 +6,28 @@ Unifyl의 App Uninstaller는 단순히 앱을 휴지통으로 드래그하는 �
 
 ## 목차
 
-1. [개요](#overview)
-2. [앱 언인스톨러 열기](#opening-the-app-uninstaller)
-3. [앱 스캔](#app-scanning)
-   - [스캔 소스](#scan-sources)
-   - [스캔 성능](#scan-performance)
-4. [앱 목록](#app-list)
-   - [정렬](#sorting)
-   - [검색](#searching)
-   - [앱 아이콘](#app-icons)
-5. [앱 상세 뷰](#app-detail-view)
-   - [앱 헤더](#app-header)
-   - [지원 파일 탐지](#support-file-detection)
-   - [동작 버튼](#action-buttons)
-6. [지원 파일 위치](#support-file-locations)
-7. [완전한 언인스톨 과정](#complete-uninstall-process)
-   - [확인 대화상자](#confirmation-dialog)
-   - [제거되는 항목](#what-gets-removed)
-   - [안전 장치](#safety-measures)
-8. [Finder에서 보기](#reveal-in-finder)
-9. [기능 등급](#feature-tier)
-10. [스크린샷](#screenshots)
-11. [문제 해결](#troubleshooting)
+1. [개요](#개요)
+2. [앱 언인스톨러 열기](#앱-언인스톨러-열기)
+3. [앱 스캔](#앱-스캔)
+   - [스캔 소스](#스캔-소스)
+   - [스캔 성능](#스캔-성능)
+4. [앱 목록](#앱-목록)
+   - [정렬](#정렬)
+   - [검색](#검색)
+   - [앱 아이콘](#앱-아이콘)
+5. [앱 상세 뷰](#앱-상세-뷰)
+   - [앱 헤더](#앱-헤더)
+   - [지원 파일 탐지](#지원-파일-탐지)
+   - [동작 버튼](#동작-버튼)
+6. [지원 파일 위치](#지원-파일-위치)
+7. [완전한 언인스톨 과정](#완전한-언인스톨-과정)
+   - [확인 대화상자](#확인-대화상자)
+   - [제거되는 항목](#제거되는-항목)
+   - [안전 장치](#안전-장치)
+8. [Finder에서 보기](#finder에서-보기)
+9. [기능 등급](#기능-등급)
+10. [스크린샷](#스크린샷)
+11. [문제 해결](#문제-해결)
 
 ---
 
@@ -49,7 +49,7 @@ macOS 애플리케이션을 설치하면 일반적으로 `/Applications` 디렉�
 
 ## 앱 언인스톨러 열기
 
-1. **메뉴**: Tools > App Uninstaller
+1. **메뉴**: 도구 > 디스크 및 시스템 > 앱 완전 삭제
 2. **Command Palette**: `Cmd+Shift+P`, "App Uninstaller" 입력
 
 App Uninstaller는 독립적인 플로팅 패널(최소 780x500 픽셀)로 열립니다. 즉시 설치된 애플리케이션 스캔을 시작합니다.

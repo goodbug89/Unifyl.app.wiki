@@ -6,30 +6,30 @@ Unifyl은 디렉터리 내용 파악, 디렉터리 비교, 대용량 파일 탐�
 
 ## 목차
 
-1. [폴더 크기 히트맵](#folder-size-heatmap)
-   - [히트맵 열기](#opening-the-heatmap)
-   - [트리맵 시각화](#treemap-visualization)
-   - [파일 유형별 색상](#color-by-file-type)
-   - [클릭으로 이동](#click-to-navigate)
-   - [스캔 프로세스](#scanning-process)
-2. [Diff 히트맵](#diff-heatmap)
-   - [Diff 히트맵 열기](#opening-the-diff-heatmap)
-   - [색상 의미](#color-meaning)
-   - [통계 요약](#statistics-summary)
-   - [블록 상세](#block-details)
-3. [대용량 파일 찾기](#large-file-finder)
-   - [대용량 파일 찾기 열기](#opening-large-file-finder)
-   - [결과 표시](#results-display)
-   - [결과에 대한 작업](#actions-on-results)
-4. [중복 파일 찾기](#duplicate-file-finder)
-   - [표준 중복 파일 찾기](#standard-duplicate-finder)
-   - [강화된 중복 파일 찾기 (AI)](#enhanced-duplicate-finder-ai)
-   - [중복 클러스터](#duplicate-clusters)
-   - [공간 절감](#space-savings)
-   - [Keep Best 어드바이저](#keep-best-advisor)
-5. [기능 등급](#feature-tier)
-6. [스크린샷](#screenshots)
-7. [문제 해결](#troubleshooting)
+1. [폴더 크기 히트맵](#폴더-크기-히트맵)
+   - [히트맵 열기](#히트맵-열기)
+   - [트리맵 시각화](#트리맵-시각화)
+   - [파일 유형별 색상](#파일-유형별-색상)
+   - [클릭으로 이동](#클릭으로-이동)
+   - [스캔 프로세스](#스캔-프로세스)
+2. [Diff 히트맵](#diff-히트맵)
+   - [Diff 히트맵 열기](#diff-히트맵-열기)
+   - [색상 의미](#색상-의미)
+   - [통계 요약](#통계-요약)
+   - [블록 상세](#블록-상세)
+3. [대용량 파일 찾기](#대용량-파일-찾기)
+   - [대용량 파일 찾기 열기](#대용량-파일-찾기-열기)
+   - [결과 표시](#결과-표시)
+   - [결과에 대한 작업](#결과에-대한-작업)
+4. [중복 파일 찾기](#중복-파일-찾기)
+   - [표준 중복 파일 찾기](#표준-중복-파일-찾기)
+   - [강화된 중복 파일 찾기 (AI)](#강화된-중복-파일-찾기-ai)
+   - [중복 클러스터](#중복-클러스터)
+   - [공간 절감](#공간-절감)
+   - [Keep Best 어드바이저](#keep-best-어드바이저)
+5. [기능 등급](#기능-등급)
+6. [스크린샷](#스크린샷)
+7. [문제 해결](#문제-해결)
 
 ---
 
@@ -39,7 +39,7 @@ Unifyl은 디렉터리 내용 파악, 디렉터리 비교, 대용량 파일 탐�
 
 ### 히트맵 열기
 
-1. **메뉴**: Tools > Folder Heatmap
+1. **메뉴**: 도구 > 디스크 및 시스템 > 폴더 히트맵
 2. **명령 팔레트**: `Cmd+Shift+P`를 누른 뒤 "Heatmap" 입력
 3. **폴더 컨텍스트 메뉴**: 우클릭 > "Folder Heatmap"
 
@@ -163,7 +163,7 @@ Diff 히트맵의 각 블록은 비교 상태에 따라 색상이 지정됩니�
 
 ### 대용량 파일 찾기 열기
 
-1. **메뉴**: Tools > Large File Finder
+1. **메뉴**: 검색 > 큰 파일 찾기
 2. **명령 팔레트**: `Cmd+Shift+P`를 누른 뒤 "Large File Finder" 입력
 3. **폴더 컨텍스트 메뉴**: 우클릭 > "Find Large Files"
 

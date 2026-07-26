@@ -6,20 +6,20 @@
 
 ## 목차
 
-1. [설치 및 시스템 요구사항](#installation-and-system-requirements)
-2. [시작하기](#getting-started)
+1. [설치 및 시스템 요구사항](#설치-및-시스템-요구사항)
+2. [시작하기](#시작하기)
 3. [Free vs Pro](#free-vs-pro)
-4. [키보드 단축키](#keyboard-shortcuts)
-5. [파일 작업](#file-operations)
-6. [검색과 필터링](#search-and-filtering)
-7. [클라우드와 원격 연결](#cloud-and-remote-connections)
-8. [AI 기능](#ai-features)
-9. [성능](#performance)
-10. [업데이트](#updating)
-11. [라이선스](#licensing)
-12. [개인정보와 보안](#privacy-and-security)
-13. [개발자 도구](#developer-tools)
-14. [커스터마이즈](#customization)
+4. [키보드 단축키](#키보드-단축키)
+5. [파일 작업](#파일-작업)
+6. [검색과 필터링](#검색과-필터링)
+7. [클라우드와 원격 연결](#클라우드와-원격-연결)
+8. [AI 기능](#ai-기능)
+9. [성능](#성능)
+10. [업데이트](#업데이트)
+11. [라이선스](#라이선스)
+12. [개인정보와 보안](#개인정보와-보안)
+13. [개발자 도구](#개발자-도구)
+14. [커스터마이즈](#커스터마이즈)
 
 ---
 
@@ -226,7 +226,7 @@ HWPX 파일(2010+ XML 기반 한컴 형식)의 경우 LibreOffice는 PDF로 네�
 
 ### Q: Unifyl이 AI 처리를 위해 내 파일을 클라우드로 보냅니까?
 
-**A:** **아니오.** 모든 AI 처리는 Apple의 CoreML과 Neural Engine을 사용하여 Mac에서 로컬로 실행됩니다. 파일 내용, 메타데이터, 사용 데이터는 어떤 서버로도 전송되지 않습니다. 자세한 내용은 [AI 기능](AI-Features-ko.md) 페이지를 참조하십시오.
+**A:** **아니오.** 모든 AI 처리는 Apple의 CoreML과 Neural Engine을 사용하여 Mac에서 로컬로 실행됩니다. 파일 내용, 메타데이터, 사용 데이터는 어떤 서버로도 전송되지 않습니다. 자세한 내용은 [AI 기능](AI-Features-ko) 페이지를 참조하십시오.
 
 ### Q: AI 기능에 API 키가 필요합니까?
 

@@ -509,4 +509,4 @@ These features are available in all viewer types:
 
 ---
 
-*See also: [Compare and Sync](Compare-and-Sync.md) for the file diff and binary comparison viewers, [Themes and Customization](Themes-and-Customization.md) for viewer color themes, [Settings](Settings.md) for default viewer preferences.*
+*See also: [Compare and Sync](Compare-and-Sync) for the file diff and binary comparison viewers, [Themes and Customization](Themes-and-Customization) for viewer color themes, [Settings](Settings) for default viewer preferences.*

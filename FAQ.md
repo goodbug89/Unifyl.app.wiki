@@ -226,7 +226,7 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 
 ### Q: Does Unifyl send my files to the cloud for AI processing?
 
-**A:** **No.** All AI processing runs locally on your Mac using Apple's CoreML and Neural Engine. No file content, metadata, or usage data is transmitted to any server. See the [AI Features](AI-Features.md) page for details.
+**A:** **No.** All AI processing runs locally on your Mac using Apple's CoreML and Neural Engine. No file content, metadata, or usage data is transmitted to any server. See the [AI Features](AI-Features) page for details.
 
 ### Q: Do I need an API key for AI features?
 

@@ -472,4 +472,4 @@ Unifyl caches extracted files in a temporary directory (`~/Library/Caches/com.un
 
 ---
 
-*See also: [Settings](Settings.md) for default compression preferences, [Command Palette](Command-Palette.md) for quick archive operations.*
+*See also: [Settings](Settings) for default compression preferences, [Command Palette](Command-Palette) for quick archive operations.*

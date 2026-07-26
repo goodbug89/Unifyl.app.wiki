@@ -8,22 +8,22 @@
 
 ## 목차
 
-- [첫 실행](#first-launch)
-- [인터페이스 이해하기](#understanding-the-interface)
-- [핵심 개념](#core-concepts)
-  - [듀얼 패인 레이아웃](#dual-pane-layout)
-  - [활성 vs. 비활성 패널](#active-vs-inactive-panel)
-  - [커서 vs. 선택](#cursor-vs-selection)
-  - [펑션 키 바](#the-function-key-bar)
-- [첫 파일 작업](#your-first-file-operations)
-  - [디렉터리 탐색](#navigating-directories)
-  - [파일 선택](#selecting-files)
-  - [패널 간 파일 복사](#copying-files-between-panels)
-  - [새 폴더 만들기](#creating-a-new-folder)
-  - [파일 이름 변경](#renaming-a-file)
-  - [파일 삭제](#deleting-files)
-- [먼저 익혀야 할 필수 단축키](#essential-shortcuts-to-learn-first)
-- [다음 단계](#next-steps)
+- [첫 실행](#첫-실행)
+- [인터페이스 이해하기](#인터페이스-이해하기)
+- [핵심 개념](#핵심-개념)
+  - [듀얼 패인 레이아웃](#듀얼-패인-레이아웃)
+  - [활성 vs. 비활성 패널](#활성-vs-비활성-패널)
+  - [커서 vs. 선택](#커서-vs-선택)
+  - [펑션 키 바](#펑션-키-바)
+- [첫 파일 작업](#첫-파일-작업)
+  - [디렉터리 탐색](#디렉터리-탐색)
+  - [파일 선택](#파일-선택)
+  - [패널 간 파일 복사](#패널-간-파일-복사)
+  - [새 폴더 만들기](#새-폴더-만들기)
+  - [파일 이름 변경](#파일-이름-변경)
+  - [파일 삭제](#파일-삭제)
+- [먼저 익혀야 할 필수 단축키](#먼저-익혀야-할-필수-단축키)
+- [다음 단계](#다음-단계)
 
 ---
 

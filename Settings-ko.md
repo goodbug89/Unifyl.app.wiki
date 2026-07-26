@@ -10,48 +10,48 @@ Unifyl의 Settings 윈도우는 애플리케이션의 모든 측면에 대한 �
 
 ## 목차
 
-- [개요](#overview)
+- [개요](#개요)
 - [General](#general)
-  - [언어](#language)
-  - [모양](#appearance)
-  - [파일 목록 옵션](#file-list-options)
-  - [기본 정렬](#default-sort)
-  - [숨김 파일](#hidden-files)
-  - [시작 동작](#startup-behavior)
-  - [업데이트](#updates)
+  - [언어](#언어)
+  - [모양](#모양)
+  - [파일 목록 옵션](#파일-목록-옵션)
+  - [기본 정렬](#기본-정렬)
+  - [숨김 파일](#숨김-파일)
+  - [시작 동작](#시작-동작)
+  - [업데이트](#업데이트)
 - [Terminal](#terminal)
-  - [셸 선택](#shell-selection)
-  - [폰트와 크기](#font-and-size)
-  - [색상](#colors)
-  - [동작](#behavior)
-  - [변수 삽입](#variable-insertion)
+  - [셸 선택](#셸-선택)
+  - [폰트와 크기](#폰트와-크기)
+  - [색상](#색상)
+  - [동작](#동작)
+  - [변수 삽입](#변수-삽입)
 - [File Colors](#file-colors)
-  - [카테고리 색상](#category-colors)
-  - [커스텀 색상 규칙](#custom-color-rules)
-  - [색상 토글](#color-toggle)
+  - [카테고리 색상](#카테고리-색상)
+  - [커스텀 색상 규칙](#커스텀-색상-규칙)
+  - [색상 토글](#색상-토글)
 - [AI](#ai)
-  - [AI 모델 제공자](#ai-model-provider)
-  - [AI 기능 토글](#ai-features-toggle)
-  - [프라이버시 설정](#privacy-settings)
-  - [성능](#performance)
+  - [AI 모델 제공자](#ai-모델-제공자)
+  - [AI 기능 토글](#ai-기능-토글)
+  - [프라이버시 설정](#프라이버시-설정)
+  - [성능](#성능)
 - [Companion](#companion)
-  - [iOS Companion 앱](#ios-companion-app)
-  - [페어링](#pairing)
-  - [동기화 설정](#sync-settings)
+  - [iOS Companion 앱](#ios-companion-앱)
+  - [페어링](#페어링)
+  - [동기화 설정](#동기화-설정)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
-  - [단축키 목록](#the-shortcut-list)
-  - [단축키 재매핑](#remapping-a-shortcut)
-  - [새 단축키 기록](#recording-a-new-shortcut)
-  - [충돌 감지](#conflict-detection)
-  - [단축키 리셋](#resetting-shortcuts)
-  - [단축키 검색](#searching-shortcuts)
-  - [명령 카테고리](#command-categories)
+  - [단축키 목록](#단축키-목록)
+  - [단축키 재매핑](#단축키-재매핑)
+  - [새 단축키 기록](#새-단축키-기록)
+  - [충돌 감지](#충돌-감지)
+  - [단축키 리셋](#단축키-리셋)
+  - [단축키 검색](#단축키-검색)
+  - [명령 카테고리](#명령-카테고리)
 - [Icon Themes](#icon-themes)
-  - [아이콘 테마 선택](#selecting-an-icon-theme)
-  - [내장 테마](#built-in-themes)
-  - [프리셋 다운로드](#preset-downloads)
-  - [커스텀 SVG 테마](#custom-svg-themes)
-  - [아이콘 테마 관리](#icon-theme-management)
+  - [아이콘 테마 선택](#아이콘-테마-선택)
+  - [내장 테마](#내장-테마)
+  - [프리셋 다운로드](#프리셋-다운로드)
+  - [커스텀 SVG 테마](#커스텀-svg-테마)
+  - [아이콘 테마 관리](#아이콘-테마-관리)
 
 ---
 
@@ -96,7 +96,7 @@ General 탭은 언어, 모양, 파일 목록 동작, 정렬, 시작 옵션 등 �
 | **윈도우 불투명도** | 50% - 100% 슬라이더 | 100% |
 | **사이드바 투명도** | On/Off | Off |
 
-자세한 테마 정보는 [Themes and Customization](Themes-and-Customization-ko.md)을 참조하세요.
+자세한 테마 정보는 [Themes and Customization](Themes-and-Customization-ko)을 참조하세요.
 
 ### 파일 목록 옵션
 
@@ -609,7 +609,7 @@ Unifyl에는 5개의 아이콘 테마가 포함되어 있습니다.
 
 또는 테마 디렉터리를 `~/Library/Application Support/Unifyl/IconThemes/`에 두고 Unifyl을 재시작합니다.
 
-`theme.json` 매니페스트 형식과 SVG 요구 사항은 [Themes and Customization > Custom SVG Icons](Themes-and-Customization-ko.md#custom-svg-icons)을 참조하세요.
+`theme.json` 매니페스트 형식과 SVG 요구 사항은 [Themes and Customization > Custom SVG Icons](Themes-and-Customization-ko#커스텀-svg-아이콘)을 참조하세요.
 
 ### 아이콘 테마 관리
 
@@ -625,4 +625,4 @@ Unifyl에는 5개의 아이콘 테마가 포함되어 있습니다.
 
 ---
 
-*참고: [Themes and Customization](Themes-and-Customization-ko.md) -- 테마 에디터 및 파일 색상 세부 사항, [Command Palette](Command-Palette-ko.md) -- 설정에 대한 빠른 접근, [Multi-Rename](Multi-Rename-ko.md) -- AI 리네임 설정, [Tags](Tags-ko.md) -- 태그 설정.*
+*참고: [Themes and Customization](Themes-and-Customization-ko) -- 테마 에디터 및 파일 색상 세부 사항, [Command Palette](Command-Palette-ko) -- 설정에 대한 빠른 접근, [Multi-Rename](Multi-Rename-ko) -- AI 리네임 설정, [Tags](Tags-ko) -- 태그 설정.*

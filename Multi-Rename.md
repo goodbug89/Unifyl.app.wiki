@@ -521,4 +521,4 @@ Unifyl automatically sanitizes generated filenames by:
 
 ---
 
-*See also: [Tags](Tags.md) for renaming files based on macOS tags, [Settings > Keyboard Shortcuts](Settings.md#keyboard-shortcuts) for customizing Multi-Rename shortcuts.*
+*See also: [Tags](Tags) for renaming files based on macOS tags, [Settings > Keyboard Shortcuts](Settings#keyboard-shortcuts) for customizing Multi-Rename shortcuts.*

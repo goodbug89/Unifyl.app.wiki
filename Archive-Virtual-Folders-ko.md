@@ -6,28 +6,28 @@ Unifyl은 아카이브 파일을 가상 폴더처럼 다룹니다 — 일반 디
 
 ## 목차
 
-- [개요](#overview)
-- [지원되는 형식](#supported-formats)
-- [아카이브 진입](#entering-an-archive)
-- [아카이브 내용 탐색](#browsing-archive-contents)
-- [아카이브 내부 파일 작업](#file-operations-inside-archives)
-  - [아카이브에서 파일 복사하기](#copying-files-out-of-an-archive)
-  - [아카이브로 파일 복사하기](#copying-files-into-an-archive)
-  - [아카이브 내에서 파일 이동](#moving-files-within-an-archive)
-  - [아카이브 내부 파일 삭제](#deleting-files-inside-an-archive)
-  - [아카이브 내부 파일 리네임](#renaming-inside-archives)
-  - [아카이브 내 디렉토리 생성](#creating-directories-in-archives)
-- [새 아카이브 생성](#creating-new-archives)
-- [암호화된 아카이브](#encrypted-archives)
-  - [암호화된 아카이브 열기](#opening-encrypted-archives)
-  - [암호화된 아카이브 생성](#creating-encrypted-archives)
-  - [지원되는 암호화 방식](#supported-encryption-methods)
-- [한국어 파일명 지원 (EUC-KR / CP949)](#korean-filename-support-euc-kr--cp949)
-- [아카이브 속성 및 정보](#archive-properties-and-information)
-- [성능 고려사항](#performance-considerations)
-- [형식별 참고사항](#format-specific-notes)
-- [키보드 단축키](#keyboard-shortcuts)
-- [문제 해결](#troubleshooting)
+- [개요](#개요)
+- [지원되는 형식](#지원되는-형식)
+- [아카이브 진입](#아카이브-진입)
+- [아카이브 내용 탐색](#아카이브-내용-탐색)
+- [아카이브 내부 파일 작업](#아카이브-내부-파일-작업)
+  - [아카이브에서 파일 복사하기](#아카이브에서-파일-복사하기)
+  - [아카이브로 파일 복사하기](#아카이브로-파일-복사하기)
+  - [아카이브 내에서 파일 이동](#아카이브-내에서-파일-이동)
+  - [아카이브 내부 파일 삭제](#아카이브-내부-파일-삭제)
+  - [아카이브 내부 파일 리네임](#아카이브-내부-파일-리네임)
+  - [아카이브 내 디렉토리 생성](#아카이브-내-디렉토리-생성)
+- [새 아카이브 생성](#새-아카이브-생성)
+- [암호화된 아카이브](#암호화된-아카이브)
+  - [암호화된 아카이브 열기](#암호화된-아카이브-열기)
+  - [암호화된 아카이브 생성](#암호화된-아카이브-생성)
+  - [지원되는 암호화 방식](#지원되는-암호화-방식)
+- [한국어 파일명 지원 (EUC-KR / CP949)](#한국어-파일명-지원-euc-kr--cp949)
+- [아카이브 속성 및 정보](#아카이브-속성-및-정보)
+- [성능 고려사항](#성능-고려사항)
+- [형식별 참고사항](#형식별-참고사항)
+- [키보드 단축키](#키보드-단축키)
+- [문제 해결](#문제-해결)
 
 ---
 
@@ -251,7 +251,7 @@ ZIP과 7z 형식의 경우 삭제는 효율적입니다(아카이브가 인플�
 
 ### 암호화된 아카이브 생성
 
-새 아카이브 생성 시([새 아카이브 생성](#creating-new-archives) 참조), **Password** 필드에 비밀번호를 입력합니다. 비밀번호 확인을 요청받습니다.
+새 아카이브 생성 시([새 아카이브 생성](#새-아카이브-생성) 참조), **Password** 필드에 비밀번호를 입력합니다. 비밀번호 확인을 요청받습니다.
 
 **비밀번호 강도 표시기:** 비밀번호 필드 아래의 막대가 예상 강도를 표시합니다.
 - 빨강: 약함(< 8자, 일반적인 패턴)

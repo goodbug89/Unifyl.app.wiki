@@ -86,3 +86,4 @@
 - [Pro 및 라이선싱](Pro-and-Licensing-ko)
 - [앱 언인스톨러](App-Uninstaller-ko)
 - [FAQ](FAQ-ko)
+- [변경 로그](Changelog-ko)

@@ -451,4 +451,4 @@ The Command Palette works from any context in Unifyl — main window, viewer win
 
 ---
 
-*See also: [Settings > Keyboard Shortcuts](Settings.md#keyboard-shortcuts) for customizing shortcuts, [Themes and Customization](Themes-and-Customization.md) for theme switching, [Multi-Rename](Multi-Rename.md) for the rename tool.*
+*See also: [Settings > Keyboard Shortcuts](Settings#keyboard-shortcuts) for customizing shortcuts, [Themes and Customization](Themes-and-Customization) for theme switching, [Multi-Rename](Multi-Rename) for the rename tool.*

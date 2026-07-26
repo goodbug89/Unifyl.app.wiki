@@ -6,19 +6,19 @@ Unifyl은 **Free**와 **Pro** 두 가지 티어로 제공됩니다. Free 티어�
 
 ## 목차
 
-1. [Free vs Pro 기능 비교](#free-vs-pro-feature-comparison)
-2. [14일 무료 체험](#14-day-free-trial)
-3. [Pro 구매](#purchasing-pro)
-4. [라이선스 활성화](#license-activation)
-   - [라이선스 키 입력](#entering-your-license-key)
-   - [LemonSqueezy API 연동](#lemonsqueezy-api-integration)
-   - [Keychain 저장](#keychain-storage)
-5. [활성화 제한](#activation-limit)
-6. [비활성화](#deactivation)
-7. [오프라인 유예 기간](#offline-grace-period)
-8. [Pro 타이틀바 표시](#pro-title-bar-indicator)
-9. [기능 게이트 시스템](#feature-gate-system)
-10. [문제 해결](#troubleshooting)
+1. [Free vs Pro 기능 비교](#free-vs-pro-기능-비교)
+2. [14일 무료 체험](#14일-무료-체험)
+3. [Pro 구매](#pro-구매)
+4. [라이선스 활성화](#라이선스-활성화)
+   - [라이선스 키 입력](#라이선스-키-입력)
+   - [LemonSqueezy API 연동](#lemonsqueezy-api-연동)
+   - [Keychain 저장](#keychain-저장)
+5. [활성화 제한](#활성화-제한)
+6. [비활성화](#비활성화)
+7. [오프라인 유예 기간](#오프라인-유예-기간)
+8. [Pro 타이틀바 표시](#pro-타이틀바-표시)
+9. [기능 게이트 시스템](#기능-게이트-시스템)
+10. [문제 해결](#문제-해결)
 
 ---
 

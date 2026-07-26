@@ -124,7 +124,7 @@ The diff viewer is read-only by default. You can enable editing for either side 
 - Press **Cmd+S** to save changes back to the file
 - Press **Cmd+Z** to undo edits within the diff viewer
 
-**Syntax highlighting:** The diff viewer detects file types and applies syntax highlighting for 50+ languages, matching the [Text Viewer](Viewers.md#text-viewer) syntax support.
+**Syntax highlighting:** The diff viewer detects file types and applies syntax highlighting for 50+ languages, matching the [Text Viewer](Viewers#1-text-viewer) syntax support.
 
 ### Binary Hex Comparison
 
@@ -248,77 +248,58 @@ The most distinctive feature of Unifyl's directory comparison is the **Diff Heat
 |-------|----------|--------|-------------|
 | **Green** | `#34C759` | Identical | File exists in both directories with identical content |
 | **Yellow** | `#FF9500` | Modified | File exists in both directories but content differs |
-| **Red** | `#FF3B30` | Left only | File exists only in the left directory |
-| **Blue** | `#007AFF` | Right only | File exists only in the right directory |
-| **Gray** | `#8E8E93` | Skipped | File was excluded by filter rules |
+| **Red** | `#FF3B30` | Only Left | File exists only in the left directory |
+| **Blue** | `#007AFF` | Only Right | File exists only in the right directory |
 
-**Heatmap display modes:**
+A badge row above the grid shows the count for each of the four statuses plus the total file count. Clicking a block opens a detail panel with that file's paths, sizes and dates. The heatmap always walks the tree recursively and skips hidden files.
 
-| Mode | Description |
-|------|-------------|
-| **Status dot** | Small colored dot next to each filename (default) |
-| **Full row** | Entire row background tinted with the status color |
-| **Treemap** | Visual block diagram showing relative sizes, colored by status |
-| **Bar chart** | Summary bar chart at the top showing counts per category |
-
-**The Treemap view** is particularly useful for identifying large modified or unique files at a glance. Each rectangle's area represents the file's size, and the color indicates its comparison status.
+**How the heatmap decides "identical":** if the two files differ in size they are Modified immediately. If the sizes match, both files are streamed and compared byte for byte, stopping at the first difference — so the common "changed near the top" case costs one 64 KB chunk rather than the whole file. Equal size and equal modification date are *not* enough to be called identical here; only the bytes are.
 
 ### Comparison Methods
 
-Unifyl uses multiple methods to determine file equality:
+The Directory Compare window has two checkboxes in its toolbar that control how the scan runs:
 
-| Method | Speed | Accuracy | When Used |
-|--------|-------|----------|-----------|
-| **Size only** | Fastest | Low | Quick scan mode |
-| **Size + Date** | Fast | Medium | Default first pass |
-| **Content (hash)** | Moderate | High | Default second pass for same-size files |
-| **Byte-by-byte** | Slowest | Exact | Verification mode |
+| Control | Effect |
+|---------|--------|
+| **Recursive** | Descend into subdirectories. Off by default — only the two top levels are compared. |
+| **Content** | Compare file contents instead of metadata. Slower, exact. |
 
-By default, Unifyl uses a two-pass strategy:
-1. **Quick pass:** Compare file sizes and modification dates to categorize most files
-2. **Content pass:** For files with matching sizes, compute SHA-256 hashes to detect content differences
+| Mode | How two same-named files are judged |
+|------|-------------------------------------|
+| **Default (Content off)** | Same size **and** modification times within 2 seconds → Same. The 2-second tolerance exists because FAT/exFAT, SMB and many remotes store coarse timestamps, and requiring exact equality flagged untouched files as Modified on every compare. |
+| **Content on** | Sizes are checked first as a cheap reject, then both files are memory-mapped and compared byte for byte. |
 
-You can configure the comparison method in the toolbar dropdown.
+Directories that exist on both sides are always reported as Same — a folder is a container, and any difference inside it shows up on its children (turn on Recursive to see them).
 
 ### Filtering Results
 
-The filter bar at the top of the comparison view lets you show/hide categories:
+A segmented picker in the toolbar restricts the table to one status:
 
-| Filter Button | Effect |
-|---------------|--------|
-| **Show Identical** (green) | Toggle visibility of identical files |
-| **Show Modified** (yellow) | Toggle visibility of modified files |
-| **Show Left Only** (red) | Toggle visibility of files only in the left directory |
-| **Show Right Only** (blue) | Toggle visibility of files only in the right directory |
+| Filter | Shows |
+|--------|-------|
+| **All** | Every entry |
+| **Different** | Only files that differ between the two directories |
+| **Left Only** | Only files missing from the right directory |
+| **Right Only** | Only files missing from the left directory |
 
-**Name filter:** Type in the filter field to show only files matching a pattern (supports wildcards: `*.swift`, `config*`).
-
-**Exclude patterns:** Configure patterns to exclude from comparison:
-- Default exclusions: `.DS_Store`, `.git/`, `node_modules/`, `__pycache__/`
-- Custom exclusions: Add via the gear icon in the toolbar
+In Recursive mode the table is a tree: children appear only under folders you have expanded.
 
 ### Acting on Differences
 
-After reviewing the comparison, you can act on the differences:
+Each row carries a **⋯** actions menu. Which entries appear depends on the row's status, and the menu is disabled entirely on rows marked Same:
 
-**Single file actions (right-click context menu):**
+| Action | Available on |
+|--------|--------------|
+| **Copy → Right** | Left Only, Modified |
+| **Copy ← Left** | Right Only, Modified |
+| **Delete Left** | Left Only |
+| **Delete Right** | Right Only |
 
-| Action | Description |
-|--------|-------------|
-| **Copy Left → Right** | Copy file from left directory to right |
-| **Copy Right → Left** | Copy file from right directory to left |
-| **Delete Left** | Delete file from left directory |
-| **Delete Right** | Delete file from right directory |
-| **Open Diff** | Open file-level text/binary diff |
-| **Open in Viewer** | Open file in appropriate viewer |
+Every one of these asks for confirmation before it runs.
 
-**Batch actions (select multiple files):**
+**Sync All** (toolbar) resolves the whole comparison in one step: left-only files are copied to the right, right-only files are copied to the left, and modified files are overwritten left → right. The confirmation dialog states the exact counts for all three before you commit. The button is disabled when nothing differs.
 
-| Action | Description |
-|--------|-------------|
-| **Equalize → Right** | Copy all selected files from left to right |
-| **Equalize → Left** | Copy all selected files from right to left |
-| **Synchronize...** | Open Folder Sync with selected files |
+For anything more selective than that — direction rules, exclusions, dry-run preview — use [Folder Sync](#folder-sync) instead.
 
 ---
 
@@ -614,4 +595,4 @@ Directory comparison works with remote filesystems (SFTP, FTP, WebDAV, cloud sto
 
 ---
 
-*See also: [Viewers](Viewers.md) for the hex and text viewer details, [Archive Virtual Folders](Archive-Virtual-Folders.md) for comparing archive contents, [Settings](Settings.md) for default comparison preferences.*
+*See also: [Viewers](Viewers) for the hex and text viewer details, [Archive Virtual Folders](Archive-Virtual-Folders) for comparing archive contents, [Settings](Settings) for default comparison preferences.*

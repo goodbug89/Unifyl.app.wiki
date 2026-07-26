@@ -542,4 +542,4 @@ Customize the toolbar buttons displayed at the top of the main window:
 
 ---
 
-*See also: [Settings](Settings.md) for all customization preferences, [Command Palette](Command-Palette.md) for quick theme switching, [Tags](Tags.md) for macOS tag color dots in the file list.*
+*See also: [Settings](Settings) for all customization preferences, [Command Palette](Command-Palette) for quick theme switching, [Tags](Tags) for macOS tag color dots in the file list.*

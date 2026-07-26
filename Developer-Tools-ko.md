@@ -6,32 +6,32 @@ Unifyl은 파일 매니저를 강력한 개발 워크스테이션으로 변모�
 
 ## 목차
 
-1. [인라인 터미널](#inline-terminal)
-   - [변수 삽입](#variable-insertion)
-   - [터미널 설정](#terminal-settings)
-2. [로그 뷰어](#log-viewer)
-   - [로그 열기](#opening-a-log)
-   - [색상 코드 로그 레벨](#color-coded-log-levels)
-   - [키워드 필터링과 하이라이트](#keyword-filtering-and-highlighting)
-   - [일시정지, 재개, 자동 스크롤](#pause-resume-and-auto-scroll)
-3. [프로세스 파일 맵](#process-file-map)
-   - [프로세스별 보기](#by-process-view)
-   - [파일별 보기](#by-file-view)
-4. [포트 / 소켓 뷰어](#port--socket-viewer)
-   - [포트 테이블](#port-table)
-   - [상세 패널](#detail-pane)
-   - [프로세스 종료](#kill-process)
-5. [SSH 터널 매니저](#ssh-tunnel-manager)
-   - [터널 프로필](#tunnel-profiles)
-   - [터널 시작과 중지](#starting-and-stopping-tunnels)
-6. [Docker 컨테이너 탐색기](#docker-container-explorer)
-   - [컨테이너 목록](#container-list)
-   - [파일 브라우저](#file-browser)
-7. [파일 모니터](#file-monitor)
-   - [이벤트 유형](#event-types)
-   - [이벤트 필터링](#filtering-events)
-8. [기능 티어](#feature-tier)
-9. [스크린샷](#screenshots)
+1. [인라인 터미널](#인라인-터미널)
+   - [변수 삽입](#변수-삽입)
+   - [터미널 설정](#터미널-설정)
+2. [로그 뷰어](#로그-뷰어)
+   - [로그 열기](#로그-열기)
+   - [색상 코드 로그 레벨](#색상-코드-로그-레벨)
+   - [키워드 필터링과 하이라이트](#키워드-필터링과-하이라이트)
+   - [일시정지, 재개, 자동 스크롤](#일시정지-재개-자동-스크롤)
+3. [프로세스 파일 맵](#프로세스-파일-맵)
+   - [프로세스별 보기](#프로세스별-보기)
+   - [파일별 보기](#파일별-보기)
+4. [포트 / 소켓 뷰어](#포트--소켓-뷰어)
+   - [포트 테이블](#포트-테이블)
+   - [상세 패널](#상세-패널)
+   - [프로세스 종료](#프로세스-종료)
+5. [SSH 터널 매니저](#ssh-터널-매니저)
+   - [터널 프로필](#터널-프로필)
+   - [터널 시작과 중지](#터널-시작과-중지)
+6. [Docker 컨테이너 탐색기](#docker-컨테이너-탐색기)
+   - [컨테이너 목록](#컨테이너-목록)
+   - [파일 브라우저](#파일-브라우저)
+7. [파일 모니터](#파일-모니터)
+   - [이벤트 유형](#이벤트-유형)
+   - [이벤트 필터링](#이벤트-필터링)
+8. [기능 티어](#기능-티어)
+9. [스크린샷](#스크린샷)
 
 ---
 
@@ -99,7 +99,7 @@ ffmpeg -i $F $D/$n.mp4
 
 1. **로그 파일 우클릭** (.log, .txt 또는 임의의 텍스트 파일) > "Open in Log Viewer"
 2. **메뉴**: Developer > Log Viewer 후 파일 선택
-3. **Tools 메뉴**: Tools > Log Viewer
+3. **도구 메뉴**: 도구 > 개발자 > 로그 뷰어
 
 뷰어는 최소 크기 700x400 픽셀의 윈도우로 열립니다.
 

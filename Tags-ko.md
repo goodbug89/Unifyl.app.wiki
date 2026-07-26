@@ -617,4 +617,4 @@ Unifyl에서 부여한 태그는 Finder와 완전히 호환됩니다:
 
 ---
 
-*참고: 태그 관련 색상 표시는 [Settings > File Colors](Settings-ko.md#file-colors), 태그 명령은 [Command Palette](Command-Palette-ko), 태그된 파일 이름 변경은 [Multi-Rename](Multi-Rename-ko), 태그된 파일 동기화는 [Compare and Sync](Compare-and-Sync-ko).*
+*참고: 태그 관련 색상 표시는 [Settings > File Colors](Settings-ko#file-colors), 태그 명령은 [Command Palette](Command-Palette-ko), 태그된 파일 이름 변경은 [Multi-Rename](Multi-Rename-ko), 태그된 파일 동기화는 [Compare and Sync](Compare-and-Sync-ko).*

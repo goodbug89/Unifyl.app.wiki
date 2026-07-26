@@ -617,4 +617,4 @@ Enable AI Smart Tagging for large photo libraries or document collections. The A
 
 ---
 
-*See also: [Settings > File Colors](Settings.md#file-colors) for tag-related color display, [Command Palette](Command-Palette.md) for tag commands, [Multi-Rename](Multi-Rename.md) for renaming tagged files, [Compare and Sync](Compare-and-Sync.md) for syncing tagged files.*
+*See also: [Settings > File Colors](Settings#file-colors) for tag-related color display, [Command Palette](Command-Palette) for tag commands, [Multi-Rename](Multi-Rename) for renaming tagged files, [Compare and Sync](Compare-and-Sync) for syncing tagged files.*
