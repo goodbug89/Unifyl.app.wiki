@@ -287,7 +287,7 @@ Git 패널 외에도, Unifyl은 메인 파일 목록에 Git 상태 정보를 직
 
 ### Git 패널
 
-![Git Panel](images/git-panel.png)
+![Git Panel](images/git-panel-ko.png)
 
 브랜치 선택기, 상태 배지가 있는 변경 파일 목록, 색상 코드가 적용된 추가/삭제 라인을 보여주는 인라인 diff 뷰어, 그리고 하단의 커밋 바를 표시하는 Git 패널입니다.
 

@@ -280,7 +280,7 @@ Date Taken, Author, Copyright, Camera 모델, GPS Latitude 및 GPS Longitude에 
 
 ### PDF 도구
 
-![PDF 도구](images/pdf-tools.png)
+![PDF 도구](images/pdf-tools-ko.png)
 
 분할 모드의 PDF 도구 패널은 선택된 페이지가 강조된 페이지 썸네일 그리드를 보여줍니다. 페이지 범위 입력 필드에 "1-3, 5"가 표시되고 상단의 세그먼티드 컨트롤로 Merge와 Split 탭 간 전환이 가능합니다.
 

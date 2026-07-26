@@ -390,7 +390,7 @@ docker exec <container_id> ls -la <path>
 
 ### 로그 뷰어
 
-![로그 뷰어](images/log-viewer.png)
+![로그 뷰어](images/log-viewer-ko.png)
 
 색상 코드 로그 레벨(에러는 빨강, 경고는 주황, 정보는 파랑), 툴바의 필터 텍스트 필드, 왼쪽 여백의 라인 번호와 함께 테일링된 로그 파일을 보여주는 로그 뷰어.
 

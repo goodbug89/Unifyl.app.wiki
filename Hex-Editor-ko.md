@@ -274,7 +274,7 @@ XXXXXXXX  XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX  ................
 
 ### 헥스 에디터
 
-![헥스 에디터](images/hex-editor.png)
+![헥스 에디터](images/hex-editor-ko.png)
 
 3열 레이아웃으로 바이너리 파일을 보여주는 헥스 에디터: 왼쪽에 파란색 오프셋 번호, 가운데에 헥스 바이트, 오른쪽에 녹색 ASCII 표현. 툴바에는 Go to Offset 및 Find 필드가 표시되고 하단 상태 표시줄에는 선택된 바이트의 오프셋과 값이 표시됩니다.
 

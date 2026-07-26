@@ -201,13 +201,13 @@ Unifyl은 macOS 네이티브 정보 가져오기 패널에 접근할 수 있도�
 
 ### File X-Ray
 
-![File X-Ray](images/file-xray.png)
+![File X-Ray](images/file-xray-ko.png)
 
 JPEG 이미지의 계층적 메타데이터 트리를 보여주는 File X-Ray 뷰입니다. 트리가 펼쳐져 Image Info (PixelWidth: 4032, PixelHeight: 3024), EXIF 데이터 (ExposureTime: 1/120, FNumber: 1.8, ISOSpeedRatings: 50), TIFF 메타데이터를 표시합니다. 헤더의 캡슐 배지에는 매직 디스크립션 "JPEG image data"가 나타납니다. 상단의 세그먼트 컨트롤은 Structure와 Hex Dump 탭을 전환합니다.
 
 ### 체크섬 검증
 
-![Checksum](images/checksum.png)
+![Checksum](images/checksum-ko.png)
 
 알고리즘 세그먼트 피커가 SHA-256으로 설정된 체크섬 검증 뷰로, 선택된 파일의 계산된 해시가 고정폭 글꼴로 표시되어 있습니다. 결과 아래의 검증 섹션에는 해시가 붙여넣어진 텍스트 필드와 일치를 나타내는 녹색 체크마크가 보입니다.
 

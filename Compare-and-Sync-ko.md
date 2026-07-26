@@ -2,7 +2,7 @@
 
 Unifyl은 파일과 디렉터리를 위한 포괄적인 비교 및 동기화 도구 모음을 제공합니다. 빠른 텍스트 diff에서 전체 양방향 폴더 동기화에 이르기까지, 이 도구들은 차이점을 식별하고 여러 위치에 걸친 파일 컬렉션을 조정하는 데 도움을 줍니다.
 
-![Diff Heatmap](images/diff-heatmap.png)
+![Diff Heatmap](images/diff-heatmap-ko.png)
 
 ---
 
@@ -240,7 +240,7 @@ diff 뷰어는 기본적으로 읽기 전용입니다. 툴바 토글을 통해 �
 
 Unifyl 디렉터리 비교의 가장 두드러진 기능은 **Diff Heatmap**입니다 — 전체 디렉터리 트리에 걸친 파일 상태의 색상 코드 시각적 표현입니다.
 
-![Diff Heatmap](images/diff-heatmap.png)
+![Diff Heatmap](images/diff-heatmap-ko.png)
 
 **색상 의미:**
 
@@ -307,7 +307,7 @@ Recursive 모드에서는 표가 트리가 됩니다. 자식 항목은 펼친 �
 
 폴더 동기화는 비교를 넘어 프리뷰, 충돌 해결, 실행 추적을 갖춘 관리되는 동기화 워크플로우를 제공합니다.
 
-![Folder Sync](images/folder-sync.png)
+![Folder Sync](images/folder-sync-ko.png)
 
 ### 동기화 모드
 

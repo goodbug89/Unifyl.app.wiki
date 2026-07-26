@@ -2,7 +2,7 @@
 
 Unifyl Basic의 Smart Folders는 **가상 파일 카트**입니다 -- 파일시스템 곳곳의 서로 다른 디렉터리에서 파일을 모아 하나의 그룹으로 작업할 수 있는 방법입니다. macOS Spotlight의 Smart Folders (저장된 검색)와 달리, Unifyl의 Smart Folders는 위치와 상관없이 사용자가 직접 골라 수동으로 큐레이팅한 파일 컬렉션입니다.
 
-![Smart Folder Panel](images/smart-folder.png)
+![Smart Folder Panel](images/smart-folder-ko.png)
 
 ---
 

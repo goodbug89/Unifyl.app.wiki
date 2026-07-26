@@ -2,7 +2,7 @@
 
 > 🇬🇧 [View in English](Home)
 
-![Unifyl 듀얼 패인 인터페이스](images/hero-dual-pane.png)
+![Unifyl 듀얼 패인 인터페이스](images/hero-dual-pane-ko.png)
 
 **Unifyl Basic**은 macOS를 위해 네이티브로 제작된 차세대 AI 기반 듀얼패인 파일 매니저입니다. Total Commander의 파워 유저 기능성, ForkLift의 디자인 품격, 그리고 로컬 AI 처리의 지능을 하나의 프리미엄 파일 관리 경험으로 결합했습니다.
 

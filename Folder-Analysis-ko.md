@@ -267,7 +267,7 @@ UnifylAI의 `KeepBestAdvisor`는 다음 기준으로 보관할 파일을 자동 
 
 ### Diff 히트맵
 
-![Diff Heatmap](images/diff-heatmap.png)
+![Diff Heatmap](images/diff-heatmap-ko.png)
 
 두 디렉터리를 비교하는 Diff 히트맵입니다. 녹색 블록은 동일한 파일, 노란색 블록은 수정된 파일, 빨간색 블록은 좌측 디렉터리에만 있는 파일, 파란색 블록은 우측 디렉터리에만 있는 파일을 나타냅니다. 상단의 통계 바는 각 카테고리의 개수를 요약합니다.
 

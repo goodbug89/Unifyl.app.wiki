@@ -12,7 +12,7 @@ Unifyl은 파일 매니저를 떠나지 않고 파일을 미리보고 검사할 
 |---|---|
 | ![이미지 뷰어](images/viewer-image.png) | ![Swift 코드 뷰어](images/viewer-code-swift.png) |
 
-![Hex 에디터](images/hex-editor.png)
+![Hex 에디터](images/hex-editor-ko.png)
 
 ---
 
@@ -135,7 +135,7 @@ Unifyl은 파일 매니저를 떠나지 않고 파일을 미리보고 검사할 
 
 바이너리 파일을 바이트 수준에서 검사하고 편집하기 위한 전문 hex 에디터입니다.
 
-![Hex 에디터](images/hex-editor.png)
+![Hex 에디터](images/hex-editor-ko.png)
 
 **레이아웃:**
 
