@@ -37,6 +37,8 @@ Unifyl Basic provides a comprehensive set of file operations designed for effici
   - [Clipboard History](#clipboard-history)
 - [Drag and Drop](#drag-and-drop)
 - [Undo and Redo](#undo-and-redo)
+- [Verify File Integrity After Copy (Pro)](#verify-file-integrity-after-copy-pro)
+- [Undo History](#undo-history)
   - [Undoable Operations](#undoable-operations)
   - [Undo Behavior](#undo-behavior)
 - [Operation Queue](#operation-queue)
@@ -330,6 +332,53 @@ The undo history is maintained as a stack. You can undo multiple operations in s
 - **Cross-volume undo**: Undoing a cross-volume move performs another cross-volume transfer (the data must physically transfer back).
 
 > **Tip:** The undo system records the complete state of each operation, including source paths, destination paths, and original filenames. This makes it reliable even for complex batch operations.
+
+---
+
+## Verify File Integrity After Copy (Pro)
+
+**Settings ▸ Confirmations ▸ Verify file integrity after copy and move**
+
+Off by default. With it on, every copy is read back and checked before Unifyl
+calls it done: both sides are streamed in 1 MB chunks off the main thread and
+their SHA-256 checksums compared. The progress card shows a **Verifying
+integrity** phase after the transfer phase.
+
+For a cross-volume move — which is a copy followed by a delete — verification
+runs **after the copy and before the original is removed**. A mismatch there
+deletes the bad copy and leaves the source exactly where it was; you never end
+up with neither.
+
+Covered paths: panel copy and move, drag-and-drop moves, rename-collision
+moves, and clipboard cut-paste. Mismatches are reported per file, and a failed
+verification never modifies the original.
+
+The cost is one extra full read of both sides, so a 40 GB transfer roughly
+doubles in wall-clock time. That is the trade for being able to answer "did it
+arrive intact?" without running `shasum` yourself afterwards.
+
+---
+
+## Undo History
+
+**Edit ▸ Undo History…** (also in the command palette) lists every undoable
+file operation of the current session, newest first. Added in 1.6.0.
+
+Each row shows the operation type, how many files, the destination, and a
+relative timestamp. Expanding a row reveals the exact files involved — old →
+new pairs for renames — plus a plain-language note of what undoing it would
+do, for example "restores the file(s) from the Trash".
+
+The top entry carries a **Next Undo** badge, and a prominent button steps back
+one operation at a time. `Cmd+Opt+Z` does the same thing blind; the point of
+the timeline is that you can see what you are about to undo before you do it.
+
+The history is per-session and is not written to disk. Quitting Unifyl clears
+it — the operations themselves are of course already on disk.
+
+> Undo of a rename now reports honestly. If the renamed files have since been
+> moved or deleted there is nothing to restore, and it says so instead of
+> claiming success on zero files (fixed in 1.6.0).
 
 ---
 

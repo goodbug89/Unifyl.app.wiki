@@ -38,6 +38,7 @@ Unifyl Basic's dual-pane interface is designed for efficient file management. Th
   - [Grid Behavior](#grid-behavior)
 - [Folder Tree Sidebar](#folder-tree-sidebar)
 - [Sort Order](#sort-order)
+- [List Density](#list-density)
   - [Sorting by Column](#sorting-by-column)
   - [Sort Options](#sort-options)
   - [Per-Tab Sort Persistence](#per-tab-sort-persistence)
@@ -348,7 +349,44 @@ Each tab remembers its own sort order independently. This means:
 - Tab 2 (in the same panel) can be sorted by Date descending.
 - Sort orders are saved when you quit and restored on next launch.
 
-> **Note:** Directories are always shown before files in the sort order (directories-first sorting), regardless of the sort column. The `..` entry always appears first.
+### How Folders Sort
+
+Folders are pinned above files and **always sorted by name**, whatever column
+you sorted by. Sorting by Size, Date or Kind reorders only the files. This is
+Total Commander's default behaviour, restored deliberately in 1.6.0.
+
+Only the Name column's direction applies to folders — Name descending reverses
+them too. The `..` entry always comes first.
+
+**The trade-off:** you cannot rank folders by their computed size. Turning on
+folder sizes and clicking Size sorts the files by size and leaves the folders
+alphabetical. Use [Folder Heatmap](Folder-Analysis) when the question is "which
+folder is biggest".
+
+---
+
+## List Density
+
+**View ▸ Compact List Density** — on by default since 1.6.0.
+
+| | Compact | Comfortable |
+|---|---|---|
+| Row height at the default font | 19 px | 28 px |
+| Icon size | 16 px | 20 px |
+| macOS edge inset | none | standard |
+| Files visible per screen | ~50% more | fewer, more airy |
+
+Compact is what makes the panel match Total Commander's information density out
+of the box. Comfortable is the original macOS-native spacing; the View menu and
+the command palette switch between them, and the shortcut is rebindable in
+Settings ▸ Key Bindings.
+
+Pairs with the font size: `Cmd+−` steps the panel font down (range 9–24 pt) and
+the row height follows it — one formula drives both the initial value and every
+change, so two people at the same font size now see the same density.
+
+> **The default panel font is 11 pt** as of 1.6.0, down from 13. If you ever
+> adjusted the size yourself, your setting was kept.
 
 ---
 

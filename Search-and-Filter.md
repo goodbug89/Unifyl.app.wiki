@@ -13,6 +13,7 @@ Unifyl Basic provides multiple search and filtering capabilities, from real-time
   - [Filter Behavior Details](#filter-behavior-details)
   - [Filter and Selection Interaction](#filter-and-selection-interaction)
 - [Advanced Search (Cmd+Shift+F)](#advanced-search-cmdshiftf)
+- [Saved Searches](#saved-searches)
   - [Opening Advanced Search](#opening-advanced-search)
   - [Search Scope](#search-scope)
   - [Search Criteria](#search-criteria)
@@ -259,6 +260,36 @@ The action bar at the bottom of the Advanced Search window provides:
 | **Navigate** | Go to file | Navigate the active panel to the first selected result's location |
 
 > **Tip:** The "Add to Smart Folder" action is particularly powerful -- it lets you collect search results from one search and combine them with results from other searches in the Smart Folder cart for batch processing.
+
+---
+
+## Saved Searches
+
+A search you build in Advanced Search can be kept and re-applied. Added in
+1.6.0, next to **Add Condition**, as a **Saved** menu.
+
+**What is saved:** the full condition list, the scope folder, and the
+include-subfolders toggle — everything the form holds. Not the results.
+
+| Action | How |
+|---|---|
+| Save the current form | **Saved ▸ Save Current Search…**, give it a name |
+| Re-apply | **Saved ▸** pick the template |
+| Overwrite | Save again under the same name |
+| Delete | **Saved ▸ Manage…** |
+
+Applying a template **fills the form without running it**, so you can adjust
+the scope or tweak a condition before pressing Search. This is deliberate: the
+usual reason to reach for a saved search is "the same query, somewhere else".
+
+Templates persist across launches. If the stored templates ever fail to
+decode — a schema change, a truncated write — the corrupt data is set aside
+for recovery rather than silently discarded, and you get an empty list instead
+of a crash.
+
+**Worth saving:** the queries you rebuild by hand. "Anything over 100 MB
+modified this month", "`*.mov` outside the Movies folder", "files with no
+extension" — each is four or five conditions you never have to assemble twice.
 
 ---
 

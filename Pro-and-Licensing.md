@@ -9,6 +9,7 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 1. [Free vs Pro Feature Comparison](#free-vs-pro-feature-comparison)
 2. [14-Day Free Trial](#14-day-free-trial)
 3. [Purchasing Pro](#purchasing-pro)
+4. [Buying Pro in the Mac App Store](#buying-pro-in-the-mac-app-store)
 4. [License Activation](#license-activation)
    - [Entering Your License Key](#entering-your-license-key)
    - [LemonSqueezy API Integration](#lemonsqueezy-api-integration)
@@ -131,6 +132,43 @@ Payment is processed by [LemonSqueezy](https://lemonsqueezy.com), a merchant of 
 - VAT/sales tax calculation
 - Invoicing and receipts
 - Refund processing
+
+---
+
+## Buying Pro in the Mac App Store
+
+Since 1.4.0 there are two ways to own Pro, and either one unlocks the same
+feature set. The App Store edition uses an in-app purchase instead of a
+license key.
+
+| | Direct download | Mac App Store |
+|---|---|---|
+| Price | $39.99 one-time | $39.99 one-time (Apple's localized price) |
+| Mechanism | LemonSqueezy checkout, license key by email | Non-consumable in-app purchase |
+| Activation | Enter the key once | Nothing to enter — ownership is your Apple Account |
+| Family Sharing | No | Yes |
+| Second Mac | Same key, up to 3 activations | Sign in with the same Apple Account |
+
+**To buy:** **Unifyl ▸ Unifyl Pro…** (added in 1.6.2 so the sheet is reachable
+without hitting a locked feature first), or any upgrade prompt. On the App
+Store build the button shows Apple's price for your region and goes straight
+to the system purchase sheet.
+
+**Restore Purchases** — same sheet — covers "I already bought this on another
+Mac". It reports what actually happened rather than leaving you guessing:
+restored, no purchase found on this Apple Account, or an App Store sync
+failure with the real reason. An Ask to Buy purchase awaiting a family
+organizer's approval says so and activates on its own once approved.
+
+If you own a LemonSqueezy license *and* make an App Store purchase, whichever
+resolves to Pro wins; the two never conflict. A license bought before 1.4.0
+keeps working untouched — it restores from the Keychain on first launch of a
+newer build with no action from you.
+
+> **The two editions are separate apps.** The App Store build is sandboxed and
+> omits what the sandbox forbids — the Git panel, Docker, ffmpeg-based media
+> conversion, and Sparkle auto-update. Its paywall does not advertise them.
+> Buying Pro in one channel does not unlock the other channel's app.
 
 ---
 

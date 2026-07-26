@@ -12,6 +12,7 @@ Understanding how selection works in Unifyl Basic is essential for efficient fil
   - [Cursor Visual Appearance](#cursor-visual-appearance)
   - [Cursor After Operations](#cursor-after-operations)
 - [Selecting Items](#selecting-items)
+- [Group Selection (Total Commander Parity)](#group-selection-total-commander-parity)
   - [Insert Key -- Toggle and Advance](#insert-key----toggle-and-advance)
   - [Space Key -- Toggle in Place](#space-key----toggle-in-place)
   - [Shift+Arrow -- Extend Selection](#shiftarrow----extend-selection)
@@ -182,6 +183,63 @@ This is useful when you want to select "everything except" a few items:
 - **Single click** on a row: Moves the cursor to that row (does not change selection).
 - **Cmd+Click** on a row: Toggles the selection of that row (like `Space`).
 - **Shift+Click** on a row: Selects all items between the cursor and the clicked row (like holding `Shift+Down` multiple times).
+
+---
+
+## Group Selection (Total Commander Parity)
+
+1.5.0 filled in the group-selection commands Total Commander users reach for by
+muscle memory. All of them live in the **Edit** menu, appear in the command
+palette, and are rebindable in Settings ▸ Key Bindings.
+
+### Select / Unselect by Pattern
+
+**Edit ▸ Select by Pattern…** and **Unselect by Pattern…** mark or unmark every
+item in the active panel matching a Total Commander-style mask.
+
+| Mask | Selects |
+|---|---|
+| `*.txt` | every `.txt` file |
+| `*.txt;*.doc` | either extension — masks split on `;`, `,` or space are OR'd |
+| `report*` | names starting with `report` |
+| `*.* \| *.bak;*.tmp` | everything **except** `.bak` and `.tmp` — `\|` splits include from exclude |
+
+A toast reports how many items the mask matched, so a mask that hits nothing is
+visibly a miss rather than a no-op.
+
+### The Numpad Gray Keys
+
+In the file list the keypad keys do what they do in Total Commander:
+
+| Key | Action |
+|---|---|
+| keypad `+` | Select by Pattern |
+| keypad `−` | Unselect by Pattern |
+| keypad `*` | Invert Selection |
+| `Alt` + keypad `+` | Select Same Extension |
+
+These are matched by keypad key code, not by character, so the top-row `+ − *`
+still flow into type-ahead search where you expect them to.
+
+### Select Same Extension
+
+**Edit ▸ Select Same Extension** adds every file in the panel sharing the
+cursor item's extension to the selection. Put the cursor on any `.png` and one
+keystroke marks all of them.
+
+### Left-Drag Marquee
+
+Press and drag from the empty area **below** the file list to sweep a selection
+rectangle over rows, Finder-style. Hold Shift or Cmd to add to the existing
+marks instead of replacing them.
+
+Rows are selected by the marquee's vertical span, so a straight up-or-down drag
+works — you do not have to drag sideways across the names. The `..` parent entry
+is never included.
+
+The drag has to *start* on empty space. A drag that starts on a row is a file
+drag, which is why the table now fills its scroll view even when only a few
+rows are present: the space below them is part of the table.
 
 ---
 
