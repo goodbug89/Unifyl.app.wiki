@@ -297,9 +297,10 @@ Press `Ctrl+H` to open the **Clipboard History** panel, which shows recent clipb
 Unifyl supports macOS-native drag and drop:
 
 - **Within Unifyl**: Drag files between panels, between tabs, or within a panel to move/copy them.
-  - Default drag: **Move** (within the same volume) or **Copy** (across volumes).
-  - Hold `Opt` while dropping: Force **Copy**.
-  - Hold `Cmd` while dropping: Force **Move**.
+  - Default drag: **Copy** (since v1.6.6 — it used to be Move within a volume and Copy across volumes).
+  - Hold `Cmd` or `Shift` while dragging: **Move**.
+  - Hold `Opt`: **Copy** — the same as the default.
+  - Dropping onto a panel that has an archive open puts the files **inside** the archive; dropping onto a remote connection **uploads** them. A drag can be undone with `Cmd+Z`, and Verify After Copy applies to it.
 - **From Finder to Unifyl**: Drop files from Finder into a Unifyl panel to copy/move them.
 - **From Unifyl to Finder**: Drag files from Unifyl to a Finder window or Desktop.
 - **From Unifyl to other apps**: Drag files into any app that accepts file drops.

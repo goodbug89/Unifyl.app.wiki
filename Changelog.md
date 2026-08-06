@@ -6,6 +6,46 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.6.6 — 2026-08-03
+
+Released to the direct download and the Mac App Store on the same day — the first time both channels have carried the same version and build.
+
+### Fixed
+- **Settings ▸ Keyboard Shortcuts now works.** All 133 commands can be given a key, and the key you assign is the key that fires. Until this release nothing you changed there had any effect: menu items declared their shortcut twice and the hardcoded one won, and the function-key handler never consulted your settings at all. A key the app cannot bind is now refused with a reason instead of being saved and silently ignored, as are a bare letter or digit (those jump to a file by name) and a chord the file panel already answers to itself.
+- **Dragging between panels copies by default; hold `Cmd` or `Shift` to move.** Dropping into an open archive now lands inside it, dropping onto a remote connection uploads, dropping onto a Smart Folder is refused with an explanation, Verify After Copy runs, and a drag can be undone with `Cmd+Z`. Dragging a file to the Trash works.
+- **Items inside an archive or on a remote connection now say what they cannot do.** Copy reported success and put an unusable reference on the clipboard; tagging announced a tag it never wrote; Create Symlink did nothing; the preview pane went blank with a file plainly under the cursor; Get Info sat on "Calculating…"; and double-clicking with "Open with default app" handed the file to macOS, which answered with a dialog about a URL type no application can open.
+- **The right-click "Get Info" ran Reveal in Finder.** Both menus now offer both items, and each does what it says.
+- **F5 / F6 to a remote panel** were refused whenever exactly one file was selected, and only checked the remote destination when the confirmation sheet was shown — so `Cmd+D`, the command palette and the skip-confirmation path wrote the files to a local folder instead of uploading them.
+- **The App Store build no longer offers the terminal** through the command palette, the backtick key or the Function Key Bar. That edition cannot run a shell.
+
+---
+
+## v1.6.5 — 2026-08-02
+
+### Fixed
+- **Editing a file inside an archive lost the edit if you quit before switching back to Unifyl.** The write-back only ran when Unifyl regained focus, so saving in your editor and then quitting Unifyl from the Dock — or logging out, or restarting — discarded the edit, and the staged copy holding it was deleted on the way out. Edits are now written back before the app quits and picked up on the next launch after a force-quit or crash.
+
+---
+
+## v1.6.4 — 2026-08-01
+
+The data-loss release. If you use Unifyl to move work around, this is the one that matters.
+
+### Fixed
+- **Folder sync deleted the files it promised to copy** — a sync planned as "copy to the right" removed them from the left instead. Cross-volume syncs copied nothing at all.
+- **Copying a file onto itself deleted it.** Copying a folder into its own subfolder filled the disk instead of refusing.
+- **Deleting a file inside an archive could remove a different file of the same name sitting beside the archive,** bypassing the Trash.
+- **Archives listed every file as 0 B** and mangled Korean, Japanese and Chinese filenames.
+- **Multi-Rename could rename the folder you were standing in,** and crashed on a large numbering value. Korean, Japanese and Chinese names were rejected at about a third of the length macOS allows.
+- **The hex editor discarded everything past 10 MB when saving a large file.**
+- **Encoding conversion had no Korean encoding in its fallback chain,** so Korean files were decoded as Latin text.
+- **Duplicate detection counted hardlinks and copy-on-write clones** as space that deleting would not actually free.
+- **Content search quietly matched nothing** for patterns like `report*.txt`, and behaved differently on the two editions.
+- **Checksum verification failed for every file listed in binary mode.**
+- **Three-way merge reported conflicts that were not there.**
+
+---
+
 ## v1.6.3 — 2026-07-22
 
 ### Added

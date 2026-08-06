@@ -52,7 +52,9 @@ These shortcuts control file and tab management operations.
 | `Opt+F5` | Compress | Open the Compress dialog (zip/7z/tar) |
 | `Opt+F9` | Extract to Folder | Extract an archive to a named folder |
 | `Shift+F4` | New Text File + Edit | Create a blank text file and open it for editing |
-| `Cmd+I` | Get Info | Show detailed file information (size, dates, permissions) |
+| `Cmd+I` | Get Info | Show detailed file information (size, dates, permissions). Opens an info panel; before v1.6.6 this ran Reveal in Finder instead |
+| `Ctrl+Cmd+R` | Reveal in Finder | Show the selection in Finder (its own item since v1.6.6) |
+| `Ctrl+Opt+O` | Reveal in Opposite Panel | Point the other panel at the cursor item — into the folder itself when the cursor is on a folder, otherwise into its containing folder |
 | `Opt+Cmd+I` | File Permissions | Edit POSIX file permissions (added in v1.2.0) |
 | `Opt+Cmd+J` | File History | Show file operation history (added in v1.2.0) |
 | *(unassigned)* | Regex Rename | Open the Regex Rename tool |

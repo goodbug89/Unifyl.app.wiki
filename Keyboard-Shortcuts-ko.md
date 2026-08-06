@@ -52,7 +52,9 @@ Unifyl의 모든 키보드 단축키를 카테고리별로 정리한 전체 레�
 | `Opt+F5` | Compress | 압축 대화 상자 열기 (zip/7z/tar) |
 | `Opt+F9` | Extract to Folder | 아카이브를 명명된 폴더로 추출 |
 | `Shift+F4` | New Text File + Edit | 빈 텍스트 파일을 만들고 편집을 위해 열기 |
-| `Cmd+I` | Get Info | 자세한 파일 정보 표시 (크기, 날짜, 권한) |
+| `Cmd+I` | Get Info | 자세한 파일 정보 표시 (크기, 날짜, 권한). 정보 창을 엽니다. v1.6.6 이전에는 Finder에서 보기가 실행됐습니다 |
+| `Ctrl+Cmd+R` | Reveal in Finder | 선택 항목을 Finder에서 표시 (v1.6.6부터 별도 항목) |
+| `Ctrl+Opt+O` | Reveal in Opposite Panel | 반대 패널을 커서 항목으로 이동 — 커서가 폴더에 있으면 그 폴더 안으로, 파일이면 그 파일이 있는 폴더로 |
 | `Opt+Cmd+I` | File Permissions | POSIX 파일 권한 편집 (v1.2.0에 추가) |
 | `Opt+Cmd+J` | File History | 파일 작업 기록 표시 (v1.2.0에 추가) |
 | *(미할당)* | Regex Rename | 정규식 이름 변경 도구 열기 |
