@@ -1,5 +1,10 @@
 # Getting Started with Unifyl
 
+> 🇯🇵 日本語での質問は [note のコメント](https://note.com/goodbug/n/n2b6f37575eb5) か GitHub の Issue へどうぞ。日本語ファイル（Shift-JIS の文字化け、ローマ字検索、アーカイブ操作）について特に歓迎します。
+>
+> 🇨🇳 中文提问请到 GitHub Issue。特别欢迎关于中文文件的问题（GBK 乱码、拼音搜索、压缩包操作）。
+
+
 This guide walks you through your first experience with Unifyl, from launching the app to performing your first file operations. By the end, you will understand the core concepts that make Unifyl a powerful file management tool.
 
 ![Unifyl Preview Mode](images/hero-preview.png)

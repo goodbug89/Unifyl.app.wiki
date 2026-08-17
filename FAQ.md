@@ -1,5 +1,10 @@
 # Frequently Asked Questions
 
+> 🇯🇵 日本語での質問は [note のコメント](https://note.com/goodbug/n/n2b6f37575eb5) か GitHub の Issue へどうぞ。日本語ファイル（Shift-JIS の文字化け、ローマ字検索、アーカイブ操作）について特に歓迎します。
+>
+> 🇨🇳 中文提问请到 GitHub Issue。特别欢迎关于中文文件的问题（GBK 乱码、拼音搜索、压缩包操作）。
+
+
 This page covers the most common questions about Unifyl, organized by category. If your question is not answered here, check the specific feature wiki pages for detailed documentation.
 
 ---
