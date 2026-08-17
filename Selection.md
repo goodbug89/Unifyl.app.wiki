@@ -1,6 +1,6 @@
 # Selection
 
-Understanding how selection works in Unifyl Basic is essential for efficient file management. Unifyl uses a dual-concept model: a **cursor** (your current position) and **selection** (explicitly marked items). This page covers every aspect of the selection system.
+Understanding how selection works in Unifyl is essential for efficient file management. Unifyl uses a dual-concept model: a **cursor** (your current position) and **selection** (explicitly marked items). This page covers every aspect of the selection system.
 
 ---
 

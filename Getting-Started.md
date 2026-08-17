@@ -1,6 +1,6 @@
-# Getting Started with Unifyl Basic
+# Getting Started with Unifyl
 
-This guide walks you through your first experience with Unifyl Basic, from launching the app to performing your first file operations. By the end, you will understand the core concepts that make Unifyl a powerful file management tool.
+This guide walks you through your first experience with Unifyl, from launching the app to performing your first file operations. By the end, you will understand the core concepts that make Unifyl a powerful file management tool.
 
 ![Unifyl Preview Mode](images/hero-preview.png)
 
@@ -29,7 +29,7 @@ This guide walks you through your first experience with Unifyl Basic, from launc
 
 ## First Launch
 
-When you launch Unifyl Basic for the first time:
+When you launch Unifyl for the first time:
 
 1. **Both panels open to your Home directory.** The left panel and right panel each display the contents of `~/` (your user home folder).
 2. **The left panel is active by default.** You will see a highlighted cursor on the first item in the left panel.

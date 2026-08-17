@@ -90,7 +90,7 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: How much does Unifyl Pro cost?
 
-**A:** Unifyl Pro is a one-time purchase of **$39.99**. There is no subscription.
+**A:** Unifyl Pro is a one-time purchase of **$24.99**. There is no subscription.
 
 ### Q: Is there a free trial?
 

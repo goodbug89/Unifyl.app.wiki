@@ -1,6 +1,6 @@
 # Search and Filter
 
-Unifyl Basic provides multiple search and filtering capabilities, from real-time directory filtering to multi-criteria Advanced Search with boolean logic. This page covers all search features in detail.
+Unifyl provides multiple search and filtering capabilities, from real-time directory filtering to multi-criteria Advanced Search with boolean logic. This page covers all search features in detail.
 
 ![Advanced Search](images/advanced-search.png)
 

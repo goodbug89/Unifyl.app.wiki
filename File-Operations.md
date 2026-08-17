@@ -1,6 +1,6 @@
 # File Operations
 
-Unifyl Basic provides a comprehensive set of file operations designed for efficiency and safety. This page covers every file operation in detail, including the operation queue, undo/redo system, and special handling for cloud and remote files.
+Unifyl provides a comprehensive set of file operations designed for efficiency and safety. This page covers every file operation in detail, including the operation queue, undo/redo system, and special handling for cloud and remote files.
 
 ![Unifyl Dual Pane Interface](images/hero-dual-pane.png)
 

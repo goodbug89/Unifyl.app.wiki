@@ -119,7 +119,7 @@ The `UpgradeSheet` and `UpgradeNudgeBanner` views handle trial-related UI prompt
 
 ## Purchasing Pro
 
-Unifyl Pro is available as a **one-time purchase for $39.99** (no subscription):
+Unifyl Pro is available as a **one-time purchase for $24.99** (no subscription):
 
 1. Click the upgrade prompt or navigate to the purchase option
 2. The `CheckoutWebView` opens the LemonSqueezy checkout page in an embedded WebView
@@ -143,7 +143,7 @@ license key.
 
 | | Direct download | Mac App Store |
 |---|---|---|
-| Price | $39.99 one-time | $39.99 one-time (Apple's localized price) |
+| Price | $24.99 one-time | $24.99 one-time (Apple's localized price) |
 | Mechanism | LemonSqueezy checkout, license key by email | Non-consumable in-app purchase |
 | Activation | Enter the key once | Nothing to enter — ownership is your Apple Account |
 | Family Sharing | No | Yes |
@@ -291,7 +291,7 @@ The feature gating system is implemented through two key types:
 ```
 AppTier
 ├── .basic  (Free)
-└── .pro    (Pro - $39.99)
+└── .pro    (Pro - $24.99)
 ```
 
 The `AppTier.current` static property resolves to the runtime tier from `LicenseManager.shared.currentTier`.

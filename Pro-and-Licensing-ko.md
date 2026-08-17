@@ -119,7 +119,7 @@ Unifyl은 **Free**와 **Pro** 두 가지 티어로 제공됩니다. Free 티어�
 
 ## Pro 구매
 
-Unifyl Pro는 **$39.99 일회성 구매**로 제공됩니다 (구독 없음).
+Unifyl Pro는 **$24.99 일회성 구매**로 제공됩니다 (구독 없음).
 
 1. 업그레이드 안내를 클릭하거나 구매 옵션으로 이동합니다
 2. `CheckoutWebView`가 임베디드 WebView로 LemonSqueezy 결제 페이지를 엽니다
@@ -142,7 +142,7 @@ App Store 판은 라이선스 키 대신 앱 내 구매를 씁니다.
 
 | | 직접 다운로드 | Mac App Store |
 |---|---|---|
-| 가격 | $39.99 1회 | $39.99 1회 (Apple의 지역별 현지 가격) |
+| 가격 | $24.99 1회 | $24.99 1회 (Apple의 지역별 현지 가격) |
 | 방식 | LemonSqueezy 결제 후 이메일로 라이선스 키 | 비소모성 앱 내 구매 |
 | 활성화 | 키를 한 번 입력 | 입력할 것 없음 — 소유권이 Apple 계정에 있음 |
 | 가족 공유 | 불가 | 가능 |
@@ -290,7 +290,7 @@ Unifyl Pro가 활성화되면 활성 라이선스 상태를 확인할 수 있도
 ```
 AppTier
 ├── .basic  (Free)
-└── .pro    (Pro - $39.99)
+└── .pro    (Pro - $24.99)
 ```
 
 `AppTier.current` 정적 프로퍼티는 `LicenseManager.shared.currentTier`로부터 런타임 티어를 해결합니다.

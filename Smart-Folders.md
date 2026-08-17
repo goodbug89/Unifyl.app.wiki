@@ -1,6 +1,6 @@
 # Smart Folders
 
-Smart Folders in Unifyl Basic are a **virtual file cart** -- a way to collect files from different directories across your filesystem and work with them as a group. Unlike macOS Spotlight Smart Folders (which are saved searches), Unifyl Smart Folders are a manually curated collection of files you pick, regardless of where they live.
+Smart Folders in Unifyl are a **virtual file cart** -- a way to collect files from different directories across your filesystem and work with them as a group. Unlike macOS Spotlight Smart Folders (which are saved searches), Unifyl Smart Folders are a manually curated collection of files you pick, regardless of where they live.
 
 ![Smart Folder Panel](images/smart-folder.png)
 

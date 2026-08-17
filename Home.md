@@ -1,12 +1,12 @@
-# Unifyl Basic - macOS AI-Powered Dual-Pane File Manager
+# Unifyl - macOS AI-Powered Dual-Pane File Manager
 
 > 🇰🇷 [한국어로 보기 (Read in Korean)](Home-ko)
 
 ![Unifyl Dual Pane Interface](images/hero-dual-pane.png)
 
-**Unifyl Basic** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
+**Unifyl** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v1.6.3 (2026-07-22) — **Tips**, a card-per-feature tour of everything Unifyl can do: one tip on every launch, Previous/Next to browse the whole catalog, and an opt-out checkbox (Help ▸ Tips…). Recent releases: **1.6.2** hardened the Mac App Store edition (a Grant Access button that actually grants access, honest paywall copy, the data-protection keychain) and fixed marked-file visibility on dark themes, the context menu acting on the cursor row instead of the marked set, ungated Pro remotes and archive editing, and cloud-delete hangs on online-only folders. **1.6.1** closed the chronic "drag stops working until you restart" bug at its root — an unrecognized-selector exception inside AppKit's drag-completion procedure. **1.6.0** brought on-device usage Statistics, verify-after-copy with SHA-256 (Pro), Saved Searches, an Undo History timeline, a Folder Sync execution plan, and Total Commander-grade list density. **1.5.0** delivered a TC-parity sweep — marquee selection, select-by-pattern with the numpad gray keys, archive integrity testing, tab reordering — plus SFTP/SMB/FTP listing fixes. **1.4.0** made Unifyl free to download, with the 50+ Pro features behind a single one-time $39.99 purchase (LemonSqueezy or Mac App Store IAP). See [Changelog](Changelog) for the full list.
+> **Latest release:** v1.7.0 (2026-08-10) — a short file list now explains the empty space below it: whether those four items are the whole folder or four out of two hundred with a filter on, how many of those names exist in the other pane, and what changed there recently. Undo History rewinds instead of blinking, and swapping panels (⌃U) shows the panes trading places. Every animation in the app now honours Reduce Motion — thirty-one places had ignored it. Pro is **$24.99** one-time, down from $39.99. Recent releases: **1.6.7** fixed undo deleting or displacing the wrong file after a copy or move, made ⌘D and the command palette undoable, restored Trash Put Back, and caught the other 13 languages up on 128 missing strings. **1.6.6** made Settings ▸ Shortcuts actually work — all 133 rows were listed but nothing you changed had any effect — and closed five gaps where dragging files between panels skipped safeguards every other copy path had. **1.6.4** was a data-loss sweep: folder sync moved the files it promised to copy, deleting inside an archive could destroy a file outside it, and copying a file onto itself deleted it. **1.6.1** closed the chronic "drag stops working until you restart" bug at its root — an unrecognized-selector exception inside AppKit's drag-completion procedure. See [Changelog](Changelog) for the full list.
 
 ---
 
@@ -65,7 +65,7 @@
 | **Disk Space** | 150 MB for app | 500 MB including AI models |
 | **Display** | 1280 x 800 | 1440 x 900 or larger |
 
-> **Note:** Unifyl Basic is optimized for Apple Silicon but fully supports Intel Macs. AI features such as semantic search and auto-classification leverage the Apple Neural Engine on M-series chips for maximum performance and privacy.
+> **Note:** Unifyl is optimized for Apple Silicon but fully supports Intel Macs. AI features such as semantic search and auto-classification leverage the Apple Neural Engine on M-series chips for maximum performance and privacy.
 
 ---
 
@@ -77,21 +77,21 @@
 2. Double-click the downloaded `.dmg` file to mount the disk image.
 3. Drag **Unifyl Basic.app** into your **Applications** folder.
 4. Eject the disk image.
-5. Launch Unifyl Basic from Applications or Spotlight (`Cmd+Space`, type "Unifyl").
+5. Launch Unifyl from Applications or Spotlight (`Cmd+Space`, type "Unifyl").
 
 ### First Launch Security
 
 On first launch, macOS Gatekeeper may display a warning because the app is downloaded from the internet:
 
-1. If you see "Unifyl Basic can't be opened because it is from an unidentified developer":
+1. If you see "Unifyl can't be opened because it is from an unidentified developer":
    - Open **System Settings** > **Privacy & Security**.
    - Scroll down to the Security section.
-   - Click **Open Anyway** next to the Unifyl Basic message.
+   - Click **Open Anyway** next to the Unifyl message.
 2. Alternatively, right-click (or Control-click) the app in Finder and select **Open** from the context menu, then click **Open** in the dialog.
 
 ### Automatic Updates (Sparkle)
 
-Unifyl Basic uses the Sparkle framework for automatic updates:
+Unifyl uses the Sparkle framework for automatic updates:
 
 - On launch, the app checks for updates in the background.
 - When an update is available, a notification appears with release notes.
@@ -100,11 +100,11 @@ Unifyl Basic uses the Sparkle framework for automatic updates:
 
 ### Granting Permissions
 
-Unifyl Basic may request the following permissions:
+Unifyl may request the following permissions:
 
 | Permission | Purpose | How to Grant |
 |------------|---------|--------------|
-| **Full Disk Access** | Browse protected directories (~/Library, Time Machine backups) | System Settings > Privacy & Security > Full Disk Access > Add Unifyl Basic |
+| **Full Disk Access** | Browse protected directories (~/Library, Time Machine backups) | System Settings > Privacy & Security > Full Disk Access > Add Unifyl |
 | **Downloads Folder** | Access the Downloads folder for Smart Folder presets | Granted automatically on first access |
 | **Removable Volumes** | Browse external drives and USB devices | System Settings > Privacy & Security > Files and Folders |
 | **Network** | Remote connections (FTP, SFTP, WebDAV, cloud) | Granted automatically |
@@ -118,13 +118,13 @@ Unifyl Basic may request the following permissions:
 | Edition | Price | Key Features |
 |---------|-------|--------------|
 | **Free** | $0 | Single/dual pane, basic search, FTP/SFTP, 2 cloud services, ZIP archives |
-| **Pro** | $39.99 (one-time) | All features including AI, all cloud/protocols, multi-rename, compare/sync, advanced search. Up to 3 devices per license. |
+| **Pro** | $24.99 (one-time) | All features including AI, all cloud/protocols, multi-rename, compare/sync, advanced search. Up to 3 devices per license. |
 
 ---
 
 ## Performance Targets
 
-Unifyl Basic is engineered for speed:
+Unifyl is engineered for speed:
 
 | Metric | Target |
 |--------|--------|
@@ -148,7 +148,7 @@ Unifyl Basic is engineered for speed:
 
 ## Architecture Note
 
-Unifyl Basic is built with:
+Unifyl is built with:
 
 - **Swift 6.0** with strict concurrency
 - **SwiftUI + AppKit** hybrid UI

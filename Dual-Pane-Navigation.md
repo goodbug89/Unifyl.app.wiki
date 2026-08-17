@@ -1,6 +1,6 @@
 # Dual-Pane Navigation
 
-Unifyl Basic's dual-pane interface is designed for efficient file management. This page covers everything about navigating within and between panels, managing tabs, using bookmarks, saving workspaces, and activating preview and thumbnail modes.
+Unifyl's dual-pane interface is designed for efficient file management. This page covers everything about navigating within and between panels, managing tabs, using bookmarks, saving workspaces, and activating preview and thumbnail modes.
 
 ![Unifyl Dual Pane Interface](images/hero-dual-pane.png)
 

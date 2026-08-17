@@ -1,6 +1,6 @@
 # 검색 및 필터
 
-Unifyl Basic은 실시간 디렉터리 필터부터 불리언 로직을 지원하는 다중 조건 Advanced Search까지 다양한 검색 및 필터 기능을 제공합니다. 본 페이지에서는 모든 검색 기능을 자세히 다룹니다.
+Unifyl은 실시간 디렉터리 필터부터 불리언 로직을 지원하는 다중 조건 Advanced Search까지 다양한 검색 및 필터 기능을 제공합니다. 본 페이지에서는 모든 검색 기능을 자세히 다룹니다.
 
 ![Advanced Search](images/advanced-search-ko.png)
 

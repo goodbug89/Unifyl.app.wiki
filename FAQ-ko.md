@@ -90,7 +90,7 @@ xattr -cr /Applications/Unifyl.app
 
 ### Q: Unifyl Pro의 가격은 얼마입니까?
 
-**A:** Unifyl Pro는 **$39.99** 일회성 구매입니다. 구독제가 아닙니다.
+**A:** Unifyl Pro는 **$24.99** 일회성 구매입니다. 구독제가 아닙니다.
 
 ### Q: 무료 체험판이 있습니까?
 
