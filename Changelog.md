@@ -6,6 +6,31 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.7.2 — 2026-08-23
+
+Direct download today; Mac App Store as soon as review clears.
+
+- **Opening your home folder no longer asks for your Photos library.** The background size walk reached `~/Library/Photos`, a plain directory macOS guards behind the Photos service — not a bundle and not under `~/Pictures`, so no rule could see it. Skipped now.
+- **Holding an arrow key is smooth.** Every key press had been re-decorating the entire menu bar (AppKit asks each menu to update while searching for a key equivalent). A menu now decorates only itself.
+- **Columns resize like a spreadsheet's** — any divider, with a resize cursor, per panel (**Settings ▸ General ▸ Link column widths across panels**), kept across relaunches; right-click a header to show, hide or reset.
+- **Finder's "Open With", a folder dropped on the Dock icon and `open -a Unifyl <folder>`** all open the folder.
+- **Every language is complete again** — 620 strings that lived in no catalogue are translated in all 15 languages; every locale holds 2,072 keys.
+- Command palette readable on every dark theme, arrow keys step in display order; Edit menu names and PRO badges correct.
+
+## v1.7.1 — 2026-08-19
+
+- Two security fixes: a filename could run a shell command through the terminal's `$e` variable; the plugin loader accepted self-signed and ad-hoc-signed bundles.
+- Return no longer confirms permanent delete or PDF overwrite. Folder Sync sends overwritten files to the Trash. Ten operations now reach Undo. Thumbnail Grid behaves like the list.
+- Pro is **$24.99** one-time.
+
+## v1.7.0 — 2026-08-09
+
+- The empty space below a short list is explained; Undo History rewinds; every animation honours Reduce Motion.
+
+## v1.6.7 — 2026-08-09
+
+- Undo after copy/move acts only on what actually landed; 13 languages caught up on 128 strings.
+
 ## v1.6.6 — 2026-08-03
 
 Released to the direct download and the Mac App Store on the same day — the first time both channels have carried the same version and build.
