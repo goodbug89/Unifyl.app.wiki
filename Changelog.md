@@ -8,7 +8,7 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ## v1.7.2 — 2026-08-23
 
-Direct download today; Mac App Store as soon as review clears.
+Live on both channels — direct download and the Mac App Store.
 
 - **Opening your home folder no longer asks for your Photos library.** The background size walk reached `~/Library/Photos`, a plain directory macOS guards behind the Photos service — not a bundle and not under `~/Pictures`, so no rule could see it. Skipped now.
 - **Holding an arrow key is smooth.** Every key press had been re-decorating the entire menu bar (AppKit asks each menu to update while searching for a key equivalent). A menu now decorates only itself.
