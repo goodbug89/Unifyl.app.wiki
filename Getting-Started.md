@@ -32,6 +32,22 @@ This guide walks you through your first experience with Unifyl, from launching t
 
 ---
 
+## Installation
+
+Download the DMG from [unifyl.app](https://unifyl.app) (or the
+[Mac App Store](https://apps.apple.com/app/unifyl/id6773977314?mt=12)), or
+install with Homebrew:
+
+```bash
+brew install goodbug89/unifyl/unifyl
+```
+
+(Recent Homebrew versions ask you to trust the tap once first:
+`brew trust goodbug89/unifyl`. The Homebrew install is the direct-distribution
+build and updates itself via Sparkle.)
+
+---
+
 ## First Launch
 
 When you launch Unifyl for the first time:

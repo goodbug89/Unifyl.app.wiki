@@ -27,6 +27,22 @@
 
 ---
 
+## 설치
+
+DMG는 [unifyl.app](https://unifyl.app/ko/)에서, 또는
+[Mac App Store](https://apps.apple.com/app/unifyl/id6773977314?mt=12)에서 받을 수
+있습니다. Homebrew로도 설치됩니다:
+
+```bash
+brew install goodbug89/unifyl/unifyl
+```
+
+(최신 Homebrew는 서드파티 탭을 처음 쓸 때 신뢰 확인을 요구합니다:
+`brew trust goodbug89/unifyl`. Homebrew 설치본은 직접 배포판이며 Sparkle로
+자동 업데이트됩니다.)
+
+---
+
 ## 첫 실행
 
 Unifyl을 처음 실행하면 다음과 같습니다:
