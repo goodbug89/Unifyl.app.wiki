@@ -6,6 +6,26 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v1.8.0 — 2026-09-07
+
+Live on both channels — direct download and the Mac App Store.
+
+- **44 Total Commander habits, each verified against what a TC veteran would notice.** Directory hotlist (⌃D) with add/remove at the bottom; folder history (⌥↓) as a pickable list; linked browsing (⌥⌘L) that steps both panels together; Copy As… / Move As… (⌃F5 / ⌃F6); keyboard context menu (⇧F10); Open With submenu; Finder comments column and Edit Comment… (⌃Z); Change Attributes… (⌥⌘A) with dates and the Locked/Hidden flags; Save/Load Selection to File; Select Same Name; Sort by Extension; Reopen Closed Tab (⇧⌘T); Copy/Save Listing; a TC-style status bar; Volumes for Left/Right Panel (⌥F1/⌥F2); Open Cursor Folder in Opposite Panel (⌃⌥→); Deselect All (⌃⌘A); Brief view (⌃⌥B); Reverse Sort Order; Move to archive; Compare Directories by content; Marked-items-only and search-inside-archives on Advanced Search; Calculate Occupied Space (⌃L); Restore Selection (⌃⌥/); ⌥↩ Get Info; Panels Above Each Other; Refresh Both Panels; ⌃⇞/⌃⇟; pinned tabs that open folders in a new tab; Mirror Selection to Opposite Panel.
+- **The overwrite dialog grew up.** Both files side by side with sizes and dates, the newer one marked; *Overwrite if Newer*, *Compare…*, a rename field you can type into, and a default policy in Settings ▸ General ▸ Confirmations that answers every conflict without a prompt.
+- **The function-key bar shows its second layer** — hold ⇧, ⌥ or ⌃ and the buttons relabel to what that chord does.
+- **Fixed:** entering a folder right after Unifyl came forward could show the wrong listing (a pinned tab's new tab opened empty). Directory loads now queue behind the activation reload.
+- All new commands are in the command palette and remappable in Settings ▸ Shortcuts; 93 new strings in all 15 languages.
+
+## v1.7.3 — 2026-08-31
+
+Live on both channels — a security release.
+
+- **An app-wide key handler had been writing every character you typed into the system log, password fields included**, where it persists to disk. Fixed; `sudo log erase --all` clears what earlier builds wrote.
+- **119 log sites** stopped recording your paths, file names and search queries with redaction off.
+- **FTPS no longer falls back to plaintext behind a lock icon**; **WebDAV** has an explicit *Use TLS* setting instead of guessing from the port; the connection test no longer passes your password on the command line.
+- Plugin signature checks now descend into nested code; the companion server honours *Allow local network only* and limits pairing attempts.
+- **Fixed:** undo of a Multi-Rename across several folders, ⌘Z reaching past a failed undo, cleanup tools that left no undo entry, Directory Diff replacing newer files (they go to the Trash first), Duplicate Finder trusting a stale scan, archive operations acting on the wrong panel after Tab, opening your home folder asking for iCloud Drive, and light themes whose filenames sat near 1.3:1 contrast.
+
 ## v1.7.2 — 2026-08-23
 
 Live on both channels — direct download and the Mac App Store.
