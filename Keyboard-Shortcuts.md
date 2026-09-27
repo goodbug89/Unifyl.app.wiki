@@ -299,6 +299,32 @@ Shortcuts familiar to Total Commander users are bound by default. All are remapp
 
 > **Note:** `Opt+←` / `Opt+→` were originally bound to `Ctrl+←` / `Ctrl+→` (matching Total Commander literally). They were rebound in the v1.0.3 respin because macOS reserves `Ctrl+←` / `Ctrl+→` for Mission Control workspace switching and the original binding conflicted. See [Changelog](Changelog) for details.
 
+### Added in v1.8.0
+
+The Total Commander habits that 1.8.0 added. What each one does is on [Total Commander Habits](Total-Commander-Habits).
+
+| Shortcut | Command | Description |
+|----------|---------|-------------|
+| `Ctrl+D` | Directory Hotlist | Bookmarks as a pop-up under the cursor row |
+| `Opt+↓` | Folder History | The tab's back/forward stack as a list |
+| `Opt+Cmd+L` | Linked Browsing | Step both panels into same-named folders together |
+| `Opt+F1` / `Opt+F2` | Volumes for Left / Right Panel | Mounted volumes under that panel's cursor row |
+| `Ctrl+Opt+→` | Open Cursor Folder in Opposite Panel | TC's Ctrl+→ |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | Up / Open Cursor Item (alt) | TC's Ctrl+PageUp / Ctrl+PageDown |
+| `Shift+Cmd+T` | Reopen Closed Tab | Per panel |
+| `Ctrl+F5` / `Ctrl+F6` | Copy As… / Move As… | F5/F6 with an editable target |
+| `Shift+F10` | Show Context Menu | The right-click menu at the cursor row |
+| `Ctrl+Cmd+A` | Deselect All | Clear the marks, keep the cursor |
+| `Ctrl+Opt+/` | Restore Selection | Bring back the last cleared marks |
+| `Ctrl+Opt+B` | Brief View | Icon and name only, in columns |
+| `Ctrl+Opt+E` | Sort by Extension |  |
+| `Ctrl+Opt+R` | Reverse Sort Order | Folders stay on top |
+| `Ctrl+L` | Calculate Occupied Space | Size, on-disk size and counts of the marked items |
+| `Opt+Return` | Get Info (alt) | TC's Alt+Enter |
+| `Opt+Cmd+A` | Change Attributes… | Dates, Locked and Hidden |
+| `Ctrl+Z` | Edit Comment… | The Finder comment |
+| `Ctrl+Opt+C` | Select for Compare | Then Compare with “file” on the second one |
+
 ---
 
 ## Analysis

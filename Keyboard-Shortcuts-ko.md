@@ -299,6 +299,32 @@ Total Commander 사용자에게 익숙한 단축키가 기본으로 바인딩되
 
 > **참고:** `Opt+←` / `Opt+→`는 원래 `Ctrl+←` / `Ctrl+→`로 바인딩되었지만 (Total Commander 그대로 따름), macOS가 `Ctrl+←` / `Ctrl+→`를 Mission Control 워크스페이스 전환용으로 예약하여 원래 바인딩이 충돌했기 때문에 v1.0.3 리스핀에서 다시 바인딩되었습니다. 자세한 내용은 [Changelog](Changelog)를 참조하세요.
 
+### v1.8.0에 추가
+
+1.8.0이 더한 Total Commander 습관입니다. 각각 무엇을 하는지는 [Total Commander 습관](Total-Commander-Habits-ko)에 있습니다.
+
+| 단축키 | 명령 | 설명 |
+|----------|---------|-------------|
+| `Ctrl+D` | 디렉터리 핫리스트 | 즐겨찾기를 커서 행 아래 팝업으로 |
+| `Opt+↓` | 폴더 히스토리 | 탭의 뒤로/앞으로 기록을 목록으로 |
+| `Opt+Cmd+L` | 연동 탐색 | 같은 이름의 폴더로 양쪽 패널이 함께 이동 |
+| `Opt+F1` / `Opt+F2` | 왼쪽 / 오른쪽 패널 볼륨 | 그 패널의 커서 행 아래에 마운트된 볼륨 |
+| `Ctrl+Opt+→` | 커서 폴더를 반대 패널에서 열기 | TC의 Ctrl+→ |
+| `Ctrl+Page Up` / `Ctrl+Page Down` | 상위 폴더 / 커서 항목 열기(별칭) | TC의 Ctrl+PageUp / Ctrl+PageDown |
+| `Shift+Cmd+T` | 닫은 탭 다시 열기 | 패널별 |
+| `Ctrl+F5` / `Ctrl+F6` | 다른 이름으로 복사… / 다른 이름으로 이동… | 대상을 고칠 수 있는 F5/F6 |
+| `Shift+F10` | 컨텍스트 메뉴 표시 | 커서 행의 우클릭 메뉴 |
+| `Ctrl+Cmd+A` | 전체 해제 | 마크만 지우고 커서는 유지 |
+| `Ctrl+Opt+/` | 선택 복원 | 마지막으로 지워진 마크를 되살림 |
+| `Ctrl+Opt+B` | 간략 보기 | 아이콘과 이름만, 열 배치 |
+| `Ctrl+Opt+E` | 확장자순 정렬 |  |
+| `Ctrl+Opt+R` | 정렬 방향 반전 | 폴더는 계속 위 |
+| `Ctrl+L` | 점유 공간 계산 | 마크한 항목의 크기, 디스크 점유, 개수 |
+| `Opt+Return` | 정보 가져오기(별칭) | TC의 Alt+Enter |
+| `Opt+Cmd+A` | 속성 변경… | 날짜, 잠금, 숨김 |
+| `Ctrl+Z` | 코멘트 편집… | Finder 코멘트 |
+| `Ctrl+Opt+C` | 비교 대상으로 선택 | 두 번째 파일에서 “파일”과(와) 비교 |
+
 ---
 
 ## 분석

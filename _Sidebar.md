@@ -15,6 +15,7 @@
 - [Archive Virtual Folders](Archive-Virtual-Folders)
 - [Tags](Tags)
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
+- [Total Commander Habits](Total-Commander-Habits)
 - [Command Palette](Command-Palette)
 - [Smart Folders](Smart-Folders)
 
@@ -60,6 +61,7 @@
 - [아카이브 가상 폴더](Archive-Virtual-Folders-ko)
 - [태그](Tags-ko)
 - [키보드 단축키](Keyboard-Shortcuts-ko)
+- [Total Commander 습관](Total-Commander-Habits-ko)
 - [Command Palette](Command-Palette-ko)
 - [스마트 폴더](Smart-Folders-ko)
 
