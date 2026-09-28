@@ -1,6 +1,6 @@
 # Total Commander Habits
 
-Unifyl 1.8.0 added the things a long-time Total Commander user reaches for without thinking. Each one was checked against the behaviour a TC veteran would notice being wrong. Every command below is in the [Command Palette](Command-Palette) and can be remapped in **Settings ▸ Shortcuts**; the shortcuts shown are the defaults. The full shortcut list is on [Keyboard Shortcuts](Keyboard-Shortcuts).
+Unifyl 1.8.0 added the things a long-time Total Commander user reaches for without thinking. Each one was checked against the behaviour a TC veteran would notice being wrong. Every command below is in the [Command Palette](Command-Palette) and can be remapped in **Settings ▸ Keyboard Shortcuts**; the shortcuts shown are the defaults. The full shortcut list is on [Keyboard Shortcuts](Keyboard-Shortcuts).
 
 ---
 
@@ -17,7 +17,7 @@ Unifyl 1.8.0 added the things a long-time Total Commander user reaches for witho
 | Reopen Closed Tab | `Shift+Cmd+T` | Per panel, including tabs closed by **Close Others** and **Close to the Right**. |
 | Sibling folders | — | Each chevron between path-bar crumbs lists the folders beside the next one. |
 
-**Pinned tabs open folders in a new tab** (Settings ▸ Layout, off by default) is TC's locked tab: the pinned folder stays put and what you enter opens beside it.
+**Pinned tabs open folders in a new tab** (Settings ▸ General ▸ Layout, off by default) is TC's locked tab: the pinned folder stays put and what you enter opens beside it.
 
 ## Copying, moving and conflicts
 
@@ -56,7 +56,7 @@ The status bar counts the TC way: marked files of files, marked folders of folde
 
 The function-key bar shows its second layer: hold Shift, Option or Control and the keys relabel to what that chord does (Shift+F5 Duplicate, Opt+F1 Volumes, Ctrl+F5 Copy As…).
 
-**Typing in the file list filters it** (Settings ▸ Layout, off by default) turns type-ahead into TC-style quick search: the first key opens the filter field with that character.
+**Typing in the file list filters it** (Settings ▸ General ▸ Layout, off by default) turns type-ahead into TC-style quick search: the first key opens the filter field with that character.
 
 ## Information and attributes
 

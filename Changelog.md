@@ -14,7 +14,7 @@ Live on both channels — direct download and the Mac App Store.
 - **The overwrite dialog grew up.** Both files side by side with sizes and dates, the newer one marked; *Overwrite if Newer*, *Compare…*, a rename field you can type into, and a default policy in Settings ▸ General ▸ Confirmations that answers every conflict without a prompt.
 - **The function-key bar shows its second layer** — hold ⇧, ⌥ or ⌃ and the buttons relabel to what that chord does.
 - **Fixed:** entering a folder right after Unifyl came forward could show the wrong listing (a pinned tab's new tab opened empty). Directory loads now queue behind the activation reload.
-- All new commands are in the command palette and remappable in Settings ▸ Shortcuts; 93 new strings in all 15 languages.
+- All new commands are in the command palette and remappable in Settings ▸ Keyboard Shortcuts; 93 new strings in all 15 languages.
 
 ## v1.7.3 — 2026-08-31
 
