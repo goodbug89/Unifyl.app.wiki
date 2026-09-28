@@ -163,8 +163,8 @@ Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
 | New Tab | Cmd+T | 새 탭 열기 |
 | Close Tab | Cmd+W | 현재 탭 닫기 |
 | New Folder | Cmd+Shift+N | 새 폴더 생성 |
-| Copy Files | F5 | 선택한 파일을 다른 패인으로 복사 |
-| Move Files | F6 | 선택한 파일을 다른 패인으로 이동 |
+| Copy Files | F5 | 선택한 파일을 다른 패널으로 복사 |
+| Move Files | F6 | 선택한 파일을 다른 패널으로 이동 |
 | Delete Files | Cmd+Delete | 휴지통으로 이동 |
 | Rename | Return | 인라인 리네임 |
 | Multi-Rename | Ctrl+M | Multi-Rename 도구 열기 |
@@ -179,17 +179,17 @@ Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
 
 | 명령 | 단축키 | 설명 |
 |---------|----------|-------------|
-| Go Back | Cmd+[ | 이전 디렉토리로 이동 |
-| Go Forward | Cmd+] | 다음 디렉토리로 이동 |
-| Go Up | Cmd+Up | 상위 디렉토리로 이동 |
-| Go Home | Cmd+Shift+H | 홈 디렉토리로 이동 |
+| Go Back | Cmd+[ | 이전 디렉터리로 이동 |
+| Go Forward | Cmd+] | 다음 디렉터리로 이동 |
+| Go Up | Cmd+Up | 상위 디렉터리로 이동 |
+| Go Home | Cmd+Shift+H | 홈 디렉터리로 이동 |
 | Go to Folder | Cmd+G | "Go to Folder" 대화상자 열기 |
 | Go to Desktop | Cmd+Shift+D | 데스크톱으로 이동 |
 | Go to Downloads | Cmd+Shift+L | 다운로드로 이동 |
 | Go to Documents | Cmd+Shift+O | 문서로 이동 |
 | Go to Applications | Cmd+Shift+A | 응용 프로그램으로 이동 |
 | Open Bookmark | — | 저장된 북마크에서 선택 |
-| Switch Pane | Tab | 패인 간 포커스 이동 |
+| Switch Pane | Tab | 패널 간 포커스 이동 |
 | Focus Path Bar | Cmd+Opt+P | 편집을 위해 경로 표시줄에 포커스 |
 
 ### View
@@ -197,7 +197,7 @@ Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
 | 명령 | 단축키 | 설명 |
 |---------|----------|-------------|
 | Toggle Hidden Files | Cmd+Shift+. | 숨김 파일 표시/숨기기 |
-| Toggle Dual Pane | Cmd+Opt+2 | 싱글과 듀얼 패인 전환 |
+| Toggle Dual Pane | Cmd+Opt+2 | 싱글과 듀얼 패널 전환 |
 | Toggle Preview | Cmd+Shift+I | 파일 미리보기 패널 표시/숨기기 |
 | Toggle Thumbnails | — | 목록에서 이미지 썸네일 표시/숨기기 |
 | Sort by Name | — | 파일 목록을 이름으로 정렬 |
@@ -224,7 +224,7 @@ Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
 |---------|----------|-------------|
 | Compare Files | Cmd+D | 파일 diff 뷰어 열기 |
 | Compare Binary | Cmd+Shift+D | 헥스 비교 열기 |
-| Compare Directories | Cmd+Opt+D | 디렉토리 비교 열기 |
+| Compare Directories | Cmd+Opt+D | 디렉터리 비교 열기 |
 | Compare Images | — | 이미지 오버레이 비교 열기 |
 | Synchronize Folders | Cmd+Opt+S | 폴더 동기화 열기 |
 | 3-Way Merge | Cmd+Opt+M | 3-Way Merge 도구 열기 |
@@ -306,7 +306,7 @@ Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
 | Minimize | Cmd+M | 창 최소화 |
 | Zoom | — | 창 확대/축소(최대화) 토글 |
 | Enter Full Screen | Cmd+Ctrl+F | 전체 화면 모드 토글 |
-| Save Workspace | — | 현재 탭/패인 레이아웃 저장 |
+| Save Workspace | — | 현재 탭/패널 레이아웃 저장 |
 | Load Workspace | — | 저장된 워크스페이스 레이아웃 복원 |
 
 ---

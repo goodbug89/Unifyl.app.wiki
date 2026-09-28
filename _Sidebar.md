@@ -53,11 +53,11 @@
 - [시작 가이드](Getting-Started-ko)
 
 ### 핵심 기능
-- [듀얼 패인 탐색](Dual-Pane-Navigation-ko)
+- [듀얼 패널 탐색](Dual-Pane-Navigation-ko)
 - [파일 작업](File-Operations-ko)
 - [선택](Selection-ko)
 - [검색 및 필터](Search-and-Filter-ko)
-- [다중 이름 변경](Multi-Rename-ko)
+- [여러 항목 이름 변경](Multi-Rename-ko)
 - [아카이브 가상 폴더](Archive-Virtual-Folders-ko)
 - [태그](Tags-ko)
 - [키보드 단축키](Keyboard-Shortcuts-ko)

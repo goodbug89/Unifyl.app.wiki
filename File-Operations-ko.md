@@ -2,7 +2,7 @@
 
 Unifyl은 효율성과 안전성을 위해 설계된 종합적인 파일 작업 기능을 제공합니다. 이 페이지는 모든 파일 작업, 작업 큐, 실행 취소/다시 실행 시스템, 그리고 클라우드 및 원격 파일에 대한 특수 처리까지 자세히 다룹니다.
 
-![Unifyl 듀얼 패인 인터페이스](images/hero-dual-pane-ko.png)
+![Unifyl 듀얼 패널 인터페이스](images/hero-dual-pane-ko.png)
 
 ---
 

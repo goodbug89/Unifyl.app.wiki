@@ -29,7 +29,7 @@ Unifyl은 **Free**와 **Pro** 두 가지 티어로 제공됩니다. Free 티어�
 
 | 기능 | Free | Pro |
 |---------|:----:|:---:|
-| 싱글/듀얼 패인 레이아웃 | Yes | Yes |
+| 싱글/듀얼 패널 레이아웃 | Yes | Yes |
 | 기본 검색 및 필터 | Yes | Yes |
 | FTP/SFTP (기본) | Yes | Yes |
 | ZIP 읽기 (아카이브 탐색) | Yes | Yes |

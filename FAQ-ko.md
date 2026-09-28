@@ -57,9 +57,9 @@ xattr -cr /Applications/Unifyl.app
 
 ## 시작하기
 
-### Q: 싱글 패인과 듀얼 패인 모드를 어떻게 전환합니까?
+### Q: 싱글 패널과 듀얼 패널 모드를 어떻게 전환합니까?
 
-**A:** 듀얼 패인은 `Cmd+2`, 싱글 패인은 `Cmd+1`을 누르십시오. 메뉴에서 View > Layout > Dual Pane을 사용할 수도 있습니다.
+**A:** 듀얼 패널은 `Cmd+2`, 싱글 패널은 `Cmd+1`을 누르십시오. 메뉴에서 View > Layout > Dual Pane을 사용할 수도 있습니다.
 
 ### Q: 새 탭을 어떻게 만듭니까?
 
@@ -86,7 +86,7 @@ xattr -cr /Applications/Unifyl.app
 
 ### Q: Free 티어에서 어떤 기능을 사용할 수 있습니까?
 
-**A:** Free 티어에는 다음이 포함됩니다: 싱글/듀얼 패인 레이아웃, 기본 검색과 필터, FTP/SFTP (기본), ZIP 탐색, 북마크, Command Palette, 인라인 터미널, 파일 히스토리, 체크섬 검증, 파일 권한 편집기, Git 상태 뱃지.
+**A:** Free 티어에는 다음이 포함됩니다: 싱글/듀얼 패널 레이아웃, 기본 검색과 필터, FTP/SFTP (기본), ZIP 탐색, 북마크, Command Palette, 인라인 터미널, 파일 히스토리, 체크섬 검증, 파일 권한 편집기, Git 상태 뱃지.
 
 ### Q: Unifyl Pro의 가격은 얼마입니까?
 
@@ -406,4 +406,4 @@ v1.0.3부터 Unifyl은 이 특정 Sparkle 오류가 발생할 때마다 원클�
 
 ### Q: 워크스페이스를 어떻게 설정합니까?
 
-**A:** 워크스페이스는 전체 패널 레이아웃(탭, 경로, 패인 배열)을 저장합니다. 현재 레이아웃을 저장하려면 Automation > Save Workspace를 사용하고, 복원하려면 Automation > Load Workspace를 사용하십시오.
+**A:** 워크스페이스는 전체 패널 레이아웃(탭, 경로, 패널 배열)을 저장합니다. 현재 레이아웃을 저장하려면 Automation > Save Workspace를 사용하고, 복원하려면 Automation > Load Workspace를 사용하십시오.
