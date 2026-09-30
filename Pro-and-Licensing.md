@@ -100,6 +100,7 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 | File Summarization | - | Yes |
 | Enhanced Duplicates | - | Yes |
 | Organization Suggestions | - | Yes |
+| [Auto-pilot](Auto-Pilot) (Downloads tidying) | - | Yes |
 
 ---
 

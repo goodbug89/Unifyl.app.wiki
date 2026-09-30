@@ -26,6 +26,7 @@
 
 ### AI
 - [AI Features](AI-Features)
+- [Auto-pilot](Auto-Pilot)
 
 ### Tools
 - [Compare and Sync](Compare-and-Sync)
@@ -72,6 +73,7 @@
 
 ### AI
 - [AI 기능](AI-Features-ko)
+- [오토파일럿](Auto-Pilot-ko)
 
 ### 도구
 - [비교 및 동기화](Compare-and-Sync-ko)

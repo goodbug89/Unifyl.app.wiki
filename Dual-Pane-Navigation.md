@@ -129,18 +129,19 @@ If the path does not exist, or points to a file rather than a folder, an error m
 
 ### The Path Bar
 
-The path bar sits below the tab bar and shows the current directory as a **breadcrumb trail**:
+The path bar sits below the tab bar. The folder you are in is its **title** — in larger type, and never cut off however narrow the panel is. After it, the **full path** to that folder follows in small monospace type, ending in the folder itself:
 
 ```
-/  >  Users  >  you  >  Documents  >  Projects
+Projects   /  ›  Users  ›  you  ›  Documents  ›  Projects
 ```
 
-- **Click any segment** to navigate directly to that directory.
-- **Click the chevron** between two segments to list the folders next to the following one, then pick a sibling folder in one click.
+- **Click the title or any folder in the path** to go there.
+- **Click the chevron** between two folders to list the folders next to the following one, then pick a sibling folder in one click.
+- When the panel is narrow, the path gives way from its start (the `/` end); the title stays whole.
 - **Double-click the path bar**, or click the pencil icon that appears at its right end while you hover, to edit the path as text. Press `Return` to go there or `Escape` to cancel. `~` is expanded; a path that is not an existing folder beeps and stays in edit mode.
 - **Click the clock icon** at the right end (shown once the tab has history) to pick from this tab's folder history.
 - Inside a Git repository, the current branch is shown at the right end.
-- The path bar updates in real-time as you navigate. The active panel's path bar has an accent-coloured stripe along its top edge.
+- The active panel is marked by an accent-coloured rule along its leading edge.
 
 ### Home and Special Locations
 

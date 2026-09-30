@@ -311,6 +311,14 @@ The selection returns to the first result whenever the search text changes. You 
 
 ## Using as a Quick Launcher
 
+### Recent Folders
+
+Start typing a folder's name and the folders you visit most appear alongside the commands as **Recent Folder: *name***. Choose one to open it in the active panel. Up to eight are offered, ranked by how often and how recently you went there.
+
+### Help
+
+**Unifyl Help** opens the built-in manual (also F1 or ⌘?).
+
 ### Switch Theme
 
 Type `theme` to see a **Theme: …** command for each built-in theme (for example Theme: Nord, Theme: Dracula). Choosing one switches to that theme.

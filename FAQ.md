@@ -270,14 +270,14 @@ Close unused tabs and panels to reduce memory usage.
 ### Q: How does Unifyl update itself?
 
 **A:** The direct-download build uses the **Sparkle** framework:
-- Choose **Unifyl > Check for Updates…** (or the button in the About window)
+- Unifyl checks for a new version once a day; **Unifyl > Check for Updates…** (or the button in the About window) checks right away
 - If an update is available, Sparkle shows it and offers to download and install it
 - The app restarts after updating
-- Unifyl does not check for updates automatically in the background
+- Versions before 2.0 only checked when asked, so an older install needs one manual **Check for Updates…** to reach 2.0
 
 ### Q: Can I disable automatic update checks?
 
-**A:** There is nothing to disable: Unifyl only checks for updates when you choose **Check for Updates…**, and Settings has no update options.
+**A:** Settings has no update options. To stop the daily check, run `defaults write com.unifyl.app SUEnableAutomaticChecks -bool false` in Terminal and relaunch Unifyl; **Check for Updates…** keeps working.
 
 ### Q: I am on the Mac App Store version. How do I update?
 

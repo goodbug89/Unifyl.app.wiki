@@ -4,6 +4,8 @@ Unifyl's AI features run on your Mac using Apple's built-in NaturalLanguage and 
 
 ---
 
+> **New in 2.0:** [Auto-pilot](Auto-Pilot) uses the classifier below to propose a folder for every new download — nothing moves until you approve it.
+
 ## Table of Contents
 
 1. [Overview and Privacy](#overview-and-privacy)

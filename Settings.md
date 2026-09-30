@@ -16,6 +16,7 @@ Unifyl's Settings window collects the app's preferences in 7 tabs. This page lis
   - [File List Display](#file-list-display)
   - [File List Columns](#file-list-columns)
   - [Layout](#layout)
+  - [Auto-pilot](#auto-pilot)
   - [Timing](#timing)
   - [Confirmations](#confirmations)
   - [Search](#search)
@@ -72,6 +73,7 @@ After you change the language, the tab shows "Restart the app to apply the langu
 
 | Setting | Options | Default |
 |---------|---------|---------|
+| **Color file names by type** | Folders, images, documents and code each get their own colour, the Total Commander way; off, names use the text colour and the icon carries the type | On |
 | **Size format** | Abbreviated (4.2 MB), Bytes (4,404,019 B), Both (4,404,019 B (4.2 MB)) | Abbreviated |
 | **Date format** | Short, Medium, Long, Relative ("2 hours ago"), ISO 8601 | Medium |
 | **Row font size** | 9–24 pt slider (also changed by Cmd+= / Cmd+-) | 11 pt |
@@ -105,6 +107,15 @@ The Name column is always shown. Smart Folder mode always shows the Path column 
 | **Show path bar** | On/Off | On |
 | **Show function key bar (F1–F8)** | On/Off | On |
 | **Show operation queue bar** | On/Off | On |
+
+### Auto-pilot
+
+| Setting | Options | Default |
+|---------|---------|---------|
+| **Tidy watched folders automatically** | Propose a folder for each new file in the watched folders; nothing moves until you approve it in **Tools ▸ Auto-pilot Inbox…** (Pro) | Off |
+| **Watched folders** | ~/Downloads, plus any folder added with **Add Folder…**. A watched folder is never a destination | ~/Downloads |
+
+See [Auto-pilot](Auto-Pilot).
 
 ### Timing
 

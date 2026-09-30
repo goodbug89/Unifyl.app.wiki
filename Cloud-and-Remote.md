@@ -94,7 +94,7 @@ For key authentication, choose **SSH Key** under Auth and enter the path to your
 | Property | Details |
 |----------|---------|
 | Implementation | `WebDAVFileSystem` in UnifylFileSystem package (uses `/usr/bin/curl`) |
-| Port | Pre-filled with 80; set 443 (or your server's port) when TLS is on |
+| Port | 443 with **Use TLS (https)** on, 80 with it off — it follows the checkbox until you type your own |
 | Authentication | Username/password, or Anonymous |
 | Encryption | **Use TLS (https)** checkbox, on by default. When it is off, the sheet warns "Password sent unencrypted" |
 | Features | Browse, upload, download, rename, delete, create directories |
@@ -149,18 +149,32 @@ Object storage connections use native HTTPS requests with request signing -- no 
 | Fields | **Bucket**, **Region** (default `us-east-1`), **Prefix** (starting folder), **Endpoint** (optional) |
 | Authentication | **Access Keys**: Access Key + Secret Key |
 | Signing | AWS Signature V4 |
-| S3-compatible services | Enter the service's URL in **Endpoint** (for example MinIO, Wasabi or Cloudflare R2) |
+| S3-compatible services | Pick one from **Service**, or choose Other and enter its URL in **Endpoint** (see below) |
 | Features | Browse objects, upload, download, rename, delete, create folders |
 | Tier | Pro |
 
-The Auth picker also offers **AWS Profile**, but 1.8.0 does not read AWS profiles when connecting. Use Access Keys.
+#### S3-compatible services
+
+The S3 connection sheet has a **Service** menu that fills in the region and endpoint for S3-compatible providers:
+
+| Service | Region filled in |
+|---|---|
+| Amazon S3 | `us-east-1` (change as needed) |
+| NAVER Cloud Object Storage | `kr-standard` |
+| KakaoCloud Object Storage | `kr-central-2` |
+| Cloudflare R2 | `auto` (endpoint needs your account ID) |
+| Wasabi | `us-east-1` |
+| DigitalOcean Spaces | `us-east-1` (endpoint per data centre) |
+| Other (S3-compatible) | enter region and endpoint by hand |
+
+Unifyl addresses buckets path-style (`endpoint/bucket/key`), so services that accept only virtual-hosted requests — Alibaba OSS, Tencent COS, Baidu BOS — are not listed. An endpoint that is not a full `https://` address is refused when you save, with the reason.
 
 ### Backblaze B2
 
 | Property | Details |
 |----------|---------|
 | Implementation | `B2FileSystem` (B2's S3-compatible API, through `S3FileSystem`) |
-| Fields | **Host**: bucket name; **Username**: Application Key ID; **Password**: Application Key |
+| Fields | **Bucket**, **Region** (default `us-west-004` — use the region in your bucket's endpoint, e.g. `eu-central-003`), **Prefix**; **Access Key**: Application Key ID; **Secret Key**: Application Key |
 | Features | Browse, upload, download, rename, delete, create folders |
 | Tier | Pro |
 
@@ -169,7 +183,7 @@ The Auth picker also offers **AWS Profile**, but 1.8.0 does not read AWS profile
 | Property | Details |
 |----------|---------|
 | Implementation | `GCSFileSystem` (Cloud Storage's S3-compatible interoperability API at `storage.googleapis.com`) |
-| Fields | **Host**: bucket name; **Username**: HMAC access ID; **Password**: HMAC secret |
+| Fields | **Bucket**, **Prefix**; **Access Key**: HMAC access ID; **Secret Key**: HMAC secret |
 | Authentication | HMAC keys (GCP Console > Cloud Storage > Settings > Interoperability) -- not service-account JSON or OAuth |
 | Features | Browse, upload, download, rename, delete, create folders |
 | Tier | Pro |

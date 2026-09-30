@@ -94,7 +94,7 @@ Unifyl은 모든 백엔드에 같은 인터페이스를 제공하는 Virtual Fil
 | 속성 | 세부사항 |
 |----------|---------|
 | 구현 | UnifylFileSystem 패키지의 `WebDAVFileSystem` (`/usr/bin/curl` 사용) |
-| 포트 | 80이 미리 입력됨. TLS를 켠 경우 443(또는 서버 포트)으로 바꾸세요 |
+| 포트 | **TLS(https) 사용**을 켜면 443, 끄면 80 — 직접 입력하기 전까지 체크박스를 따라갑니다 |
 | 인증 | 사용자 이름/암호 또는 익명 |
 | 암호화 | **TLS(https) 사용** 체크박스, 기본값 켬. 끄면 시트에 "비밀번호가 암호화되지 않고 전송됩니다" 경고 표시 |
 | 기능 | 탐색, 업로드, 다운로드, 이름 변경, 삭제, 디렉터리 생성 |
@@ -149,18 +149,32 @@ iCloud Drive는 연결 유형이 아닙니다. macOS가 동기화하는 로컬 �
 | 필드 | **버킷**, **리전**(기본 `us-east-1`), **접두사**(시작 폴더), **엔드포인트**(선택) |
 | 인증 | **액세스 키**: 액세스 키 + 시크릿 키 |
 | 서명 | AWS Signature V4 |
-| S3 호환 서비스 | **엔드포인트**에 서비스 URL 입력(예: MinIO, Wasabi, Cloudflare R2) |
+| S3 호환 서비스 | **서비스**에서 고르거나, 기타를 고르고 **엔드포인트**에 URL 입력(아래 참고) |
 | 기능 | 객체 탐색, 업로드, 다운로드, 이름 변경, 삭제, 폴더 생성 |
 | 등급 | Pro |
 
-인증 선택에는 **AWS 프로필**도 있지만, 1.8.0은 연결할 때 AWS 프로필을 읽지 않습니다. 액세스 키를 사용하세요.
+#### S3 호환 서비스
+
+S3 연결 시트의 **서비스** 메뉴에서 고르면 S3 호환 서비스의 리전과 엔드포인트를 채워 줍니다.
+
+| 서비스 | 채워지는 리전 |
+|---|---|
+| Amazon S3 | `us-east-1` (필요하면 변경) |
+| NAVER Cloud Object Storage | `kr-standard` |
+| KakaoCloud Object Storage | `kr-central-2` |
+| Cloudflare R2 | `auto` (엔드포인트에 계정 ID 필요) |
+| Wasabi | `us-east-1` |
+| DigitalOcean Spaces | `us-east-1` (데이터센터별 엔드포인트) |
+| 기타 (S3 호환) | 리전과 엔드포인트를 직접 입력 |
+
+Unifyl은 버킷을 path-style(`endpoint/bucket/key`)로 요청하므로, virtual-hosted 방식만 받는 서비스(Alibaba OSS, Tencent COS, Baidu BOS)는 목록에 없습니다. 엔드포인트가 완전한 `https://` 주소가 아니면 저장할 때 이유와 함께 거부합니다.
 
 ### Backblaze B2
 
 | 속성 | 세부사항 |
 |----------|---------|
 | 구현 | `B2FileSystem` (`S3FileSystem`을 통한 B2의 S3 호환 API) |
-| 필드 | **호스트**: 버킷 이름, **사용자 이름**: Application Key ID, **암호**: Application Key |
+| 필드 | **버킷**, **리전**(기본 `us-west-004` — 버킷 엔드포인트에 있는 리전을 입력, 예: `eu-central-003`), **접두사**, **액세스 키**: Application Key ID, **시크릿 키**: Application Key |
 | 기능 | 탐색, 업로드, 다운로드, 이름 변경, 삭제, 폴더 생성 |
 | 등급 | Pro |
 
@@ -169,7 +183,7 @@ iCloud Drive는 연결 유형이 아닙니다. macOS가 동기화하는 로컬 �
 | 속성 | 세부사항 |
 |----------|---------|
 | 구현 | `GCSFileSystem` (`storage.googleapis.com`의 Cloud Storage S3 호환 상호 운용 API) |
-| 필드 | **호스트**: 버킷 이름, **사용자 이름**: HMAC 액세스 ID, **암호**: HMAC 시크릿 |
+| 필드 | **버킷**, **접두사**, **액세스 키**: HMAC 액세스 ID, **시크릿 키**: HMAC 시크릿 |
 | 인증 | HMAC 키(GCP Console > Cloud Storage > Settings > Interoperability) — 서비스 계정 JSON이나 OAuth가 아님 |
 | 기능 | 탐색, 업로드, 다운로드, 이름 변경, 삭제, 폴더 생성 |
 | 등급 | Pro |

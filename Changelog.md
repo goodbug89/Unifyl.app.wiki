@@ -6,6 +6,20 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.0 — RELEASE-DATE
+
+Live on both channels — direct download and the Mac App Store.
+
+- **[Auto-pilot](Auto-Pilot) (Pro).** Unifyl watches Downloads — and any folder you add — and proposes a folder for each new file once it has finished downloading, using the same on-device classifier as AI Organize. Proposals wait in **Tools ▸ Auto-pilot Inbox…** (and as a count in the toolbar); nothing moves until you approve, every move is one ⌘Z away, and a name that is taken lands as "name 2". Dismiss a kind of proposal twice and it stops asking; a file you put back with ⌘Z is not proposed again. ~/Pictures, ~/Movies and ~/Music are never read, messenger receive folders are never destinations, and one pass sends at most eight files to the same folder. ↩ approves and ⌫ dismisses the highlighted row; VoiceOver reads each row as one sentence.
+- **A quieter, editorial look.** The folder you are in is the path bar's title and never clips; the full path follows in small monospace. Size and date sit in monospace and step back behind the name; the size gauge takes the theme's accent; the toolbar keeps to navigation and the function-key bar is one line of "F5 Copy" pairs. Checked for contrast on every built-in theme.
+- **Drag out of an archive.** Rows inside a ZIP, 7z, tar or RAR drag to Finder, the Desktop or the other panel and are extracted where they land.
+- **S3 service presets** — NAVER Cloud, KakaoCloud, Cloudflare R2, Wasabi, DigitalOcean Spaces — fill in the region and endpoint.
+- **The command palette** opens **Unifyl Help** and lists your most-visited folders as you type.
+- **The Help manual is rewritten for 2.0 in all 15 languages**, with a shortcut list generated from the app itself. Every language now names each feature one way.
+- **The direct download checks for updates once a day again.** Automatic checks had been off since 1.0.3, so installs only found an update through Unifyl ▸ Check for Updates…. An older install needs that one manual check to reach 2.0.
+- **Backblaze B2 connects** — the sheet now asks for its bucket and region (it used to dial a region B2 does not have); GCS asks for its bucket; both take access keys. S3 drops an "AWS Profile" option that was never read, and WebDAV starts on port 443 with TLS on.
+- **Fixed:** a new install's App Language setting showed an empty menu; the Kind column, the Connect to Server sheet and Statistics' day count were English in every language; overwriting during archive extraction now goes to the Trash; crafted binaries no longer crash File X-Ray and a malformed SFTP line no longer crashes the app; opening the disk root no longer hangs on a stalled automount; an S3/Azure object without a date no longer looks modified "now"; Traditional Chinese no longer shows ~220 Simplified entries; VoiceOver says which pane and tab are active; a second ⌘F clears the filter again; recording ⇧⌘Z or a screenshot chord warns that macOS owns it; the archive-delete confirmation no longer claims Undo cannot bring entries back.
+
 ## v1.8.0 — 2026-09-07
 
 Live on both channels — direct download and the Mac App Store.

@@ -6,7 +6,7 @@
 
 **Unifyl** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v1.8.0 (2026-09-07) — **the Total Commander habits that had no home yet: 44 of them, in one release.** Directory hotlist (⌃D), folder history (⌥↓), linked browsing across both panels, Copy As… / Move As…, an overwrite dialog that shows both files side by side with *Overwrite if Newer* and *Compare…*, Brief view, search inside archives, Calculate Occupied Space (⌃L), Restore Selection, Select Same Name, Change Attributes… with Locked/Hidden, Finder comments, volumes under the cursor (⌥F1/⌥F2), a function-key bar that relabels while you hold ⇧/⌥/⌃, and more — every one in the command palette and remappable in Settings ▸ Keyboard Shortcuts, 93 new strings in all 15 languages. Also fixed: entering a folder right after the app came forward could show the wrong listing. Pro is **$24.99** one-time. See [Total Commander Habits](Total-Commander-Habits) for what each one does and [Changelog](Changelog) for the full list.
+> **Latest release:** v2.0.0 (RELEASE-DATE) — **[Auto-pilot](Auto-Pilot): Downloads tidies itself, with your approval.** Unifyl watches Downloads (and any folder you add), proposes a folder for each new file using the on-device AI, and moves nothing until you approve it in the Auto-pilot Inbox — every move is one ⌘Z away. Also new: a quieter, editorial look (the folder you are in is the path bar's title, size and date in monospace), drag files straight out of a ZIP/7z/tar/RAR to Finder, S3 presets for NAVER Cloud, KakaoCloud, Cloudflare R2, Wasabi and DigitalOcean, Help and recent folders in the command palette, and a Help manual rewritten in all 15 languages. Pro is **$24.99** one-time. See [Changelog](Changelog) for the full list.
 
 ---
 
@@ -36,6 +36,7 @@
 | **Function Key Bar** | F1-F8 classic file manager commands shown at the bottom (ON by default — toggle via View → Show Function Key Bar or Settings → General) |
 | **Advanced Search** | Multi-criteria boolean search with filename, extension, size, date, content, tags, and regex |
 | **Smart Folders** | Virtual file cart -- collect files from any directory and operate on them as a batch |
+| **[Auto-pilot](Auto-Pilot)** | Proposes a folder for each new download; nothing moves until you approve, ⌘Z undoes (Pro) |
 | **Preview Mode** | Inline preview panel for images, text, PDFs, and media files |
 | **Thumbnail Grid** | Visual grid mode for image-heavy directories |
 | **Command Palette** | `Cmd+Shift+P` to access any command by name |
@@ -84,7 +85,7 @@ The direct download is signed with Apple Developer ID and notarized by Apple, so
 
 The direct download updates through the Sparkle framework:
 
-- Choose **Unifyl > Check for Updates…** (or **Check for Updates** in About Unifyl) to look for a new version.
+- Unifyl checks for a new version once a day. **Unifyl > Check for Updates…** (or **Check for Updates** in About Unifyl) checks right away. Versions before 2.0 only check when you ask, so an older install needs one manual check to reach 2.0.
 - When an update is available, Sparkle shows the release notes; click **Install Update** to download and apply it.
 - Every update is verified against Unifyl's EdDSA signing key before it installs.
 - The Mac App Store edition updates through the App Store instead.

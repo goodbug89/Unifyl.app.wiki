@@ -133,6 +133,14 @@ Only the selected entries are extracted — not the entire archive. When you cop
 
 If the archive is encrypted, the password prompt appears first (see [Encrypted Archives](#encrypted-archives)).
 
+### Dragging Out to Finder or the Desktop
+
+Rows inside a ZIP, 7z, tar or RAR can be dragged straight to Finder, the Desktop or the other panel. Each entry is extracted where it lands, under whatever name the receiver chose. Marked items drag together; the archive is unpacked once per drag, on the first drop.
+
+- **Encrypted archives** cannot be dragged out — use **F5** instead, which asks for the password.
+- Dropping onto the archive itself, back into the same panel, onto another archive or into a Smart Folder is refused.
+- The temporary copy used for the drag is removed when extraction fails, after 15 idle minutes, and at the next launch if Unifyl quit mid-drag.
+
 ### Moving Files Out of an Archive
 
 **F6** (Move) on entries inside an archive extracts them to the other pane and then removes them from the archive. This is a Pro feature.
