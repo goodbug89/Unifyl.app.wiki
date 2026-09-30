@@ -40,7 +40,7 @@ The Hex Editor is designed for quick binary inspection and light editing tasks s
 - Verifying file structure at the raw byte level
 - Examining binary diff results at the byte level
 
-It uses an NSTextView-based renderer for high-performance scrolling even with large files, and supports files up to 10 MB in size.
+It uses an NSTextView-based renderer for fast scrolling. Up to 10 MB of a file is loaded; for a larger file the first 10 MB is shown and can still be edited (see [File Size Limit](#file-size-limit)).
 
 ---
 
@@ -50,12 +50,14 @@ There are several ways to open a file in the Hex Editor:
 
 | Method | Description |
 |--------|-------------|
-| **F3 key** | Press F3 with a file selected in the file list |
-| **Menu** | Tools > Hex Editor |
+| **Menu** | Put the cursor on a file, then **Tools ▸ Hex Editor…** |
 | **Command Palette** | `Cmd+Shift+P`, then type "Hex Editor" |
-| **Context menu** | Right-click a file > "Open in Hex Editor" |
 
-The Hex Editor opens as an independent floating NSPanel window (via ViewerWindowManager), with a minimum size of 750x500 pixels. You can open multiple Hex Editor windows simultaneously for different files.
+The menu item has no default shortcut; you can assign one in **Settings ▸ Keyboard Shortcuts**.
+
+The Hex Editor opens as an independent NSPanel window (via ViewerWindowManager) titled "Hex: *filename*", with a minimum size of 750x500 points. You can open multiple Hex Editor windows simultaneously for different files.
+
+The F3 viewer window also has a **Hex** mode button in its toolbar that shows the same grid for the file being viewed (see [Viewers](Viewers)).
 
 ---
 
@@ -167,15 +169,17 @@ When a pattern is found, the matching hex bytes in the hex column are highlighte
 
 ## Editing Bytes
 
-The current implementation uses an NSTextView for rendering, with the `isEditable` property set to `false` for the display view. Byte editing is supported through the data binding mechanism -- when `fileData` is modified, the display updates and the `isDirty` flag is set.
+Editing is in **overwrite** mode — bytes are replaced in place; the file never grows or shrinks.
 
-To modify bytes:
-1. Select a byte by clicking or navigating to it
-2. The status bar shows the current byte's offset and value
-3. Modifications to the underlying data are tracked via the `onDataChanged` callback
-4. The `isDirty` flag turns on, enabling the Save and Revert buttons
+1. Click a hex digit or an ASCII character to place the caret there
+2. Type:
+   - **In the hex column:** hex digits `0`–`9`, `A`–`F` (either case). The first digit sets the byte's high nibble, the second its low nibble, and the caret moves on to the next byte.
+   - **In the ASCII column:** any printable ASCII character (0x20–0x7E) replaces that byte, and the caret moves to the next byte.
+3. The status bar shows the current byte's offset and value
 
-The "(Modified)" indicator appears in orange next to the "Hex Editor" title when unsaved changes exist.
+Any other input — paste, delete, a selection replace, IME composition — is ignored so the grid layout stays intact.
+
+The "(Modified)" indicator appears in orange next to the "Hex Editor" title when unsaved changes exist, and the Save and Revert buttons become active.
 
 ---
 
@@ -186,10 +190,13 @@ To save your modifications:
 1. Click the **Save** button in the status bar, or
 2. Press `Cmd+S` (keyboard shortcut is pre-configured)
 
-The file is written atomically using `Data.write(to:options:.atomic)`, which means:
-- A temporary file is written first
-- Only after successful completion is the original file replaced
-- This prevents corruption if the write is interrupted
+Before writing, Unifyl checks that the file has not changed on disk since it was opened. If another program modified it, the save is refused ("Not saved — this file changed on disk since it was opened. Revert to reload it.") so that program's work is not overwritten.
+
+How the file is written:
+- **Whole file loaded:** the contents are replaced in place with the macOS-native replace, which keeps the file's permissions, ownership and extended attributes (Finder tags, comments)
+- **Only the first 10 MB loaded:** just those bytes are written back at their offsets, leaving the rest of the file untouched
+
+**Undo:** for files up to 1 GiB, a copy of the original is kept as a hidden sidecar next to the file (`.name.unifyl-bak.<timestamp>`) and the save is recorded in Undo History, so **Edit ▸ Undo File Operation** (`Cmd+Z`) restores the previous bytes.
 
 On success:
 - The `isDirty` flag resets
@@ -230,16 +237,16 @@ The Hex Editor uses `NSViewRepresentable` to bridge an `NSTextView` into SwiftUI
 
 - The entire hex dump is rendered as a single `NSMutableAttributedString` with color attributes
 - Each row is composed of three colored segments (offset, hex, ASCII)
-- The view only re-renders when the data count changes (tracked by `lastRenderedCount`)
+- The full grid is rebuilt only when the file is loaded or reverted; typing over a byte patches just that byte's hex and ASCII characters
 - An `NSScrollView` wrapper provides native scrolling behavior
 
 ### File Size Limit
 
-Files larger than **10 MB** are automatically truncated:
+Files larger than **10 MB** are only partially loaded:
 
 - Only the first 10 MB is loaded into memory
-- A status message warns: "File truncated to 10 MB"
-- This prevents excessive memory usage for very large binary files
+- The status bar says: "Showing the first 10 MB of a larger file — edits here are saved without touching the rest."
+- Saving writes back only those first 10 MB; the unloaded tail of the file is preserved
 
 ### Color Scheme
 
@@ -259,6 +266,7 @@ The hex editor respects the system appearance (light/dark mode):
 |--------|----------|
 | Save | `Cmd+S` |
 | Close | `Esc` |
+| Undo the last save | `Cmd+Z` in the main window (Edit ▸ Undo File Operation) |
 | Go to Offset | Click the offset field and press Return |
 | Find pattern | Click the find field and press Return |
 
@@ -266,7 +274,7 @@ The hex editor respects the system appearance (light/dark mode):
 
 ## Feature Tier
 
-The Hex Editor is a **Pro** feature. Free tier users will see a feature-locked overlay prompting them to upgrade.
+The Hex Editor is a **Pro** feature. On the Free tier, choosing Tools ▸ Hex Editor… shows the upgrade sheet instead of opening the editor.
 
 ---
 
@@ -282,8 +290,9 @@ The Hex Editor showing a binary file with the three-column layout: blue offset n
 
 ## Limitations
 
-1. **10 MB file size limit**: Files larger than 10 MB are truncated. For larger files, use a dedicated hex editor like Hex Fiend.
+1. **10 MB load limit**: Only the first 10 MB of a larger file is shown and editable. For bytes beyond that, use a dedicated hex editor like Hex Fiend.
 2. **UTF-8 display**: The ASCII column only displays printable ASCII characters (0x20-0x7E). Extended characters are shown as dots.
 3. **No structural parsing**: The Hex Editor shows raw bytes without understanding file format structures. Use File X-Ray for structured metadata inspection.
 4. **Single search direction**: The find function always searches forward (with wrap-around). There is no backward search.
-5. **No undo/redo for edits**: Individual byte edits cannot be undone. Use Revert to restore the original file.
+5. **No per-byte undo**: Individual byte edits cannot be undone one at a time while editing. Use Revert to discard unsaved changes, or `Cmd+Z` in the main window to undo a save.
+6. **Overwrite only**: Bytes cannot be inserted or deleted.

@@ -18,7 +18,7 @@
 
 ### Core Reference
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)** -- Complete shortcut reference organized by category
-- **[File Operations](File-Operations)** -- Copy, move, delete, rename, batch operations, undo/redo
+- **[File Operations](File-Operations)** -- Copy, move, delete, rename, batch operations, undo
 - **[Selection](Selection)** -- How selection works: cursor, toggle, extend, select all
 
 ### Search & Organization
@@ -39,33 +39,30 @@
 | **Preview Mode** | Inline preview panel for images, text, PDFs, and media files |
 | **Thumbnail Grid** | Visual grid mode for image-heavy directories |
 | **Command Palette** | `Cmd+Shift+P` to access any command by name |
-| **AI Features** | Semantic search, auto-classification, smart tagging, AI rename (all local-first) |
-| **Archive Support** | Browse ZIP, 7z, TAR, GZ, BZ2, XZ, RAR, ZSTD archives as virtual folders |
-| **Remote Connections** | FTP, FTPS, SFTP, WebDAV, SMB, AFP, NFS, and cloud storage |
-| **Developer Tools** | Git panel, SSH tunnel manager, Docker container file editing |
-| **Custom Shortcuts** | Remap 120+ commands via Settings, with conflict detection |
-| **Theme Engine** | 12 built-in themes, custom theme editor (independent window, Apply button + Live Apply toggle), community `.ultratheme` sharing, distinct cursor / selection colors |
+| **AI Features** | Semantic search, auto-classification, smart tagging, AI rename — processed on your Mac (Pro) |
+| **Archive Support** | Browse ZIP, TAR (incl. .tar.gz / .tar.bz2 / .tar.xz / .tar.zst), GZ, 7z, RAR, ZSTD and ALZ archives as virtual folders (7z, RAR, ALZ and standalone .zst: direct download only) |
+| **Remote Connections** | FTP and SFTP (free); FTPS, WebDAV, SMB, S3, Backblaze B2, Google Cloud Storage, Azure Blob (Pro); Google Drive, Dropbox, OneDrive through a local rclone setup (Pro, direct download only). SMB needs Samba (`brew install samba`) |
+| **Developer Tools** | Git panel, SSH tunnel manager, Docker container file editing (Pro, direct download only) |
+| **Custom Shortcuts** | Remap 170+ commands in Settings → Keyboard Shortcuts, with conflict detection |
+| **Theme Engine** | 12 built-in themes, custom theme editor (independent window, Apply button + Live Apply toggle), `.ultratheme` import / export, distinct cursor / selection colors |
 | **Viewer Windows** | Log Viewer, Git Panel, Hex Editor, 3-Way Merge, EXIF Editor, File Diff, Directory Diff, Media Info — each as independent NSPanel (multi-instance, ESC to close) |
-| **Terminal pin / follow** | Every integrated terminal session starts 🔒 pinned to its cwd; click the lock to switch to ⇆ follow mode where the terminal's cwd tracks the active panel |
-| **Total Commander key compatibility** | F2 rename, Shift+F5 duplicate, Alt+F5 pack, Alt+F9 unpack, Insert toggle-select, Ctrl+U swap panels, Opt+← / Opt+→ copy path to opposite panel, right-drag cursor tracking (1.0.7+), Shift/⌘/⌃ + click selection modifiers (1.0.7+) |
-| **HWP → PDF** | Convert Korean Hangul Word Processor files to PDF via bundled LibreOffice. HWPX (2010+) is handled via auto-retry and, on failure, an **Open in Hancom / Polaris Office** passthrough when those apps are installed. |
-| **Bundled 7zz** | Universal Mach-O (x86_64 + arm64, LGPL-2.1). Password-protected / WinZip AES / LZMA / PKZIP 5.1+ zips open out of the box — no `brew install p7zip` required (1.0.7+). |
-| **Recent Folders** | `Go > Recent Folders` surfaces the last 12 most-frecent directories by visit count × 7-day half-life (1.0.7+). Up to 40 entries stored; dead paths filtered before display. |
-| **AI Search onboarding** | First-time users who invoke AI semantic search while the index is empty see a focused pitch card with one-click `Index Home Folder` (1.0.7+). |
+| **Terminal pin / follow** | Every integrated terminal session starts 🔒 pinned to its cwd; click the lock to switch to ⇆ follow mode where the terminal's cwd tracks the active panel (direct download only) |
+| **Total Commander key compatibility** | F2 rename, Shift+F5 duplicate, Opt+F5 compress to ZIP, Opt+F9 extract to folder, Insert toggle-select, Ctrl+U swap panels, Opt+← / Opt+→ copy path to opposite panel, right-click / right-drag selection with the cursor following, Shift / ⌘ / ⌃ + click selection modifiers |
+| **HWP → PDF** | Convert Korean Hangul Word Processor files (HWP / HWPX) to PDF through LibreOffice, which you install separately (direct download only). HWPX gets an automatic retry; if conversion still fails and Hancom Office, Hancom Viewer or Polaris Office is installed, Unifyl offers to open the file there. |
+| **Bundled 7zz** | Universal Mach-O (x86_64 + arm64, LGPL-2.1), included in the direct download. Password-protected / WinZip AES / LZMA / PKZIP 5.1+ zips open out of the box — no `brew install p7zip` required. |
+| **Recent Folders** | `Go > Recent Folders` lists the 12 top-ranked directories by visit count × 7-day half-life decay. Up to 40 entries stored; folders that no longer exist are skipped. |
+| **AI Search onboarding** | First-time users who invoke AI semantic search while the index is empty see a focused pitch card with one-click `Index Home Folder`. |
 
 ---
 
 ## System Requirements
 
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| **macOS Version** | macOS 14 Sonoma | macOS 15 Sequoia or later |
-| **Processor** | Intel Core i5 or Apple M1 | Apple M1 Pro or later |
-| **Memory** | 4 GB RAM | 8 GB RAM or more |
-| **Disk Space** | 150 MB for app | 500 MB including AI models |
-| **Display** | 1280 x 800 | 1440 x 900 or larger |
+| Requirement | Details |
+|-------------|---------|
+| **macOS Version** | macOS 14 Sonoma or later |
+| **Processor** | Apple Silicon or Intel (Universal app) |
 
-> **Note:** Unifyl is optimized for Apple Silicon but fully supports Intel Macs. AI features such as semantic search and auto-classification leverage the Apple Neural Engine on M-series chips for maximum performance and privacy.
+> **Note:** Unifyl is a Universal app for Apple Silicon and Intel Macs. AI features run on-device through Apple's Vision and Natural Language frameworks; your files are not uploaded.
 
 ---
 
@@ -75,28 +72,22 @@
 
 1. Download the latest `.dmg` file from the official website or GitHub Releases page.
 2. Double-click the downloaded `.dmg` file to mount the disk image.
-3. Drag **Unifyl Basic.app** into your **Applications** folder.
+3. Drag **Unifyl.app** onto the **Applications** folder shortcut in the disk image window.
 4. Eject the disk image.
 5. Launch Unifyl from Applications or Spotlight (`Cmd+Space`, type "Unifyl").
 
 ### First Launch Security
 
-On first launch, macOS Gatekeeper may display a warning because the app is downloaded from the internet:
+The direct download is signed with Apple Developer ID and notarized by Apple, so Gatekeeper lets it open. On first launch macOS asks you to confirm opening an app downloaded from the internet — click **Open**.
 
-1. If you see "Unifyl can't be opened because it is from an unidentified developer":
-   - Open **System Settings** > **Privacy & Security**.
-   - Scroll down to the Security section.
-   - Click **Open Anyway** next to the Unifyl message.
-2. Alternatively, right-click (or Control-click) the app in Finder and select **Open** from the context menu, then click **Open** in the dialog.
+### Updates (Sparkle)
 
-### Automatic Updates (Sparkle)
+The direct download updates through the Sparkle framework:
 
-Unifyl uses the Sparkle framework for automatic updates:
-
-- On launch, the app checks for updates in the background.
-- When an update is available, a notification appears with release notes.
-- Click **Install Update** to download and apply the update automatically.
-- You can configure update checking frequency in **Settings** > **General**.
+- Choose **Unifyl > Check for Updates…** (or **Check for Updates** in About Unifyl) to look for a new version.
+- When an update is available, Sparkle shows the release notes; click **Install Update** to download and apply it.
+- Every update is verified against Unifyl's EdDSA signing key before it installs.
+- The Mac App Store edition updates through the App Store instead.
 
 ### Granting Permissions
 
@@ -104,12 +95,10 @@ Unifyl may request the following permissions:
 
 | Permission | Purpose | How to Grant |
 |------------|---------|--------------|
-| **Full Disk Access** | Browse protected directories (~/Library, Time Machine backups) | System Settings > Privacy & Security > Full Disk Access > Add Unifyl |
-| **Downloads Folder** | Access the Downloads folder for Smart Folder presets | Granted automatically on first access |
-| **Removable Volumes** | Browse external drives and USB devices | System Settings > Privacy & Security > Files and Folders |
-| **Network** | Remote connections (FTP, SFTP, WebDAV, cloud) | Granted automatically |
+| **Desktop, Documents, Downloads** | Show those folders in the panels | macOS asks the first time Unifyl opens each one — click **Allow**. To change it later: System Settings > Privacy & Security > Files and Folders |
+| **Full Disk Access** (optional) | Browse folders macOS keeps from apps by default | System Settings > Privacy & Security > Full Disk Access > add Unifyl. When a folder can't be read, the **Open Settings** button on the panel's banner takes you there |
 
-> **Tip:** For the best experience, grant Full Disk Access so Unifyl can browse all directories without restrictions.
+> **Mac App Store edition:** Full Disk Access does not apply. When a folder can't be read, click **Grant Access…** on the panel's banner and choose the folder; Unifyl remembers the grant.
 
 ---
 
@@ -117,31 +106,16 @@ Unifyl may request the following permissions:
 
 | Edition | Price | Key Features |
 |---------|-------|--------------|
-| **Free** | $0 | Single/dual pane, basic search, FTP/SFTP, 2 cloud services, ZIP archives |
-| **Pro** | $24.99 (one-time) | All features including AI, all cloud/protocols, multi-rename, compare/sync, advanced search. Up to 3 devices per license. |
-
----
-
-## Performance Targets
-
-Unifyl is engineered for speed:
-
-| Metric | Target |
-|--------|--------|
-| App launch (cold start) | < 1 second |
-| 100,000-file folder load | < 0.5 seconds |
-| File copy (10 GB) | 95%+ of native Finder speed |
-| Local search response | < 100 ms |
-| AI semantic search | < 500 ms |
-| Base memory usage | < 150 MB |
+| **Free** | $0 | Dual-pane browsing with tabs, basic search, FTP/SFTP, ZIP browsing, bookmarks, command palette, themes, checksums. No cloud services |
+| **Pro** | $24.99 (one-time) | Everything else, including AI features, all remote protocols and cloud services, multi-rename, directory compare and folder sync, content search, archive editing, developer tools. A direct-download license activates on up to 3 Macs; an App Store purchase follows your Apple ID (Restore Purchases). |
 
 ---
 
 ## Getting Help
 
 - **Command Palette:** Press `Cmd+Shift+P` to search for any command by name.
-- **Function Key Bar:** The bottom bar always shows F1-F8 actions for the most common operations.
-- **F1 -- Help:** Press `F1` at any time to open context-sensitive help.
+- **Function Key Bar:** The bottom bar shows F1-F8 actions for the most common operations (on by default).
+- **F1 -- Help:** Press `F1` at any time to open the Unifyl Help window.
 - **Keyboard Shortcuts:** See the [complete shortcut reference](Keyboard-Shortcuts) or open Settings > Keyboard Shortcuts to view and customize all bindings.
 
 ---
@@ -153,7 +127,7 @@ Unifyl is built with:
 - **Swift 6.0** with strict concurrency
 - **SwiftUI + AppKit** hybrid UI
 - **VFS (Virtual File System)** abstraction for unified local/remote file access
-- **CoreML + Metal** for local AI processing
+- **Apple Vision + Natural Language frameworks** for on-device AI processing
 - **Actor-based** concurrency for thread-safe file operations
 
-All AI processing is performed locally on your Mac -- no data leaves your device unless you explicitly configure a cloud AI provider.
+The built-in AI runs locally on your Mac -- nothing is uploaded. Settings > AI can hand a capability to an AI plugin you install instead.

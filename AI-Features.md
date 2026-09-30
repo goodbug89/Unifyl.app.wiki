@@ -1,6 +1,6 @@
 # AI Features
 
-Unifyl integrates local AI capabilities powered by Apple's CoreML and Neural Engine, providing intelligent file management features that run entirely on your device. No data is sent to external servers, no cloud API keys are required, and no telemetry is collected.
+Unifyl's AI features run on your Mac using Apple's built-in NaturalLanguage and Vision frameworks. They need no account and no API key, and they do not send file contents to any AI service. All AI features are part of Pro.
 
 ---
 
@@ -21,12 +21,12 @@ Unifyl integrates local AI capabilities powered by Apple's CoreML and Neural Eng
    - [macOS Tag Integration](#macos-tag-integration)
    - [Using Smart Tags](#using-smart-tags)
 5. [AI Rename](#ai-rename)
-   - [Image Recognition (VLM)](#image-recognition-vlm)
+   - [Image Recognition](#image-recognition)
    - [Document Content Analysis](#document-content-analysis)
    - [Using AI Rename](#using-ai-rename)
 6. [Duplicate Intelligence](#duplicate-intelligence)
-   - [Perceptual Hashing](#perceptual-hashing)
-   - [Embedding Comparison](#embedding-comparison)
+   - [Find Duplicate Files](#find-duplicate-files)
+   - [Enhanced Duplicate Scan](#enhanced-duplicate-scan)
    - [Multi-Signal Scoring](#multi-signal-scoring)
    - [Keep Best Advisor](#keep-best-advisor)
 7. [File Summarization](#file-summarization)
@@ -43,277 +43,285 @@ Unifyl integrates local AI capabilities powered by Apple's CoreML and Neural Eng
 
 ## Overview and Privacy
 
-Unifyl's AI features are fundamentally different from cloud-based AI assistants:
-
 | Principle | Implementation |
 |-----------|---------------|
-| **Local-first** | All AI processing runs on your Mac using Apple Neural Engine and CoreML |
-| **No cloud API** | No data is sent to OpenAI, Google, or any other cloud AI provider by default |
-| **No telemetry** | Unifyl does not collect, transmit, or store analytics about your file usage |
-| **On-device models** | Embedding models and LLMs run locally via CoreML and Metal Performance Shaders |
-| **Your data stays yours** | File content is never uploaded; embeddings and indexes are stored locally |
+| **Local-first** | Text analysis uses Apple's NaturalLanguage framework; image analysis uses Apple's Vision framework. Both run on your Mac |
+| **No cloud AI** | No file content is sent to OpenAI, Google, Apple Intelligence or any other AI service, and there is no setting that turns one on |
+| **No model downloads** | Nothing is downloaded before the AI features work; they use frameworks that ship with macOS |
+| **Your data stays yours** | The search index and cached summaries are stored in a local SQLite database |
+
+One exception to "nothing leaves the Mac": when **AI Summarize** describes a photo that carries GPS coordinates, Unifyl asks Apple's geocoding service (`CLGeocoder`) for the place name, which sends those coordinates to Apple.
 
 The AI engine is built in the `UnifylAI` package, which contains:
-- `AIEngine` -- central coordinator for all AI features
+- `AIEngine` -- central coordinator
 - `EmbeddingEngine` / `EmbeddingProvider` -- local text embedding
 - `VectorStore` / `VectorIndex` -- SQLite-backed vector database
-- `SemanticSearchEngine` -- vector similarity search
-- `AIClassifier` -- file classification
-- `AIRenameEngine` -- intelligent file renaming
+- `SemanticSearchEngine` -- semantic search front end
+- `AIClassifier` -- file classification and topic tags
+- `AIRenameEngine` -- file name suggestions
 - `SmartTagger` -- NLP keyword extraction
 - `DuplicateDetector` -- multi-signal duplicate detection
 - `ContentExtractor` -- text extraction from various file formats
-- `SummarizationEngine` -- text and image summarization
+- `SummarizationEngine` -- text and image summaries
 
 ---
 
 ## Semantic Search
 
-Semantic search lets you find files by meaning rather than exact filename or content matches. Instead of searching for "Q4 revenue report," you can search for "financial results from last quarter" and find relevant files.
+Semantic search finds files in folders you have indexed by what they contain, not only by exact filename. Its results combine meaning-based matching with keyword matching.
 
 ### How Semantic Search Works
 
-1. **Content extraction**: The `ContentExtractor` reads text from documents (PDF, DOCX, TXT, Markdown, etc.)
-2. **Embedding generation**: The `EmbeddingEngine` converts text into high-dimensional vectors using a local CoreML model
-3. **Vector storage**: Embeddings are stored in the `VectorStore` (SQLite + custom vector index)
-4. **Similarity search**: When you query, your query text is embedded and compared against stored vectors using cosine similarity
-5. **Result ranking**: Files are ranked by semantic similarity to your query
+1. **Content extraction**: `ContentExtractor` reads text from plain-text and source-code files, PDFs and Office documents (Word, Excel, PowerPoint, RTF, OpenDocument). Images and other files are indexed by their file name
+2. **Embedding generation**: `EmbeddingEngine` turns the file name plus the start of its text into a 300-dimension vector by averaging Apple's built-in English word vectors (`NLEmbedding`)
+3. **Vector storage**: Vectors, keywords and a short preview are stored in a local SQLite database (`~/Library/Application Support/Unifyl/ai_index.sqlite`)
+4. **Similarity search**: Your query is embedded the same way and compared with stored vectors by cosine similarity
+5. **Result ranking**: Scores are blended with keyword, recency and name matches (see [Search Blending](#search-blending))
+
+Because the word vectors are English, the meaning-based part works for English words. Queries in other languages, such as Korean, are matched through the keyword part.
 
 ### Using Semantic Search
 
-1. **Open Semantic Search**: Search > AI Semantic Search, or `Cmd+Shift+P` > "Semantic Search"
-2. **Enter a natural language query**: Type what you are looking for in plain language
-3. **Review results**: Files are listed by relevance score, showing filename, path, and a preview snippet
-4. **Navigate**: Click any result to navigate to the file in the active panel
+1. **Open Semantic Search**: **Search ▸ AI Semantic Search…** (`Option+Cmd+S`), or `Cmd+Shift+P` > "AI Semantic Search"
+2. **First use**: If nothing has been indexed yet, an **Enable AI Semantic Search** card offers **Index Home Folder**, **Choose Folder…** or **Skip for now**
+3. **Enter a query** on the **Semantic** tab: type what you are looking for and press Return (typing two or more characters also searches)
+4. **Review results**: Files are listed with a relevance score
+5. **Open**: Double-click a result to open it. Right-click for **Show in Panel**, **Open** and **Reveal in Finder**
 
 ### Search Blending
 
-The `SearchBlender` combines multiple search strategies:
+`SearchBlender` combines four signals into one ranking:
 
-- **Semantic search**: Vector similarity (meaning-based)
-- **Keyword search**: Traditional text matching
-- **Spotlight integration**: macOS Spotlight index results
+| Signal | Weight |
+|--------|--------|
+| Semantic similarity (vectors) | 60% |
+| Keyword match in name, keywords and preview | 25% |
+| Recency | 10% |
+| Name match | 5% |
 
-Results from all three sources are merged and deduplicated, with configurable weighting for each source.
+Results below a minimum score are dropped, and at most 30 are shown. Spotlight is not used.
 
 ### Indexing
 
-The `FileIndexer` handles background indexing:
+Indexing is started by you, from the **Index** tab of the AI Search window:
 
-- Scans directories to extract content and generate embeddings
-- Processes files incrementally (only new or modified files)
-- Runs at low priority to minimize impact on system performance
-- Stores index data in a local SQLite database
-- The `DirectoryProfiler` analyzes directory contents to optimize indexing strategy
+- **Index Active Panel** indexes the folder shown in the active pane (including subfolders); **Choose Directory…** picks another folder
+- Files are processed four at a time, with a progress bar and a **Stop** button; files already indexed are kept when you stop
+- Indexing is incremental: a file whose content has not changed since it was last indexed is skipped
+- Hidden files, package contents and files larger than 50 MB are skipped
+- **Clear Index** deletes all stored vectors (after confirmation)
+
+There is no automatic background indexing. If the index cannot be saved to its normal location, the Index tab shows a warning that it is using temporary storage.
 
 ---
 
 ## AI Auto-Classify
 
-AI Auto-Classify analyzes file content and suggests organizational structures -- which files should go in which folders.
+AI Auto-Classify looks at the files you marked (or the file under the cursor), assigns each a category and suggests topic tags for it.
 
 ### How Classification Works
 
-The `AIClassifier` uses multiple signals:
+`AIClassifier` uses:
 
-1. **File content**: Extracted text is analyzed for topic and category
-2. **File metadata**: Name, extension, size, creation date, and EXIF data
-3. **Directory context**: The `DirectoryProfiler` analyzes existing folder structures and naming patterns
-4. **Pattern detection**: The `NamingPatternDetector` identifies naming conventions in the current directory
+1. **File extension**: gives the base category (document, image, code, and so on)
+2. **File content**: for files under 256 KB, the file name and the first 2 KB of text are analysed with Apple's NaturalLanguage framework — names of people, organizations and places plus frequent nouns become up to five topic tags
+3. **Code files**: get a language tag (Swift, Python, JavaScript, …)
 
-Based on these signals, the classifier suggests:
-- Target folder for each file
-- Confidence score for the suggestion
-- Reasoning for the classification
+Each result shows the category, the suggested tags and a confidence (80% for files with readable text, 50% otherwise).
 
 ### Using AI Classify
 
 1. **Select files** in the file list
-2. **Menu**: Search > AI Classify, or right-click > "AI Classify"
-3. **Review suggestions**: The `AIClassifySheet` shows each file with its suggested destination folder and confidence score
-4. **Accept or reject**: Choose which suggestions to apply
-5. **Execute**: Confirmed moves are performed as standard file operations (with Undo support)
+2. **Menu**: **Search ▸ AI Auto-Classify…**
+3. Click **Start Analysis**; results appear file by file
+4. **Choose**: files above 60% confidence are pre-selected; use **Select All** / **Deselect All** or the checkboxes
+5. **Apply Tags** writes the suggested tags to the selected files as macOS Finder tags, replacing their existing tags
+
+The **Classify** tab of the AI Search window offers the same analysis (**Classify Selected**, then **Apply Tags** per file).
+
+AI Auto-Classify does not move files. For folder restructuring, see Organization Recommendations below.
 
 ### Organization Recommendations
 
-The `OrganizationAnalyzer` and `RecommendationEngine` provide proactive suggestions:
+**Search ▸ AI Organize…** analyses the folder shown in the active pane and lists suggestions, most important first:
 
-- The `PeriodicScanScheduler` periodically scans designated directories
-- Recommendations appear in the `OrganizationSheet` / `RecommendationRow` views
-- Each recommendation shows the file, suggested action, and reasoning
+- Group a crowded flat folder into subfolders by file type
+- Move misplaced files to a better folder
+- Standardize names that don't follow the folder's dominant naming pattern
+- Remove empty subfolders, merge folders with overlapping content, flatten deep nesting
+
+Each suggestion shows its proposed actions with **Apply** and **Dismiss**; **Apply All** and **Re-analyze** act on the whole list. Applying creates the listed folders and moves or renames the listed files, and is recorded for Undo. Suggestions without concrete actions (empty folders, merging, deep nesting) are advice only. The analysis runs when you open the sheet; there is no periodic background scan.
 
 ---
 
 ## Smart Tagging
 
-Smart Tagging uses Natural Language Processing to automatically generate relevant tags for files based on their content.
+Smart Tagging generates tags from file contents and writes them as macOS Finder tags.
 
 ### NLP Keyword Extraction
 
-The `SmartTagger` extracts keywords using:
+Tags come from the same analysis as AI Auto-Classify:
 
-1. **Natural Language framework**: Apple's built-in NLP tools for tokenization, lemmatization, and named entity recognition
-2. **TF-IDF analysis**: Term frequency-inverse document frequency to identify distinctive keywords
-3. **Content extraction**: Text is extracted from documents using the `ContentExtractor`
+1. **Natural Language framework**: Apple's tagger finds names of people, organizations and places, then frequent nouns, in the file name and the first 2 KB of text
+2. **Code files**: a language tag is added
+3. Files without readable text (images, most binary documents, text files of 256 KB or more) get no suggestions
 
 ### macOS Tag Integration
 
 Generated tags are applied as native macOS Finder tags:
 
-- Tags appear in the Finder sidebar and can be used for Finder searches
-- Colors can be assigned to tags following macOS conventions (Red, Orange, Yellow, Green, Blue, Purple, Gray)
+- Tags appear in Finder and can be used for Finder and Spotlight searches
 - Tags are stored in extended attributes, so they travel with the file
+- Generated tags are named tags; they carry no color
 
 ### Using Smart Tags
 
 1. **Select files** in the file list
-2. **Menu**: Search > Smart Tags, or right-click > "AI Smart Tags"
-3. **Review generated tags**: The `SmartTagSheet` shows suggested tags for each file
-4. **Edit tags**: Add, remove, or modify suggested tags before applying
-5. **Apply**: Tags are written to the files as macOS native tags
+2. **Menu**: **Search ▸ AI Smart Tagging…**
+3. **Review generated tags**: the **Smart Tags** sheet analyses the files as soon as it opens and lists each file with its tags
+4. **Edit tags**: click a file, remove a tag with its ✕, or type in **Add tag…** to add your own
+5. **Apply to Files** writes the tags shown for each file, replacing the tags it had before
+
+See [Tags](Tags) for more on how Unifyl shows and searches tags.
 
 ---
 
 ## AI Rename
 
-AI Rename intelligently suggests new filenames based on file content, replacing generic names like "IMG_0001.jpg" or "Document (3).pdf" with descriptive ones.
+AI Rename suggests new filenames based on file content or metadata, to replace generic names like "IMG_0001.jpg" or "Document (3).pdf". It is available in two places:
 
-### Image Recognition (VLM)
+- The **AI Suggest** rule in [Multi-Rename](Multi-Rename#ai-suggest), which also recognizes images
+- **Search ▸ AI Rename…**, a sheet that suggests names from text content, name clean-up and dates
 
-For image files, the `AIRenameEngine` uses a Vision Language Model (VLM) to:
+### Image Recognition
 
-1. Analyze the image content (objects, scenes, text, faces)
-2. Generate a descriptive caption
-3. Format the caption into a clean filename
+In Multi-Rename's AI Suggest rule, images (JPEG, PNG, HEIC/HEIF, TIFF, BMP, GIF, WebP) are classified with Apple's Vision framework (`VNClassifyImageRequest`). Up to three of the most confident labels become the name:
 
-Example: `IMG_4523.jpg` might be renamed to `Golden_Gate_Bridge_Sunset_2024.jpg`
+Example: `IMG_4523.jpg` → `outdoor-sky-bridge.jpg`
+
+If Vision finds no labels, a name is built from the EXIF date taken and GPS coordinates when the photo has them (e.g. `2024-05-01_37.77--122.42.jpg`). There is no caption-generating language model.
 
 ### Document Content Analysis
 
-For documents, the engine:
+For text files under 64 KB, the engine:
 
-1. Extracts text content using `ContentExtractor`
-2. Identifies the document's topic, title, or subject
-3. Generates a descriptive filename based on the content
+1. Reads the first 4 KB of text
+2. Picks up to three nouns with Apple's NaturalLanguage framework
+3. Joins them into a name, keeping the extension
 
-Example: `Untitled.pdf` might be renamed to `Quarterly_Revenue_Report_Q4_2025.pdf`
+Example: `notes.txt` → `invoice-payment-total.txt`
+
+It also offers a cleaned-up version of the current name (separators collapsed, all-lowercase or all-uppercase names title-cased) and a version with the file's modification date appended.
 
 ### Using AI Rename
 
-1. **Select files** in the file list
-2. **Menu**: Search > AI Rename, or right-click > "AI Rename"
-3. **Review suggestions**: The `AIRenameSheet` shows each file's current name and suggested new name side by side
-4. **Edit**: Modify any suggestion before applying
-5. **Apply**: Files are renamed using standard file operations (with Undo support)
+1. **Select files** in the file list (folders are skipped)
+2. **Menu**: **Search ▸ AI Rename…**
+3. Click **Analyse Files** (analysis starts by itself for five files or fewer)
+4. **Review suggestions**: each file shows its **Current Name** and a **Suggested Name** menu with the suggestions and **(keep original)**
+5. **Select All Suggestions** picks the first suggestion for every file
+6. **Rename** applies the chosen names as one batch, which **Cmd+Z** can undo
 
 ---
 
 ## Duplicate Intelligence
 
-The enhanced duplicate detection goes beyond simple hash comparison to find files that are visually similar, semantically related, or near-duplicates.
+Two tools find duplicates beyond simple byte comparison. Both compare only files of **exactly the same size**, and neither follows hidden files.
 
-### Perceptual Hashing
+### Find Duplicate Files
 
-For images, perceptual hashing (pHash) generates a fingerprint based on visual content rather than exact bytes:
+**Search ▸ Find Duplicate Files…** scans the active folder and groups files as:
 
-- Two photos of the same scene at different resolutions produce similar hashes
-- A JPEG and PNG of the same image produce similar hashes
-- Minor edits (cropping, brightness adjustment) produce similar hashes
-- Completely different images produce very different hashes
+| Group | Meaning |
+|-------|---------|
+| **Exact** | Identical SHA-256 |
+| **Visual** | Images whose 64-bit perceptual hash (dHash) differs by 4 bits or less |
+| **Content** | Text with very similar embeddings (0.97 or higher) |
+| **Near** | Text with similar embeddings (0.90–0.97) |
 
-### Embedding Comparison
+Mark files and **Delete Selected**, or use **Keep Newest, Delete Others**; removed files go to the Trash.
 
-For documents, embedding vectors capture semantic meaning:
+### Enhanced Duplicate Scan
 
-- Two documents about the same topic produce similar embeddings
-- Different drafts of the same document produce similar embeddings
-- The similarity threshold is configurable
+**Search ▸ Enhanced Duplicate Scan…** scores every same-size pair in the active folder (see [Multi-Signal Scoring](#multi-signal-scoring)) and groups pairs into clusters:
+
+- **Filter** by **Exact Hash**, **Visual**, **Content** or **Mixed**
+- **Min Confidence** slider (50–100%)
+- **Keep Best** on a cluster keeps the recommended file and moves the others to the Trash; **Apply All "Keep Best"** does this for every cluster
 
 ### Multi-Signal Scoring
 
-The `MultiSignalScorer` combines multiple similarity signals:
+The `MultiSignalScorer` combines these signals:
 
 | Signal | Weight | Description |
 |--------|--------|-------------|
-| Byte hash | Highest | Exact content match (SHA-256) |
-| Perceptual hash | High | Visual similarity for images |
-| Embedding distance | Medium | Semantic similarity for documents |
-| Filename similarity | Low | Name-based matching |
-| Size proximity | Low | Files of similar size |
+| Byte hash | 35% | Exact content match (SHA-256) |
+| Embedding similarity | 30% | Cosine similarity of the two files' vectors — only when both are in the semantic index |
+| Perceptual hash | 25% | Images only: dHash distance, or Vision feature-print distance if the hash can't be computed |
+| Metadata | 10% | File size, name similarity and date proximity |
+
+Signals that don't apply are left out of the calculation, so two byte-identical files still score 100%. Pairs need at least 70% combined confidence to form a cluster.
 
 ### Keep Best Advisor
 
-The `KeepBestAdvisor` automatically recommends which copy to keep:
+The `KeepBestAdvisor` recommends which copy to keep by scoring each file on:
 
-- Prefers higher quality (resolution, bit depth, less compression)
-- Prefers organized locations (Photos Library > Downloads)
-- Prefers descriptive filenames over generic ones
-- Prefers more recent modifications
-- Prefers complete files over truncated ones
+- Higher image resolution
+- Larger file size
+- Metadata: Finder tags and EXIF data present
+- More recent modification
+- Shorter path (less deeply nested)
 
 ---
 
 ## File Summarization
 
-The `SummarizationEngine` provides concise summaries of file contents.
+The `SummarizationEngine` produces short summaries of file contents. Summaries are cached in the local index database and reused until the file's content changes.
 
 ### Text Summarization
 
-The `TextSummarizer` generates summaries for text-based files:
-
-- Extracts key sentences using extractive summarization
-- Supports documents, code files, emails, and notes
-- Configurable summary length (short, medium, long)
-- Results are cached by the `SummaryCache`
+For text and source-code files, PDFs and Office documents, the summary is the **first sentences** of the file's text (taken from its first 3,000 characters) — 1, 2 or 3 sentences as you choose. No language model is involved.
 
 ### Image Summarization
 
-The `ImageSummarizer` describes image contents:
-
-- Uses VLM to generate natural language descriptions
-- Identifies objects, scenes, text, and actions in images
-- Results appear in the `FileSummaryPanel`
+For images, a one-line description is composed from Vision classification labels (up to three), the place name for GPS-tagged photos (looked up through Apple's geocoding service) and the EXIF date taken — e.g. "Image showing beach, sky, ocean; Lisbon, Portugal; taken on 2024:05:01 14:22:10."
 
 ### Batch Summarization
 
-The `BatchSummarizeSheet` allows summarizing multiple files at once:
+**Search ▸ AI Summarize…** opens **Batch Summarize** for the folder shown in the active pane:
 
-1. Select multiple files
-2. Choose summary length
-3. Process all files in batch
-4. Review summaries in a list view
+1. Choose **Include subfolders** and **Sentences per summary** (1–3)
+2. Click **Start** (**Stop** to cancel); progress shows done, succeeded and failed counts
+3. Review the results table (File, Summary, Status)
+4. **Export Report…** saves the summaries as a Markdown file
 
 ---
 
 ## Natural Language Commands
 
-The `NaturalLanguageCommandMatcher` and `NLCommandParser` enable natural language input in the Command Palette:
+**Search ▸ AI Natural Language Command…** (also in the Command Palette as "AI Natural Language Command") opens the **Natural Language Command Preview** sheet. The parser behind it recognizes move, copy, delete, rename, find, tag, compress and extract intents from English and Korean keywords, and the sheet can list the target files and **Execute** them (deletions go to the Trash and can be undone).
 
-1. Open Command Palette (`Cmd+Shift+P`)
-2. Type a natural language command: "move all PDFs to Documents/Reports"
-3. The `NLCommandParser` parses the intent and parameters
-4. A preview sheet (`NLCommandPreviewSheet`) shows the interpreted command
-5. Confirm to execute
-
-Supported command types (`NLCommandTypes`):
-- File operations: "copy", "move", "delete", "rename"
-- Navigation: "go to", "open", "show"
-- Search: "find", "search for"
-- Organization: "sort", "group", "classify"
+In 1.8.0, however, the sheet has no field for typing a command: it opens with an empty input and stays at "Analyzing command…", with **Execute** disabled. Natural language commands therefore cannot be used in this version. The Command Palette does not interpret natural language either.
 
 ---
 
 ## AI Settings and Model Providers
 
-AI model configuration is managed in **Settings > AI Models** (`AIModelProviderSettingsView`):
+**Settings ▸ AI** (titled **AI Model Provider**) lists five capabilities, each with a provider menu:
 
-- **LLM Model**: Select the local LLM model used by the `LLMModelManager`
-- **Embedding Model**: Choose the embedding model for semantic search
-- **Processing Priority**: Set CPU/GPU allocation for AI tasks
-- **Index Location**: Configure where vector indexes are stored
-- **Auto-indexing**: Enable/disable automatic background indexing
+| Capability | Description |
+|------------|-------------|
+| **Embedding** | Generate vector embeddings of file contents |
+| **Classification** | Auto-classify file types and categories |
+| **Renaming** | Suggest names based on file contents |
+| **Summarization** | Generate file content summaries |
+| **Imagedescription** | Generate image content descriptions |
 
-The settings view allows configuring the `AIEngine` parameters without requiring any cloud API keys.
+Each menu offers **Built-in (CoreML)** plus any installed AI plugin that declares that capability. The choice is saved, but in 1.8.0 every AI feature uses the built-in engine regardless of it.
+
+**Test Selected Model** runs the built-in embedding on a sample text and reports the result (e.g. "Model responded — 300-dimension embedding.").
+
+There are no fields for API keys, model downloads, processing priority, index location or background indexing.
 
 ---
 
@@ -325,12 +333,12 @@ The settings view allows configuring the `AIEngine` parameters without requiring
 | AI Auto-Classify | Pro |
 | Smart Tagging | Pro |
 | AI Rename | Pro |
-| Duplicate Intelligence | Pro |
+| Find Duplicate Files / Enhanced Duplicate Scan | Pro |
 | File Summarization | Pro |
 | Natural Language Commands | Pro |
 | Organization Recommendations | Pro |
 
-All AI features require the Pro tier.
+All AI features require the Pro tier. On the free tier, their menu items open the upgrade sheet.
 
 ---
 
@@ -340,7 +348,7 @@ All AI features require the Pro tier.
 
 ![AI Settings](images/ai-settings.png)
 
-The AI Model Provider settings showing the model selection dropdown, processing priority slider, index location path, and auto-indexing toggle. The settings panel is part of the main Settings window with the AI tab selected.
+The AI Model Provider settings: one provider menu per capability (all set to **Built-in (CoreML)**) and the **Test Selected Model** button. The settings panel is part of the main Settings window with the AI tab selected.
 
 ---
 
@@ -350,43 +358,43 @@ The AI Model Provider settings showing the model selection dropdown, processing 
 UnifylAI Package
 ├── AIEngine                        — Central coordinator
 ├── Embedding
-│   ├── EmbeddingEngine            — CoreML model wrapper
+│   ├── EmbeddingEngine            — Averaged NLEmbedding English word vectors (300-d)
 │   ├── EmbeddingProvider          — Protocol for embedding backends
-│   ├── VectorStore                — SQLite storage for vectors
-│   └── VectorIndex                — HNSW approximate nearest neighbor
+│   ├── VectorStore                — Cached vectors and similarity search
+│   └── VectorIndex                — SQLite storage for vectors, keywords and summaries
 ├── Search
-│   ├── SemanticSearchEngine       — Vector similarity search
-│   └── SearchBlender              — Multi-source result merging
+│   ├── SemanticSearchEngine       — Semantic search front end
+│   └── SearchBlender              — Semantic / keyword / recency / name blending
 ├── Classification
-│   ├── AIClassifier               — File category prediction
+│   ├── AIClassifier               — Category and topic tags
 │   ├── DirectoryProfiler          — Directory analysis
-│   └── NamingPatternDetector      — Pattern recognition
+│   └── NamingPatternDetector      — Naming pattern recognition
 ├── Rename
-│   └── AIRenameEngine             — Content-based name generation
+│   └── AIRenameEngine             — Vision labels, NLP keywords, name clean-up
 ├── Tagging
 │   └── SmartTagger                — NLP keyword extraction
 ├── Duplicates
-│   ├── DuplicateDetector          — Multi-signal detection
+│   ├── DuplicateDetector          — Exact / visual / content / near groups
 │   ├── DuplicateClusterer         — Group related files
 │   ├── MultiSignalScorer          — Combined similarity scoring
-│   ├── KeepBestAdvisor            — Recommendation engine
+│   ├── KeepBestAdvisor            — Which copy to keep
 │   └── SpaceSavingsCalculator     — Savings estimation
 ├── Summarization
-│   ├── SummarizationEngine        — Coordinator
-│   ├── TextSummarizer             — Document summaries
-│   ├── ImageSummarizer            — VLM image descriptions
+│   ├── SummarizationEngine        — Coordinator and cache
+│   ├── TextSummarizer             — Lead-sentence summaries
+│   ├── ImageSummarizer            — Vision labels + EXIF caption
 │   ├── SummaryCache               — Result caching
-│   └── LLMModelManager            — Local model management
+│   └── LLMModelManager            — Picks the text summarizer
 ├── Organization
-│   ├── OrganizationAnalyzer       — Proactive analysis
+│   ├── OrganizationAnalyzer       — Folder analysis
 │   ├── RecommendationEngine       — Suggestion generation
-│   └── PeriodicScanScheduler      — Background scanning
+│   └── PeriodicScanScheduler      — (not used by the app in 1.8.0)
 ├── NL Commands
 │   ├── NLCommandParser            — Natural language parsing
 │   ├── NLCommandTypes             — Command type definitions
 │   └── NaturalLanguageCommandMatcher — Intent matching
 ├── ContentExtractor               — Text extraction from files
-└── FileIndexer                    — Background indexing
+└── FileIndexer                    — Folder indexing
 ```
 
-All components use Swift Concurrency (async/await, actors) for thread safety and run AI inference on Apple Neural Engine via CoreML for maximum performance and energy efficiency.
+All components use Swift Concurrency (async/await, actors) for thread safety. Analysis runs through Apple's NaturalLanguage and Vision frameworks; no Core ML model is bundled with the app.

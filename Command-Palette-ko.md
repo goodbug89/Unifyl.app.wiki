@@ -1,6 +1,6 @@
 # Command Palette
 
-Command Palette는 Unifyl의 범용 명령 런처입니다 — 메뉴를 탐색하거나 단축키를 기억할 필요 없이 애플리케이션의 어떤 명령, 도구, 설정, 동작에도 액세스할 수 있는 키보드 기반 인터페이스입니다.
+Command Palette는 Unifyl의 검색 가능한 명령 목록입니다 — 메뉴를 뒤지거나 단축키를 기억할 필요 없이 명령 이름의 일부를 입력해 실행하는 키보드 기반 인터페이스입니다.
 
 ![Command Palette](images/command-palette.png)
 
@@ -12,30 +12,22 @@ Command Palette는 Unifyl의 범용 명령 런처입니다 — 메뉴를 탐색�
 - [Command Palette 열기](#command-palette-열기)
 - [인터페이스](#인터페이스)
 - [명령 검색](#명령-검색)
-  - [퍼지 검색](#퍼지-검색)
-  - [검색 문법](#검색-문법)
+  - [일치 방식](#일치-방식)
   - [카테고리 접두사](#카테고리-접두사)
 - [명령 카테고리](#명령-카테고리)
-  - [파일 작업](#파일-작업)
-  - [내비게이션](#내비게이션)
-  - [View](#view)
-  - [Search](#search)
-  - [Compare](#compare)
-  - [Tools](#tools)
-  - [Developer](#developer)
-  - [Automation](#automation)
-  - [설정](#설정)
-  - [테마](#테마)
-  - [윈도우](#윈도우)
+  - [파일](#파일)
+  - [이동](#이동)
+  - [보기](#보기)
+  - [편집](#편집)
+  - [탭](#탭)
+  - [패널](#패널)
+  - [일반](#일반)
+  - [Pro 도구](#pro-도구)
+  - [AI](#ai)
 - [키보드 전용 워크플로](#키보드-전용-워크플로)
-- [최근 사용 명령](#최근-사용-명령)
 - [퀵 런처로 사용](#퀵-런처로-사용)
-  - [파일 또는 폴더 열기](#파일-또는-폴더-열기)
-  - [북마크로 이동](#북마크로-이동)
   - [테마 전환](#테마-전환)
   - [도구 열기](#도구-열기)
-  - [매크로 실행](#매크로-실행)
-- [AI 자연어 명령](#ai-자연어-명령)
 - [키보드 단축키](#키보드-단축키)
 - [팁 & 트릭](#팁--트릭)
 
@@ -43,13 +35,13 @@ Command Palette는 Unifyl의 범용 명령 런처입니다 — 메뉴를 탐색�
 
 ## 개요
 
-Command Palette는 Unifyl의 200개 이상의 명령에 즉시 액세스할 수 있게 해줍니다. 메뉴 계층을 탐색하거나 수십 개의 키보드 단축키를 외우는 대신 다음과 같이 할 수 있습니다.
+Command Palette에는 약 140개의 명령이 있습니다(Mac App Store 에디션은 샌드박스에서 실행할 수 없는 도구가 빠져 더 적습니다). 메뉴 계층을 탐색하거나 단축키를 외우는 대신 다음과 같이 할 수 있습니다.
 
 1. **Cmd+Shift+P**를 눌러 팔레트 열기
 2. 원하는 것의 몇 글자 입력
 3. **Return**을 눌러 실행
 
-팔레트는 퍼지 매칭을 사용합니다 — 정확한 명령 이름을 입력할 필요가 없습니다. "comp dir"을 입력하면 "Compare Directories"가, "hex"를 입력하면 "Open Hex Editor"가 일치합니다.
+정확한 명령 이름을 입력할 필요는 없습니다. "comp dir"을 입력하면 "디렉터리 비교"가, "hex"를 입력하면 "헥스 편집기"가 나옵니다.
 
 ---
 
@@ -57,364 +49,286 @@ Command Palette는 Unifyl의 200개 이상의 명령에 즉시 액세스할 수 
 
 | 방법 | 동작 |
 |--------|--------|
-| **Cmd+Shift+P** | 기본 단축키(항상 사용 가능) |
-| **Automation > Command Palette** | 메뉴 막대 항목 |
-| **툴바 버튼** | Command Palette 버튼을 툴바에 추가한 경우 |
+| **Cmd+Shift+P** | 기본 단축키(설정 > 단축키 안내에서 변경 가능) |
+| **도구 > 자동화 > 커맨드 팔레트…** | 메뉴 막대 항목 |
+| **툴바 ⋯ 메뉴 > 명령 팔레트** | 툴바의 오버플로 메뉴 |
 
-팔레트는 Spotlight나 VS Code의 명령 팔레트처럼 활성 창 상단 중앙의 플로팅 패널로 열립니다.
+팔레트는 메인 창 위에 열리고 나머지 창은 어둡게 처리됩니다. 팔레트 바깥을 클릭하면 닫힙니다.
 
 ---
 
 ## 인터페이스
 
 ```
-┌───────────────────────────────────────────────────────────────┐
-│  🔍  Type a command...                                    ✕   │
-├───────────────────────────────────────────────────────────────┤
-│  ★  Compare Files                              Cmd+D          │
-│  ★  Compare Directories                        Cmd+Opt+D      │
-│     Compress Selected Files                    Cmd+Shift+C    │
-│     Copy Files                                 F5             │
-│     Copy Path to Clipboard                     Cmd+Opt+C      │
-│     Create New Folder                          Cmd+Shift+N    │
-│     ...                                                       │
-├───────────────────────────────────────────────────────────────┤
-│  120+ commands available  │  ↑↓ Navigate  │  ⏎ Execute        │
-└───────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  🔍  명령 검색…                                           │
+├──────────────────────────────────────────────────────────┤
+│  파일                                                    │
+│  ▣  반대 패널로 복사                             ⌘D       │
+│  ▣  파일 비교                                   ⌥⌘C      │
+│  이동                                                    │
+│  ▣  상위 폴더로                                  ⌘↑       │
+│  PRO 도구                                                │
+│  ▣  헥스 편집기  PRO                                      │
+│     ...                                                  │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **인터페이스 요소:**
 
 | 요소 | 설명 |
 |---------|-------------|
-| **검색 필드** | 자동 포커스가 있는 텍스트 입력; 즉시 입력 시작 |
-| **명령 목록** | 일치하는 명령의 스크롤 가능한 목록 |
-| **명령 이름** | 명령의 표시 이름 |
-| **단축키 배지** | 키보드 단축키(할당된 경우) 오른쪽에 표시 |
-| **별 아이콘** | 최근 사용한 명령을 나타냄(맨 위에 표시) |
-| **카테고리 배지** | 명령의 카테고리를 표시하는 작은 색상 라벨 |
-| **상태 표시줄** | 총 일치 명령 수와 내비게이션 힌트 표시 |
+| **검색 필드** | 팔레트가 열리면 바로 포커스됨; 즉시 입력 시작 |
+| **그룹 헤더** | 결과가 카테고리별로 묶여 표시됨(파일, 이동, 보기, 편집, 탭, 패널, 일반, Pro 도구, AI) |
+| **명령 행** | 아이콘과 앱 언어로 된 명령 이름 |
+| **PRO 표시** | Unifyl Pro가 필요한 명령에 Pro가 잠겨 있는 동안 표시됨; 실행하면 업그레이드 시트가 열림 |
+| **단축키 배지** | 명령에 단축키가 있으면 오른쪽에 표시 |
+
+일치하는 명령이 없으면 팔레트에 **명령을 찾을 수 없음**이 표시됩니다.
 
 ---
 
 ## 명령 검색
 
-### 퍼지 검색
+### 일치 방식
 
-Command Palette는 다음과 같은 지능형 퍼지 매칭을 사용합니다.
+검색은 대소문자를 구분하지 않으며, 입력한 내용을 명령의 표시 이름과 영어 이름 양쪽에 비교합니다. 결과 순위는 다음과 같습니다.
 
-- 순서대로 문자를 일치시키지만 반드시 연속적일 필요는 없음
-- 단어 경계의 일치를 우선시
-- 관련성 순위 매김(정확한 일치 > 접두사 일치 > 퍼지 일치)
-- 대소문자 구분 안 함
+1. 이름이 입력과 정확히 같음
+2. 이름이 입력으로 시작함
+3. 이름에 입력이 포함됨
+4. 이름의 한 단어가 입력으로 시작함
+5. 입력한 모든 단어가 이름 어딘가에 있음
+
+글자를 순서대로 흩어서 맞추는 방식이 아니라 연속된 문자열로 맞춥니다 — "cpy"로는 "Copy"를 찾지 못합니다.
 
 **예시:**
 
-| 입력 | 상위 일치 | 이유 |
+| 입력 | 찾는 명령 | 이유 |
 |----------|-----------|-----|
-| `comp dir` | Compare Directories | Compare의 "comp", Directories의 "dir" 일치 |
-| `hex` | Open Hex Editor | "Hex" 일치 |
-| `cpy` | Copy Files | "Copy"의 "C", "p", "y" 일치 |
-| `git push` | Git: Push | "git"과 "push" 일치 |
-| `theme dark` | Set Theme: Midnight | "dark"가 포함된 테마 관련 명령 일치 |
-| `rnm` | Multi-Rename | "Rename"의 "R", "n", "m" 일치 |
-| `new tab` | New Tab | 정확한 단어 일치 |
+| `새 탭` | 새 탭 | 이름이 정확히 같음 |
+| `hex` | 헥스 편집기 | 영어 이름 "Hex Editor"가 "hex"로 시작함 |
+| `복사` | 반대 패널로 복사, 다른 이름으로 복사…, 목록 복사 (이름, 크기, 날짜) | 각 이름에 "복사"가 포함됨 |
+| `comp dir` | 디렉터리 비교(및 최신 항목 표시 / 내용이 다른 파일 마크 변형) | 영어 이름에 두 단어가 모두 있음 |
+| `테마` | 테마 편집기와 모든 테마: … 명령 | 각 이름에 "테마"가 포함됨 |
 
-### 검색 문법
-
-**특수 검색 연산자:**
-
-| 연산자 | 예시 | 설명 |
-|----------|---------|-------------|
-| `>` 접두사 | `>git` | 특정 카테고리의 명령만 표시 |
-| `@` 접두사 | `@bookmark` | 북마크 및 위치 검색 |
-| `#` 접두사 | `#macro` | 저장된 매크로 검색 |
-| `:` 접두사 | `:settings` | 설정 섹션으로 직접 이동 |
-| 일반 텍스트 | `compare` | 이름으로 모든 명령 검색 |
+영어 명령 이름을 알고 있다면 영어로 입력해도 찾을 수 있습니다.
 
 ### 카테고리 접두사
 
-`>` 접두사를 사용하여 카테고리별로 필터링하세요.
+카테고리 이름 뒤에 콜론을 붙여 입력하면 해당 그룹으로 목록을 좁힙니다. 콜론 뒤의 내용은 그 그룹 안에서 검색됩니다. 접두사는 앱 언어와 관계없이 아래 영어 단어를 사용합니다.
 
-| 접두사 | 카테고리 |
+| 접두사 | 그룹 |
 |--------|----------|
-| `>file` | 파일 작업 |
-| `>nav` 또는 `>go` | 내비게이션 |
-| `>view` | 보기 옵션 |
-| `>search` | 검색 명령 |
-| `>compare` 또는 `>diff` | 비교 도구 |
-| `>tools` | 유틸리티 도구 |
-| `>dev` | 개발자 도구 |
-| `>auto` | 자동화 |
-| `>settings` 또는 `>pref` | 설정 |
-| `>theme` | 테마 전환 |
-| `>window` | 윈도우 관리 |
+| `file:` | 파일 |
+| `navigate:` | 이동 |
+| `view:` | 보기 |
+| `edit:` | 편집 |
+| `tab:` | 탭 |
+| `panel:` | 패널 |
+| `general:` | 일반 |
+| `pro:` | Pro 도구 |
+| `ai:` | AI |
 
-**예:** `>dev`를 입력하면 Developer 카테고리 명령(Git, Docker, SSH 등)만 표시됩니다.
+**예:** `ai:`는 모든 AI 명령을, `pro:hex`는 Pro 도구 안의 헥스 편집기를 보여줍니다.
 
 ---
 
 ## 명령 카테고리
 
-### 파일 작업
+팔레트의 그룹과 각 그룹의 명령입니다. 기본 단축키가 있는 명령은 단축키를 함께 적었으며, 단축키가 없어도 모든 명령을 팔레트에서 실행할 수 있습니다. *(Direct)* 표시가 있는 명령은 Mac App Store 에디션에 없습니다.
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| New Tab | Cmd+T | 새 탭 열기 |
-| Close Tab | Cmd+W | 현재 탭 닫기 |
-| New Folder | Cmd+Shift+N | 새 폴더 생성 |
-| Copy Files | F5 | 선택한 파일을 다른 패널으로 복사 |
-| Move Files | F6 | 선택한 파일을 다른 패널으로 이동 |
-| Delete Files | Cmd+Delete | 휴지통으로 이동 |
-| Rename | Return | 인라인 리네임 |
-| Multi-Rename | Ctrl+M | Multi-Rename 도구 열기 |
-| Compress | Cmd+Shift+C | 선택에서 아카이브 생성 |
-| Get Info | Cmd+I | 파일 정보 |
-| Duplicate | Cmd+D | 선택한 파일 복제 |
-| Create Alias | Cmd+L | 심볼릭 링크 생성 |
-| Copy Path | Cmd+Opt+C | 파일 경로를 클립보드로 복사 |
-| Copy Name | Cmd+Shift+C | 파일명을 클립보드로 복사 |
+### 파일
 
-### 내비게이션
+| 명령 | 단축키 |
+|---------|----------|
+| 반대 패널로 복사 | Cmd+D |
+| 반대 패널로 이동 | Cmd+Shift+D |
+| 선택 항목 삭제 | Cmd+Delete |
+| 선택 항목 열기 | Cmd+O |
+| 새 폴더 | Cmd+Shift+N |
+| 다른 이름으로 복사… / 다른 이름으로 이동… | Ctrl+F5 / Ctrl+F6 |
+| 코멘트 편집… | Ctrl+Z |
+| 속성 변경… | Opt+Cmd+A |
+| 점유 공간 계산 | Ctrl+L |
+| 파일 권한 | — |
+| 마지막 파일 작업 실행 취소 | Cmd+Z |
+| 실행 취소 기록 | — |
+| 압축… | — |
+| 여기에 압축 풀기 / 새 폴더에 압축 풀기 | — |
+| 아카이브 무결성 검사 | — |
+| 원격에서 다운로드 / 원격으로 업로드 | — |
+| 비교 대상으로 선택 | Ctrl+Opt+C |
+| 선택 항목과 비교 | — |
+| 파일 비교 | Opt+Cmd+C |
+| 디렉터리 비교 / 디렉토리 비교 (최신 항목 표시) | — |
+| 체크섬 검증 | — |
+| 확장자 일괄 변경 | — |
+| 파일 분할 / 병합 | — |
+| 텍스트 도구 | — |
+| 미리보기 있는 정규식 이름 변경 | — |
+| 폴더 동기화 | — |
+| 차이 히트맵 | — |
+| 파일 X-Ray (바이너리 구조) | — |
+| Tag Red, Tag Orange, Tag Yellow, Tag Green, Tag Blue, Tag Purple, Tag Gray | Ctrl+1 … Ctrl+7 |
+| Clear Tags | Ctrl+0 |
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Go Back | Cmd+[ | 이전 디렉터리로 이동 |
-| Go Forward | Cmd+] | 다음 디렉터리로 이동 |
-| Go Up | Cmd+Up | 상위 디렉터리로 이동 |
-| Go Home | Cmd+Shift+H | 홈 디렉터리로 이동 |
-| Go to Folder | Cmd+G | "Go to Folder" 대화상자 열기 |
-| Go to Desktop | Cmd+Shift+D | 데스크톱으로 이동 |
-| Go to Downloads | Cmd+Shift+L | 다운로드로 이동 |
-| Go to Documents | Cmd+Shift+O | 문서로 이동 |
-| Go to Applications | Cmd+Shift+A | 응용 프로그램으로 이동 |
-| Open Bookmark | — | 저장된 북마크에서 선택 |
-| Switch Pane | Tab | 패널 간 포커스 이동 |
-| Focus Path Bar | Cmd+Opt+P | 편집을 위해 경로 표시줄에 포커스 |
+(태그 명령은 한국어 UI에서도 영어 이름으로 표시됩니다.)
 
-### View
+### 이동
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Toggle Hidden Files | Cmd+Shift+. | 숨김 파일 표시/숨기기 |
-| Toggle Dual Pane | Cmd+Opt+2 | 싱글과 듀얼 패널 전환 |
-| Toggle Preview | Cmd+Shift+I | 파일 미리보기 패널 표시/숨기기 |
-| Toggle Thumbnails | — | 목록에서 이미지 썸네일 표시/숨기기 |
-| Sort by Name | — | 파일 목록을 이름으로 정렬 |
-| Sort by Date | — | 파일 목록을 수정 날짜로 정렬 |
-| Sort by Size | — | 파일 목록을 파일 크기로 정렬 |
-| Sort by Extension | — | 파일 목록을 파일 확장자로 정렬 |
-| Increase Font Size | Cmd+= | 파일 목록 폰트 키우기 |
-| Decrease Font Size | Cmd+- | 파일 목록 폰트 줄이기 |
-| Reset Font Size | Cmd+0 | 기본 폰트 크기로 재설정 |
+| 명령 | 단축키 |
+|---------|----------|
+| 상위 폴더로 | Cmd+Up |
+| 뒤로 / 앞으로 | Cmd+[ / Cmd+] |
+| 홈으로 | — |
+| 즐겨찾기 | Cmd+B |
+| 디렉터리 핫리스트 | Ctrl+D |
+| 폴더 히스토리 | Opt+Down |
+| 왼쪽 패널 볼륨 / 오른쪽 패널 볼륨 | Opt+F1 / Opt+F2 |
+| 커서 폴더를 반대 패널에서 열기 | Ctrl+Opt+Right |
+| 아카이브 나가기 | — |
+| 원격 패널 연결 끊기 | — |
+| 현재 레이아웃 저장 / 레이아웃 복원 | — |
+| Git 기록 *(Direct)* | — |
 
-### Search
+### 보기
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Filter | Cmd+F | 실시간 파일명 필터 활성화 |
-| Advanced Search | Cmd+Shift+F | 고급 검색 패널 열기 |
-| Search File Contents | — | 전문 콘텐츠 검색 |
-| AI Semantic Search | — | AI 기반 시맨틱 파일 검색 |
-| Find Duplicates | — | 중복 파일 찾기 실행 |
+| 명령 | 단축키 |
+|---------|----------|
+| 숨김 파일 표시 전환 | Cmd+Shift+. |
+| 간격 좁은 목록 전환 | — |
+| 이름순 / 크기순 / 날짜순 / 종류순 정렬 | — |
+| 확장자순 정렬 | Ctrl+Opt+E |
+| 정렬 방향 반전 | Ctrl+Opt+R |
+| 간략 보기 | Ctrl+Opt+B |
+| 연동 탐색 | Opt+Cmd+L |
+| 양쪽 패널 새로고침 | — |
+| 패널 상하 배치 | — |
+| 테마 편집기 | — |
+| 테마: …(내장 테마마다 하나씩) | — |
 
-### Compare
+### 편집
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Compare Files | Cmd+D | 파일 diff 뷰어 열기 |
-| Compare Binary | Cmd+Shift+D | 헥스 비교 열기 |
-| Compare Directories | Cmd+Opt+D | 디렉터리 비교 열기 |
-| Compare Images | — | 이미지 오버레이 비교 열기 |
-| Synchronize Folders | Cmd+Opt+S | 폴더 동기화 열기 |
-| 3-Way Merge | Cmd+Opt+M | 3-Way Merge 도구 열기 |
+| 명령 | 단축키 |
+|---------|----------|
+| 전체 해제 | Ctrl+Cmd+A |
+| 선택 복원 | Ctrl+Opt+/ |
+| 같은 이름 선택 | — |
+| 선택을 반대 패널에 미러링 | — |
+| 선택을 파일로 저장… / 파일에서 선택 불러오기… | — |
+| 목록 복사 (이름, 크기, 날짜) | — |
+| 목록을 파일로 저장… | — |
+| 컨텍스트 메뉴 표시 | Shift+F10 |
 
-### Tools
+### 탭
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Checksum | — | 파일 체크섬 계산 |
-| Open Hex Editor | — | 헥스 에디터로 파일 열기 |
-| Open Log Viewer | — | 실시간 로그 뷰어 열기 |
-| Open EXIF Editor | — | 이미지 EXIF 메타데이터 편집 |
-| Incremental Backup | — | 증분 백업 실행 |
-| QR Code Generator | — | 텍스트/URL에서 QR 코드 생성 |
-| Media Info | — | 미디어 파일 정보 표시 |
+| 명령 | 단축키 |
+|---------|----------|
+| 새 탭 | Cmd+T |
+| 탭 닫기 | Cmd+W |
+| 닫은 탭 다시 열기 | Cmd+Shift+T |
 
-### Developer
+### 패널
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Git: Status | — | Git 상태 패널 표시 |
-| Git: Commit | — | Git 커밋 대화상자 열기 |
-| Git: Push | — | 원격으로 푸시 |
-| Git: Pull | — | 원격에서 풀 |
-| Git: Stage File | — | 선택된 파일 스테이지 |
-| Git: Unstage File | — | 선택된 파일 언스테이지 |
-| Docker: List Containers | — | 실행 중인 Docker 컨테이너 표시 |
-| SSH: Connect | — | SSH 연결 관리자 열기 |
-| SSH: Tunnel Manager | — | SSH 포트 포워딩 관리 |
+| 명령 | 단축키 |
+|---------|----------|
+| 패널 포커스 전환 | Tab |
 
-### Automation
+### 일반
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Open Terminal | Cmd+Opt+T | 인라인 터미널 토글 |
-| Run Macro | — | 저장된 매크로 실행 |
-| Record Macro | — | 매크로 녹화 시작/중지 |
-| Open Scheduler | — | 작업 스케줄러 열기 |
-| Plugin Manager | — | 플러그인 관리 열기 |
+| 명령 | 단축키 |
+|---------|----------|
+| 명령 팔레트 열기 | Cmd+Shift+P |
+| 파일 기록 | — |
+| 통계 | — |
+| 공간 되찾기 | — |
+| 대용량 파일 찾기 | — |
+| 폴더 보고서 내보내기 | — |
+| 텍스트 인코딩을 UTF-8로 변환 | — |
+| 로그 뷰어 (파일 추적) | — |
+| 팁 | — |
+| 터미널 패널 전환 *(Direct)* | Opt+Cmd+T |
+| 퀵 터미널 전환 *(Direct)* | ` (백틱) |
+| 미디어 정보, 미디어 변환기, 자막 미리보기, 오디오 변환기, 오디오 메타데이터 편집기 *(Direct)* | — |
+| Git 패널 *(Direct)* | — |
+| Unifyl 재시작 *(Direct)* | Opt+Cmd+R |
 
-### 설정
+### Pro 도구
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Open Settings | Cmd+, | Settings 창 열기 |
-| Settings: General | — | General 탭으로 이동 |
-| Settings: Terminal | — | Terminal 탭으로 이동 |
-| Settings: File Colors | — | File Colors 탭으로 이동 |
-| Settings: AI | — | AI 탭으로 이동 |
-| Settings: Keyboard Shortcuts | — | Keyboard Shortcuts 탭으로 이동 |
-| Settings: Icon Themes | — | Icon Themes 탭으로 이동 |
+| 명령 | 단축키 |
+|---------|----------|
+| 다중 이름 변경 | Cmd+Shift+R |
+| 파일 내용 검색 | Opt+Cmd+F |
+| 중복 파일 찾기 | Cmd+Shift+U |
+| 클립보드 기록 | Ctrl+H |
+| 디렉터리 비교 (내용이 다른 파일 마크) | — |
+| 3방향 파일 병합 | — |
+| 헥스 편집기 | — |
+| EXIF / 메타데이터 편집기 | — |
+| PDF 병합 / 분할 | — |
+| 스마트 폴더 | — |
+| 폴더 크기 히트맵 | — |
+| 파일 모니터 | — |
+| 증분 백업 | — |
+| 앱 제거 도구 | — |
+| 매크로 레코더 | — |
+| 자동화 관리 / 선택 항목에 자동화 실행 *(Direct)* | — |
+| 예약된 작업 *(Direct)* | — |
+| SSH 터널 관리자 *(Direct)* | — |
+| Docker 컨테이너 탐색기 *(Direct)* | — |
+| 프로세스 파일 맵 (lsof) *(Direct)* | — |
+| 포트 / 소켓 뷰어 *(Direct)* | — |
 
-### 테마
+### AI
 
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Set Theme: Default | — | Default 테마로 전환 |
-| Set Theme: Classic Navy | — | Classic Navy 테마로 전환 |
-| Set Theme: Midnight | — | Midnight 테마로 전환 |
-| Set Theme: Nord | — | Nord 테마로 전환 |
-| Set Theme: Solarized Light | — | Solarized Light 테마로 전환 |
-| Set Theme: Solarized Dark | — | Solarized Dark 테마로 전환 |
-| Set Theme: Monokai | — | Monokai 테마로 전환 |
-| Set Theme: Dracula | — | Dracula 테마로 전환 |
-| Set Theme: One Dark | — | One Dark 테마로 전환 |
-| Set Theme: Gruvbox | — | Gruvbox 테마로 전환 |
-| Set Theme: Catppuccin | — | Catppuccin 테마로 전환 |
-| Set Theme: Tokyo Night | — | Tokyo Night 테마로 전환 |
-| Appearance: Light | — | Light 모드로 전환 |
-| Appearance: Dark | — | Dark 모드로 전환 |
-| Appearance: Auto | — | Auto 모드로 전환 |
-| Open Theme Editor | — | 커스텀 테마 에디터 열기 |
-
-### 윈도우
-
-| 명령 | 단축키 | 설명 |
-|---------|----------|-------------|
-| Close All Viewers | Cmd+Opt+W | 모든 뷰어 창 닫기 |
-| Minimize | Cmd+M | 창 최소화 |
-| Zoom | — | 창 확대/축소(최대화) 토글 |
-| Enter Full Screen | Cmd+Ctrl+F | 전체 화면 모드 토글 |
-| Save Workspace | — | 현재 탭/패널 레이아웃 저장 |
-| Load Workspace | — | 저장된 워크스페이스 레이아웃 복원 |
+| 명령 | 단축키 |
+|---------|----------|
+| AI 시맨틱 검색 | Opt+Cmd+S |
+| AI 자동 분류 | — |
+| AI 스마트 이름 변경 | — |
+| AI 스마트 태깅 | — |
+| AI 자연어 명령 | — |
+| AI 요약 | — |
+| AI 정리 | — |
+| 향상된 중복 검사 | — |
 
 ---
 
 ## 키보드 전용 워크플로
 
-Command Palette는 완전한 키보드 기반 워크플로를 위해 설계되었습니다.
+Command Palette는 키보드만으로 사용할 수 있습니다.
 
 | 단계 | 키 | 동작 |
 |------|-----|--------|
 | 1 | **Cmd+Shift+P** | 팔레트 열기 |
 | 2 | 문자 입력 | 명령 필터링 |
-| 3 | **위/아래 화살표** | 결과 탐색 |
+| 3 | **위/아래 화살표** | 화면에 보이는 순서대로 결과 탐색 |
 | 4 | **Return** | 선택한 명령 실행 |
 | 5 | **Esc** | 취소하고 닫기 |
 
-**추가 키보드 상호작용:**
-
-| 키 | 동작 |
-|-----|--------|
-| **Tab** | 상위 일치로 자동 완성(검색 필드 채움) |
-| **Cmd+Backspace** | 검색 필드 지우기 |
-| **Cmd+Up** | 첫 번째 결과로 이동 |
-| **Cmd+Down** | 마지막 결과로 이동 |
-| **Page Up / Page Down** | 페이지 단위로 결과 스크롤 |
-
-**팁:** 마우스를 사용할 필요가 없습니다. 팔레트는 모든 동작을 키보드만으로 발견하고 실행할 수 있도록 설계되어 있습니다.
-
----
-
-## 최근 사용 명령
-
-Command Palette는 최근 실행한 명령을 기억하고 목록 상단에 표시합니다.
-
-- **빈 검색 필드:** 최근에 사용한 최대 10개 명령을 별 아이콘과 함께 표시
-- **입력 중:** 최근 일치가 랭킹에서 부스팅되어 동등한 관련성을 가진 비최근 명령보다 위에 나타남
-- **영속성:** 최근 명령은 애플리케이션 재시작 간에 저장됨
-
-이는 자주 사용하는 명령이 시간이 지남에 따라 더 쉽게 액세스되도록 함을 의미합니다 — 종종 Cmd+Shift+P 후 Return만으로 마지막 명령을 반복할 수 있습니다.
+검색어가 바뀌면 선택은 첫 번째 결과로 돌아갑니다. 행을 클릭해서 실행할 수도 있습니다.
 
 ---
 
 ## 퀵 런처로 사용
 
-Command Palette는 내장 명령 실행을 넘어 다양한 리소스의 퀵 런처 역할도 합니다.
-
-### 파일 또는 폴더 열기
-
-`@` 뒤에 경로 세그먼트를 입력하여 파일과 폴더를 검색합니다.
-
-| 입력 | 동작 |
-|-------|----------|
-| `@downloads` | ~/Downloads로 이동 |
-| `@project/src` | "project/src"가 포함된 북마크 경로로 이동 |
-| `@readme` | "readme"와 일치하는 모든 북마크 위치로 이동 |
-
-### 북마크로 이동
-
-`@`를 입력하여 모든 저장된 북마크를 나열합니다. 필터링을 위해 입력을 시작합니다.
-
-```
-@proj     →  표시: /Users/me/Projects (북마크됨)
-@nas      →  표시: smb://nas.local/share (북마크된 원격)
-```
-
 ### 테마 전환
 
-`theme`을 입력하여 모든 테마 전환 명령을 봅니다. 하나를 선택하면 라이브 프리뷰로 즉시 전환됩니다 — 화살표 키로 각 옵션을 강조 표시할 때마다 테마가 변경되며, Esc를 누르면 되돌아갑니다.
+`테마`를 입력하면 내장 테마마다 **테마: …** 명령이 나타납니다(예: 테마: Nord, 테마: Dracula). 하나를 선택하면 그 테마로 전환됩니다.
 
 ### 도구 열기
 
-도구 이름을 입력하여 실행합니다.
+도구 이름의 일부를 입력하여 실행합니다.
 
 | 입력 | 열리는 항목 |
 |-------|-------|
-| `hex` | Hex Editor(선택된 파일에 대해) |
-| `log` | Log Viewer |
-| `exif` | EXIF Editor |
-| `checksum` | Checksum Calculator |
-| `git` | Git Panel |
-| `terminal` | Inline Terminal |
-
-### 매크로 실행
-
-`#` 뒤에 매크로 이름을 입력하여 저장된 매크로를 실행합니다.
-
-```
-#cleanup   →  "cleanup" 매크로 실행
-#organize  →  "organize files" 매크로 실행
-```
-
----
-
-## AI 자연어 명령
-
-AI 엔진이 활성화되면 Command Palette는 자연어 입력을 지원합니다. 정확한 명령 이름을 알 필요 없이 원하는 작업을 설명할 수 있습니다.
-
-| 자연어 입력 | 해석된 명령 |
-|-----------------------|-------------------|
-| "show me hidden files" | Toggle Hidden Files |
-| "compare these two folders" | Compare Directories |
-| "make a zip of selected files" | Compress Selected Files |
-| "find large files over 1GB" | Advanced Search(크기 > 1GB로 미리 구성됨) |
-| "rename photos with dates" | Multi-Rename(EXIF Date 모드) |
-| "connect to my server" | SSH: Connect |
-| "sort by newest first" | Sort by Date(내림차순) |
-
-자연어 처리는 CoreML을 사용하여 로컬에서 실행됩니다. AI 해석이 활성화되면 작은 표시기가 나타납니다. AI 해석이 잘못된 경우에도 전통적인 명령 목록을 스크롤할 수 있습니다.
+| `hex` 또는 `헥스` | 헥스 편집기 |
+| `로그` | 로그 뷰어 (파일 추적) |
+| `exif` | EXIF / 메타데이터 편집기 |
+| `체크섬` | 체크섬 검증 |
+| `git` | Git 패널, Git 기록 *(Direct)* |
+| `터미널` | 터미널 패널 전환, 퀵 터미널 전환 *(Direct)* |
 
 ---
 
@@ -422,33 +336,24 @@ AI 엔진이 활성화되면 Command Palette는 자연어 입력을 지원합니
 
 | 단축키 | 동작 |
 |----------|--------|
-| **Cmd+Shift+P** | Command Palette 열기/닫기 |
+| **Cmd+Shift+P** | Command Palette 열기 |
 | **Return** | 선택한 명령 실행 |
 | **Esc** | Command Palette 닫기 |
 | **Up/Down** | 명령 목록 탐색 |
-| **Tab** | 자동 완성 |
-| **Cmd+Backspace** | 검색 지우기 |
-| **Page Up/Down** | 페이지 단위 스크롤 |
 
 ---
 
 ## 팁 & 트릭
 
 ### 키보드 단축키 발견
-Command Palette는 키보드 단축키를 발견하기에 훌륭한 방법입니다. 어떤 명령이든 검색하면 오른쪽에 할당된 단축키가 표시됩니다. 이는 Settings > Keyboard Shortcuts를 탐색하는 것보다 빠릅니다.
-
-### 마지막 명령 반복
-**Cmd+Shift+P**를 누른 후 즉시 **Return**을 누르면 가장 최근에 실행한 명령이 반복됩니다.
-
-### 테마 프리뷰
-테마 명령을 탐색할 때 화살표 키로 강조 표시한 테마가 애플리케이션에서 라이브 프리뷰됩니다. Return을 눌러 확정하거나 Esc를 눌러 이전 테마로 되돌립니다.
+명령을 검색하면 오른쪽에 단축키 배지가 표시됩니다. 단축키를 바꾸려면 **설정 > 단축키 안내**를 사용하세요.
 
 ### 다른 도구와 체이닝
-많은 팔레트 명령은 자체 키보드 워크플로가 있는 대화상자나 도구를 엽니다. 예: Cmd+Shift+P > "multi rename" > Return은 Multi-Rename을 열고, 거기서 키보드만으로 계속 작업할 수 있습니다.
+많은 팔레트 명령은 자체 키보드 워크플로가 있는 대화상자나 도구를 엽니다. 예: Cmd+Shift+P > "다중 이름" > Return은 다중 이름 변경을 열고, 거기서 키보드만으로 계속 작업할 수 있습니다.
 
-### 어떤 컨텍스트에서나 Command Palette
-Command Palette는 Unifyl의 모든 컨텍스트 — 메인 창, 뷰어 창, 설정, 또는 아카이브 내부 — 에서 작동합니다. 일부 명령은 컨텍스트에 따라 비활성화될 수 있습니다(예: "Compare Files"는 파일이 선택되어야 함).
+### Pro 명령
+Unifyl Pro가 필요한 명령도 **PRO** 표시와 함께 목록에 남아 있어 어떤 기능이 있는지 볼 수 있습니다. Pro 없이 실행하면 대신 업그레이드 시트가 열립니다.
 
 ---
 
-*참고: 단축키 커스터마이즈는 [Settings > Keyboard Shortcuts](Settings-ko#keyboard-shortcuts), 테마 전환은 [테마 및 커스터마이즈](Themes-and-Customization-ko), 리네임 도구는 [Multi-Rename](Multi-Rename-ko).*
+*참고: 단축키 커스터마이즈는 [설정 > 단축키 안내](Settings-ko#keyboard-shortcuts), 테마 전환은 [테마 및 커스터마이즈](Themes-and-Customization-ko), 리네임 도구는 [Multi-Rename](Multi-Rename-ko).*

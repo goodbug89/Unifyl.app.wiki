@@ -1,6 +1,6 @@
 # Total Commander Habits
 
-Unifyl 1.8.0 added the things a long-time Total Commander user reaches for without thinking. Each one was checked against the behaviour a TC veteran would notice being wrong. Every command below is in the [Command Palette](Command-Palette) and can be remapped in **Settings ▸ Keyboard Shortcuts**; the shortcuts shown are the defaults. The full shortcut list is on [Keyboard Shortcuts](Keyboard-Shortcuts).
+Unifyl 1.8.0 added the things a long-time Total Commander user reaches for without thinking. Each one was checked against the behaviour a TC veteran would notice being wrong. Most commands below are also in the [Command Palette](Command-Palette), and every shortcut shown can be remapped in **Settings ▸ Keyboard Shortcuts**; the shortcuts shown are the defaults. The full shortcut list is on [Keyboard Shortcuts](Keyboard-Shortcuts).
 
 ---
 
@@ -14,7 +14,7 @@ Unifyl 1.8.0 added the things a long-time Total Commander user reaches for witho
 | Volumes for Left / Right Panel | `Opt+F1` / `Opt+F2` | TC's change-drive keys: the mounted volumes under that panel's cursor row, boot disk first, free space underneath. |
 | Open Cursor Folder in Opposite Panel | `Ctrl+Opt+→` | TC's Ctrl+→. macOS keeps `Ctrl+→` for Mission Control, hence the extra Option. `..` means the parent; a file shows its folder. |
 | Parent / open cursor item | `Ctrl+Page Up` / `Ctrl+Page Down` | TC's Ctrl+PageUp and Ctrl+PageDown, as remappable aliases. |
-| Reopen Closed Tab | `Shift+Cmd+T` | Per panel, including tabs closed by **Close Others** and **Close to the Right**. |
+| Reopen Closed Tab | `Shift+Cmd+T` | Per panel, including tabs closed by **Close Other Tabs** and **Close Tabs to the Right**. |
 | Sibling folders | — | Each chevron between path-bar crumbs lists the folders beside the next one. |
 
 **Pinned tabs open folders in a new tab** (Settings ▸ General ▸ Layout, off by default) is TC's locked tab: the pinned folder stays put and what you enter opens beside it.
@@ -54,7 +54,7 @@ The **Compress** dialog has **Move to archive (originals go to the Trash after p
 
 The status bar counts the TC way: marked files of files, marked folders of folders, and marked size of total size, instead of a bare "4 selected".
 
-The function-key bar shows its second layer: hold Shift, Option or Control and the keys relabel to what that chord does (Shift+F5 Duplicate, Opt+F1 Volumes, Ctrl+F5 Copy As…).
+The function-key bar shows its second layer: hold Shift, Option or Control and the keys relabel to what that chord does (Shift+F5 Duplicate, Opt+F1 Volumes, Ctrl+F5 Copy As).
 
 **Typing in the file list filters it** (Settings ▸ General ▸ Layout, off by default) turns type-ahead into TC-style quick search: the first key opens the filter field with that character.
 
@@ -73,7 +73,7 @@ The function-key bar shows its second layer: hold Shift, Option or Control and t
 | Command | Shortcut | What it does |
 |---|---|---|
 | Select for Compare, then Compare with "file" | `Ctrl+Opt+C` | A two-step diff between any two files, across folders, tabs or panels. |
-| Compare Directories (Mark Different by Content) | — | Same-named files compared byte for byte; differing pairs marked on both sides. Pro. |
+| Compare Directories (Mark Different by Content) | — | Same-named files compared byte for byte; differing pairs, and files found on one side only, marked on both sides. Pro. |
 
 Advanced Search adds **Marked items only**, TC's "search in selected directories only", and **Inside archives**, which matches entries of ZIP, 7z, RAR and tar archives. A hit opens the archive with the cursor on the entry.
 

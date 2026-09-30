@@ -10,16 +10,16 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 2. [14-Day Free Trial](#14-day-free-trial)
 3. [Purchasing Pro](#purchasing-pro)
 4. [Buying Pro in the Mac App Store](#buying-pro-in-the-mac-app-store)
-4. [License Activation](#license-activation)
+5. [License Activation](#license-activation)
    - [Entering Your License Key](#entering-your-license-key)
    - [LemonSqueezy API Integration](#lemonsqueezy-api-integration)
    - [Keychain Storage](#keychain-storage)
-5. [Activation Limit](#activation-limit)
-6. [Deactivation](#deactivation)
-7. [Offline Grace Period](#offline-grace-period)
-8. [Pro Title Bar Indicator](#pro-title-bar-indicator)
-9. [Feature Gate System](#feature-gate-system)
-10. [Troubleshooting](#troubleshooting)
+6. [Activation Limit](#activation-limit)
+7. [Deactivation](#deactivation)
+8. [Offline Grace Period](#offline-grace-period)
+9. [Pro Status Indicators](#pro-status-indicators)
+10. [Feature Gate System](#feature-gate-system)
+11. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -29,56 +29,60 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 
 | Feature | Free | Pro |
 |---------|:----:|:---:|
-| Single/dual pane layout | Yes | Yes |
+| Dual-pane layout | Yes | Yes |
 | Basic search and filter | Yes | Yes |
-| FTP/SFTP (basic) | Yes | Yes |
+| FTP, FTPS and SFTP (password or SSH key) | Yes | Yes |
 | ZIP read (browse archives) | Yes | Yes |
+| Creating archives (Compress…) | Yes | Yes |
 | Bookmarks | Yes | Yes |
 | Command Palette | Yes | Yes |
-| Inline Terminal | Yes | Yes |
+| Inline Terminal ¹ | Yes | Yes |
 | File History | Yes | Yes |
 | Checksum verification | Yes | Yes |
 | File permissions editor | Yes | Yes |
-| Git status badges | Yes | Yes |
+| Git status badges ¹ | Yes | Yes |
+
+¹ Direct-download build only; the Mac App Store edition does not include these.
 
 ### Advanced Tools (Pro Only)
 
 | Feature | Free | Pro |
 |---------|:----:|:---:|
-| All remote protocols (FTPS, WebDAV, SMB, AFP, NFS) | - | Yes |
-| All cloud providers (Google Drive, Dropbox, OneDrive, S3, B2, GCS, Azure) | - | Yes |
+| WebDAV and SMB connections | - | Yes |
+| All cloud providers (Direct: Google Drive, Dropbox, OneDrive, S3, B2, GCS, Azure Blob · App Store: S3, B2, GCS, Azure Blob) | - | Yes |
 | Multi Rename | - | Yes |
 | Directory Diff | - | Yes |
 | Folder Sync | - | Yes |
-| Archive write (create ZIP, 7z, TAR) | - | Yes |
+| Archive write (copy, move, delete, rename inside an existing archive) | - | Yes |
 | Clipboard history | - | Yes |
 | Smart Folder (file cart) | - | Yes |
-| Automation engine | - | Yes |
+| Automation engine ¹ | - | Yes |
 | App Uninstaller | - | Yes |
 | Folder report | - | Yes |
-| Media Converter & Audio Converter | - | Yes |
-| EXIF Batch Editor | - | Yes |
+| Media Converter & Audio Converter ¹ | - | Yes |
+| EXIF / Metadata Editor | - | Yes |
 | PDF Tools (merge/split) | - | Yes |
-| Docker Explorer | - | Yes |
-| Process File Map | - | Yes |
-| Port / Socket Viewer | - | Yes |
+| Docker Explorer ¹ | - | Yes |
+| Process File Map ¹ | - | Yes |
+| Port / Socket Viewer ¹ | - | Yes |
 | Content search (file contents) | - | Yes |
 | Folder Heatmap | - | Yes |
 | Large File Finder | - | Yes |
+| Reclaim Space | - | Yes |
 | File X-Ray | - | Yes |
 | File Monitor | - | Yes |
 | File Split/Merge | - | Yes |
 | Batch extension change | - | Yes |
 | Text tools | - | Yes |
 | Diff Heatmap | - | Yes |
-| SSH Tunnel Manager | - | Yes |
-| Git Panel (full) | - | Yes |
+| SSH Tunnel Manager ¹ | - | Yes |
+| Git Panel (full) ¹ | - | Yes |
 | Log Viewer | - | Yes |
 | Macro Recorder | - | Yes |
 | Workspace layouts | - | Yes |
 | Hex Editor | - | Yes |
 | 3-Way Merge | - | Yes |
-| Scheduled tasks | - | Yes |
+| Scheduled tasks ¹ | - | Yes |
 | Incremental backup | - | Yes |
 | Regex rename | - | Yes |
 | Subtitle preview | - | Yes |
@@ -90,12 +94,12 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 | Semantic Search | - | Yes |
 | AI Auto-Classify | - | Yes |
 | AI Rename | - | Yes |
-| Duplicate Intelligence (AI) | - | Yes |
+| Duplicate Detector | - | Yes |
 | Smart Tagging (NLP) | - | Yes |
 | Natural Language Commands | - | Yes |
 | File Summarization | - | Yes |
 | Enhanced Duplicates | - | Yes |
-| Organization Recommendations | - | Yes |
+| Organization Suggestions | - | Yes |
 
 ---
 
@@ -103,17 +107,17 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 
 New users receive a **14-day free trial** of all Pro features:
 
-- The trial begins when Unifyl is first launched
+- The trial begins automatically when Unifyl is first launched — there is nothing to start
 - During the trial, all Pro features are fully functional
 - No credit card or registration required
-- An upgrade nudge banner appears as the trial nears expiration
-- After the trial expires, Pro features show a feature-locked overlay
+- The bottom banner shows the days remaining ("PRO Trial: N day(s) remaining") with a **Buy Now** link, and the upgrade sheet shows "Free trial active · N days remaining"
+- After the trial ends, using a Pro feature opens the upgrade sheet instead of the feature
 
-**Trial storage:** The trial start timestamp is stored in the **macOS Keychain** (not UserDefaults), making it tamper-resistant. Users cannot reset the trial by deleting preferences.
+**Trial storage:** The first-launch timestamp is stored in the **macOS Keychain** (with a copy in UserDefaults that is only used as a fallback), so deleting preferences does not reset the trial.
 
-**Expired ratchet:** Once the trial expires, a permanent `trialExpired` flag is written to the Keychain. Even if the system clock is set backwards, the expired flag prevents re-activation of the trial. This ratchet mechanism ensures the 14-day trial cannot be extended through clock manipulation.
+**Expired ratchet:** Once the trial expires, a permanent expired flag is written to the Keychain. Even if the system clock is set backwards, the flag prevents the trial from reactivating. (A single launch with an implausible clock — more than about a year past first launch — is treated as a broken clock rather than an expired trial.)
 
-The `UpgradeSheet` and `UpgradeNudgeBanner` views handle trial-related UI prompts.
+The `UpgradeSheet` and `UpgradeNudgeBanner` views show the trial state.
 
 ---
 
@@ -121,11 +125,11 @@ The `UpgradeSheet` and `UpgradeNudgeBanner` views handle trial-related UI prompt
 
 Unifyl Pro is available as a **one-time purchase for $24.99** (no subscription):
 
-1. Click the upgrade prompt or navigate to the purchase option
-2. The `CheckoutWebView` opens the LemonSqueezy checkout page in an embedded WebView
+1. Choose **Unifyl ▸ Unifyl Pro…**, or click any upgrade prompt
+2. Click **Buy Pro — $24.99 once**. The `CheckoutWebView` opens the LemonSqueezy checkout page in an in-app sheet
 3. Complete the payment through LemonSqueezy's secure payment processor
 4. Receive a license key via email
-5. Enter the key in Unifyl to activate
+5. Enter the key in Unifyl to activate (the Enter License Key sheet opens by itself when the checkout reaches its order confirmation)
 
 Payment is processed by [LemonSqueezy](https://lemonsqueezy.com), a merchant of record that handles:
 - Credit card processing
@@ -143,7 +147,7 @@ license key.
 
 | | Direct download | Mac App Store |
 |---|---|---|
-| Price | $24.99 one-time | $24.99 one-time (Apple's localized price) |
+| Price | $24.99 one-time | One-time; the App Store shows Apple's price for your region |
 | Mechanism | LemonSqueezy checkout, license key by email | Non-consumable in-app purchase |
 | Activation | Enter the key once | Nothing to enter — ownership is your Apple Account |
 | Family Sharing | No | Yes |
@@ -160,15 +164,17 @@ restored, no purchase found on this Apple Account, or an App Store sync
 failure with the real reason. An Ask to Buy purchase awaiting a family
 organizer's approval says so and activates on its own once approved.
 
-If you own a LemonSqueezy license *and* make an App Store purchase, whichever
-resolves to Pro wins; the two never conflict. A license bought before 1.4.0
-keeps working untouched — it restores from the Keychain on first launch of a
-newer build with no action from you.
+A license bought before 1.4.0 keeps working untouched — it restores from the
+Keychain on launch of a newer build with no action from you.
 
 > **The two editions are separate apps.** The App Store build is sandboxed and
-> omits what the sandbox forbids — the Git panel, Docker, ffmpeg-based media
-> conversion, and Sparkle auto-update. Its paywall does not advertise them.
-> Buying Pro in one channel does not unlock the other channel's app.
+> omits what the sandbox forbids — the Git panel and Git status badges, Docker,
+> the terminal, SSH tunnels, media conversion, Process Map, Port Viewer, the
+> automation engine and scheduled tasks, the Google Drive / Dropbox / OneDrive
+> connections, plugins, and Sparkle auto-update. Its paywall does not advertise
+> them. The App Store build has no license-key field and the direct build has no
+> in-app purchase, so buying Pro in one channel does not unlock the other
+> channel's app.
 
 ---
 
@@ -176,12 +182,14 @@ newer build with no action from you.
 
 ### Entering Your License Key
 
-1. Go to **Settings** or click the upgrade prompt
-2. The `LicenseActivationSheet` appears with a text field
+1. Choose **Unifyl ▸ Unifyl Pro…** (or click an upgrade prompt) and click **Have a license key?**
+2. The `LicenseActivationSheet` ("Enter License Key") appears with a text field
 3. Paste or type your license key
-4. Click **Activate**
+4. Click **Activate** (or press Return)
 5. Unifyl contacts the LemonSqueezy API to validate and activate the key
 6. On success, Pro features are immediately unlocked
+
+This applies to the direct-download build; the App Store edition uses the in-app purchase instead.
 
 ### LemonSqueezy API Integration
 
@@ -190,7 +198,7 @@ The `LemonSqueezyClient` handles all license API communication:
 **Activation** (`activate`):
 1. Sends the license key and instance name (your Mac's name from `Host.current().localizedName`) to the LemonSqueezy activation endpoint
 2. The API validates the key and creates an activation instance
-3. Returns the tier (Pro), instance ID, and activation status
+3. Returns the tier (Pro) and the instance ID
 4. The instance ID is stored for future validation
 
 **Validation** (`validate`):
@@ -213,6 +221,7 @@ License data is securely stored in the macOS Keychain using the `KeychainService
 | `unifyl.license.tier` | The activated tier ("pro") |
 | `unifyl.license.lastValidated` | Timestamp of last successful validation |
 | `unifyl.license.instanceId` | The LemonSqueezy activation instance ID |
+| `unifyl.license.maxObservedDate` | Latest clock time seen, used to detect the system clock being set backwards |
 
 Using the Keychain ensures:
 - License data survives app reinstalls (as long as the Keychain entry persists)
@@ -227,7 +236,7 @@ Each license key supports activation on up to **3 devices**:
 
 - Each Mac counts as one activation (identified by a unique instance ID)
 - When you reach the limit, additional activations are rejected with the error: "Already in use on 3 devices. Please deactivate an existing device first."
-- Deactivating a device frees up one activation slot
+- Releasing an activation frees up one slot (see [Deactivation](#deactivation))
 
 The `LemonSqueezyError.activationLimitReached` case handles this scenario with a clear error message.
 
@@ -235,19 +244,9 @@ The `LemonSqueezyError.activationLimitReached` case handles this scenario with a
 
 ## Deactivation
 
-To deactivate Unifyl Pro on a specific device:
+Unifyl 1.8.0 has **no in-app Deactivate button** — there is no License tab in Settings. To move Pro to a new Mac when all 3 activations are in use, contact support with your order ID (from your receipt email) and ask for the old activation to be released.
 
-1. Go to Settings > License
-2. Click **Deactivate**
-3. The `LicenseManager` calls `LemonSqueezyClient.deactivate` with the stored key and instance ID
-4. The API releases the activation slot
-5. Local license data is cleared from the Keychain
-6. The app reverts to the Free tier
-
-This is useful when:
-- Moving to a new Mac
-- Reaching the activation limit
-- Selling or giving away a Mac
+When Unifyl itself drops a license — the server rejects the key as invalid, or the offline grace period runs out — it clears the local license data from the Keychain and the app returns to the Free tier.
 
 ---
 
@@ -268,17 +267,16 @@ The `LicenseManager.applyGracePeriodFallback()` method handles the grace period 
 2. If within 30 days of the last successful validation, maintains the Pro tier
 3. If beyond 30 days, revokes the Pro tier locally
 
+The 30-day window is measured against a clock that never runs backwards (`maxObservedDate`), so setting the system clock back does not extend it.
+
 This ensures you can use Unifyl Pro during flights, in areas with poor connectivity, or when the LemonSqueezy server is temporarily down.
 
 ---
 
-## Pro Title Bar Indicator
+## Pro Status Indicators
 
-When Unifyl Pro is activated, the app title changes to include "Unifyl Pro" to confirm your active license status. This is visible in:
-
-- The main window title bar
-- The About dialog
-- The Settings window
+- **Without Pro**, the toolbar shows a small **FREE** chip next to the Unifyl name, and menu items for Pro features carry an orange **PRO** tag. Both disappear once Pro is active.
+- **With Pro active**, the About window is titled "Unifyl Pro", and **Unifyl ▸ Unifyl Pro…** shows "Unifyl Pro is active" instead of the purchase options.
 
 ---
 
@@ -294,7 +292,7 @@ AppTier
 └── .pro    (Pro - $24.99)
 ```
 
-The `AppTier.current` static property resolves to the runtime tier from `LicenseManager.shared.currentTier`.
+The `AppTier.current` static property resolves to the runtime tier from `LicenseManager.shared.currentTier`, which is Pro if either the LemonSqueezy license or the App Store purchase says so.
 
 ### `Feature` Enum
 
@@ -302,45 +300,40 @@ Every feature in Unifyl is declared in the `Feature` enum with its required tier
 
 **Free features** (11): `dualPane`, `basicSearch`, `ftpSftp`, `zipRead`, `bookmarks`, `commandPalette`, `inlineTerminal`, `fileHistory`, `checksum`, `filePermissions`, `gitStatus`
 
-**Pro features** (40+): Everything else, including all advanced tools and AI features.
+**Pro features** (53): Everything else, including all advanced tools and AI features.
 
-The `FeatureGateManager` checks `Feature.requiredTier` against `AppTier.current`:
-- If the user's tier meets or exceeds the required tier, the feature is accessible
-- Otherwise, a `FeatureLockedOverlay` is displayed over the feature's view, with an upgrade prompt
+`FeatureGateManager.isUnlocked(_:)` compares `Feature.requiredTier` with the active tier (the license tier, raised to Pro while the trial is running):
+- If the active tier meets the required tier, the feature is accessible
+- Otherwise `requestUpgrade(for:)` opens the upgrade sheet, headlined with the feature's name ("Multi-Rename is part of Unifyl Pro")
+- In the App Store edition, a feature that edition cannot run shows an explanation ("… is not available in the Mac App Store variant") instead of a purchase prompt
 
 ### Gated Entry Points
 
-Feature gates are enforced at **all** entry points into Pro features:
+Feature gates are enforced at every entry point into Pro features:
 
 | Entry Point | Coverage |
 |-------------|----------|
-| **Menu bar** | All 9 menus gate Pro items before executing actions |
-| **Command Palette** | 47+ Pro commands show upgrade prompt instead of executing |
-| **Right-click context menu** | 9 Pro actions (Multi Rename, Smart Folder, Compress, etc.) are gated |
-| **Keyboard shortcuts** | Ctrl+S (Smart Folder), Ctrl+H (Hex Editor), Ctrl+P (Process Map) check tier |
-| **Developer menu** | Git Panel, Git History, Log Viewer require Pro |
-
-This ensures there is no ungated path to any Pro feature, regardless of how the user attempts to access it.
+| **Menu bar** | Pro items are tagged PRO and check the tier before running |
+| **Command Palette** | Pro commands show the upgrade sheet instead of executing |
+| **Right-click context menu** | Pro actions (for example Add to Smart Folder) check the tier |
+| **Keyboard shortcuts** | e.g. Ctrl+S (Add to Smart Folder Cart) and Ctrl+H (Clipboard History) check the tier |
+| **Connect to Server** | Choosing a Pro protocol shows the upgrade sheet before you fill in the form; connecting checks again |
+| **Archives** | Editing inside an existing archive — including dropping files onto an archive — checks the tier at a single choke point |
 
 ---
 
 ## Troubleshooting
 
-### "Invalid license key"
+### "Invalid license key."
 
 - Double-check the key for typos (copy-paste from the email to avoid errors)
-- Ensure there are no leading or trailing spaces
-- The key should be in the format provided by LemonSqueezy (typically a UUID-like string)
+- Leading and trailing spaces are trimmed automatically
 - If you purchased but did not receive a key, check your spam folder or contact support via the LemonSqueezy order page
 
 ### "Already in use on 3 devices"
 
 - You have reached the activation limit of 3 devices
-- Deactivate Unifyl on a device you no longer use:
-  1. Open Unifyl on that device
-  2. Go to Settings > License
-  3. Click Deactivate
-- If you no longer have access to the old device, contact support with your order ID to request a manual deactivation
+- There is no in-app Deactivate button, so contact support with your order ID to have an activation you no longer use released
 
 ### Offline validation fails
 
@@ -351,20 +344,18 @@ This ensures there is no ungated path to any Pro feature, regardless of how the 
 
 ### Pro features locked after update
 
-- App updates may occasionally require re-validation
 - Launch the app while connected to the internet to trigger automatic validation
-- If the issue persists, try deactivating and reactivating with the same key
+- If the issue persists, enter the same key again via **Unifyl ▸ Unifyl Pro… ▸ Have a license key?**
 - Check that your Keychain has not been reset (e.g., after a macOS reinstall)
 
 ### License data lost after macOS reinstall
 
 - If the Keychain was not migrated, the license data may be lost
-- Simply re-enter your license key in Settings > License
-- This uses one of your 3 activation slots (deactivate the old instance if needed)
-- Your license key itself is not stored on the device -- it is always available in your purchase confirmation email
+- Simply re-enter your license key via **Unifyl ▸ Unifyl Pro… ▸ Have a license key?**
+- This uses one of your 3 activation slots (contact support to release the old one if needed)
+- Your license key itself is always available in your purchase confirmation email
 
 ### Refund policy
 
 - Refund requests are handled through LemonSqueezy's refund policy
 - Contact support via the order confirmation page or receipt email
-- Refunds are typically processed within 5-10 business days

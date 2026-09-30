@@ -44,7 +44,7 @@ brew install goodbug89/unifyl/unifyl
 
 (Recent Homebrew versions ask you to trust the tap once first:
 `brew trust goodbug89/unifyl`. The Homebrew install is the direct-distribution
-build and updates itself via Sparkle.)
+build and updates through **Unifyl > Check for Updates…** (Sparkle).)
 
 ---
 
@@ -52,9 +52,9 @@ build and updates itself via Sparkle.)
 
 When you launch Unifyl for the first time:
 
-1. **Both panels open to your Home directory.** The left panel and right panel each display the contents of `~/` (your user home folder).
+1. **Both panels open to your Home directory.** The left panel and right panel each display the contents of `~/` (your user home folder). The Mac App Store edition starts both panels in your Downloads folder until you give it access to other folders.
 2. **The left panel is active by default.** You will see a highlighted cursor on the first item in the left panel.
-3. **The function key bar** appears at the bottom of the window, showing the classic F1--F8 commands: Help, Refresh, View, Edit, Copy, Move, New Folder, Delete.
+3. **The function key bar** appears at the bottom of the window, showing the classic F1--F8 commands: Help, Rename, View, Edit, Copy, Move, New Dir, Delete.
 4. **The workspace is saved automatically.** When you quit and relaunch, Unifyl restores your exact panel layout -- directories, tabs, sort orders, and active panel.
 
 > **Tip:** If you are coming from Finder, the biggest adjustment is that Unifyl uses a **cursor** (highlighted row) that is separate from **selection** (checked/marked items). This dual concept is what makes power operations possible.
@@ -82,7 +82,7 @@ The Unifyl window is divided into several key regions:
 |  5 items, 2 selected (1.2 MB) |  4 items                         |
 +-------------------------------+----------------------------------+
 |  F1 Help | F2 Rename | F3 View | F4 Edit | F5 Copy | F6 Move   |
-|  F7 MkDir | F8 Delete                                            |
+|  F7 New Dir | F8 Delete                                          |
 +------------------------------------------------------------------+
 ```
 
@@ -109,7 +109,7 @@ The defining feature of Unifyl is its **dual-pane layout**: two independent file
 - **Directory comparison**: See two directories simultaneously to compare contents.
 - **Independent navigation**: Each panel has its own tab system, navigation history, sort order, and filter.
 
-The split ratio between panels is adjustable by dragging the divider. Your preferred ratio is saved automatically.
+The split ratio between panels is adjustable by dragging the divider.
 
 ### Active vs. Inactive Panel
 
@@ -136,7 +136,7 @@ This is the most important concept to understand in Unifyl:
 | Concept | What It Is | Visual | How to Move/Set |
 |---------|-----------|--------|-----------------|
 | **Cursor** | A single highlighted row indicating your current position | Highlighted background row | Arrow keys (`Up`/`Down`), click a row |
-| **Selection** | One or more items explicitly marked for batch operations | Checkmark or colored highlight | `Insert`, `Space`, `Shift+Up/Down`, `Cmd+A` |
+| **Selection** | One or more items explicitly marked for batch operations | Colored highlight | `Insert`, `Space`, `Shift+Up/Down`, `Cmd+A` |
 
 **Key behavior -- `selectedOrCursorItems`:**
 
@@ -153,14 +153,14 @@ The function key bar at the bottom of the window provides quick access to the mo
 
 | Key | Action | Description |
 |-----|--------|-------------|
-| `F1` | Help | Open context-sensitive help |
-| `F2` | Inline Rename | Edit cursor filename in place. Refresh moved to `⌘R` in 1.1.0. |
-| `F3` | Viewer Window | Open in independent viewer window (survives app switching). For Quick Look use `Space`. |
-| `F4` | Edit | Open the cursor item in the default editor |
+| `F1` | Help | Open the Unifyl Help window |
+| `F2` | Rename | Edit cursor filename in place. Refresh moved to `⌘R` in 1.1.0. |
+| `F3` | View | Open the file in an independent viewer window (survives app switching). PDF and Office documents, and a selection of several files, open in Quick Look instead. |
+| `F4` | Edit | Open the cursor file in TextEdit |
 | `F5` | Copy | Copy selected/cursor items to the opposite panel |
 | `F6` | Move | Move selected/cursor items to the opposite panel |
-| `F7` | New Folder | Create a new folder in the active panel's directory |
-| `F8` | Delete | Move selected/cursor items to the Trash |
+| `F7` | New Dir | Create a new folder in the active panel's directory |
+| `F8` | Delete | Move selected/cursor items to the Trash (Shift+F8 deletes permanently, after its own confirmation) |
 
 > **Tip:** If your keyboard has a Touch Bar or requires holding `Fn` to use function keys, you can change this in **System Settings** > **Keyboard** > **Keyboard Shortcuts** > **Function Keys**, or use the equivalent `Cmd` shortcuts in Unifyl (e.g., `Cmd+D` for Copy to Opposite Panel).
 
@@ -195,14 +195,14 @@ The function key bar at the bottom of the window provides quick access to the mo
 **Select a single file for a batch operation:**
 - Move the cursor to the file.
 - Press `Insert` to toggle selection and automatically advance the cursor to the next item.
-- Or press `Space` to toggle selection without advancing.
+- `Space` also toggles selection and advances the cursor; on a file it additionally opens Quick Look, and on a folder it calculates the folder's size.
 
 **Select multiple contiguous files:**
-- Hold `Shift` and press `Up` or `Down` to extend the selection.
+- Hold `Shift` and press `Up` or `Down`: each row the cursor passes over is toggled.
 
 **Select all files:**
 - Press `Cmd+A` to select all items in the current directory.
-- Press `Cmd+A` again to deselect all.
+- Press `Ctrl+Cmd+A` (Deselect All) to clear the selection.
 
 **Invert selection:**
 - Press `Cmd+Shift+A` to invert the current selection (selected become unselected and vice versa).
@@ -216,7 +216,7 @@ This is the quintessential dual-pane operation:
 3. Switch back to the left panel (press `Tab` if needed).
 4. Select the files you want to copy (use `Insert`, `Space`, or `Cmd+A`).
 5. Press `F5` (or `Cmd+D`).
-6. A confirmation dialog appears showing the source files and destination.
+6. A confirmation dialog appears showing the source files and destination (turn it off with **Settings > General > Confirm before copying**).
 7. Press `Return` or click **Copy** to confirm.
 
 The files are copied to the right panel's current directory. A progress indicator appears for large operations, with pause/resume controls.
@@ -231,11 +231,11 @@ The files are copied to the right panel's current directory. A progress indicato
 ### Renaming a File
 
 1. Move the cursor to the file you want to rename.
-2. Press `Shift+Return` (or select **File** > **Rename** from the menu).
+2. Press `Shift+Return` or `F2` (or select **File** > **Rename (F2)** from the menu).
 3. The filename becomes editable inline.
 4. Type the new name and press `Return` to confirm, or `Escape` to cancel.
 
-> **Note:** Unifyl follows the macOS convention where `Return` enters a directory (for folders) or opens a file, while `Shift+Return` activates rename. This differs from Finder where bare `Return` triggers rename.
+> **Note:** Unifyl follows the Total Commander convention where `Return` enters a directory (for folders) or opens a file, while `Shift+Return` (or `F2`) activates rename. This differs from Finder where bare `Return` triggers rename.
 
 ### Deleting Files
 
@@ -244,7 +244,7 @@ The files are copied to the right panel's current directory. A progress indicato
 3. A confirmation dialog appears listing the files to be deleted.
 4. Confirm to move the files to the **macOS Trash** (not permanent deletion).
 
-> **Safety:** Unifyl always moves files to the Trash by default, never permanently deleting them. You can restore trashed files using Finder's Trash or `Cmd+Z` (Undo) in Unifyl.
+> **Safety:** `F8` and `Cmd+Delete` always move files to the Trash; permanent deletion is a separate command (`Shift+F8`) with its own confirmation. You can restore trashed files using Finder's Trash or `Cmd+Z` (Undo File Operation) in Unifyl.
 
 ---
 
@@ -258,7 +258,7 @@ These ten shortcuts will cover 90% of your daily file management:
 | `Return` | Enter directory / open file |
 | `Backspace` | Go up to parent directory |
 | `Insert` | Toggle selection + advance cursor |
-| `Cmd+A` | Select all / deselect all |
+| `Cmd+A` | Select all |
 | `F5` | Copy to opposite panel |
 | `F6` | Move to opposite panel |
 | `F7` | Create new folder |
@@ -275,7 +275,7 @@ Now that you understand the basics, here are the recommended pages to read next:
 
 1. **[Dual-Pane Navigation](Dual-Pane-Navigation)** -- Learn about tabs, bookmarks, workspace saving, preview mode, and thumbnail grid.
 2. **[Keyboard Shortcuts](Keyboard-Shortcuts)** -- The complete reference for all keyboard shortcuts, organized by category.
-3. **[File Operations](File-Operations)** -- Deep dive into copy, move, delete, rename, undo/redo, and the operation queue.
+3. **[File Operations](File-Operations)** -- Deep dive into copy, move, delete, rename, undo, and the operation queue.
 4. **[Selection](Selection)** -- Master the selection model for efficient batch operations.
 5. **[Search and Filter](Search-and-Filter)** -- Learn to find files instantly with real-time filter and multi-criteria Advanced Search.
 6. **[Smart Folders](Smart-Folders)** -- Collect files from multiple directories into a virtual cart for batch operations.

@@ -1,8 +1,8 @@
 # Settings
 
-Unifyl's Settings window provides centralized configuration for all aspects of the application. It is organized into 7 tabs, each covering a distinct area of customization.
+Unifyl's Settings window collects the app's preferences in 7 tabs. This page lists what each tab actually contains, with the label you see in the window and its default.
 
-**Opening Settings:** Press **Cmd+,** or choose the app menu > **Settings...**
+**Opening Settings:** Press **Cmd+,** or choose **Unifyl > Settings...**
 
 ![Keyboard Shortcuts](images/keyboard-shortcuts.png)
 
@@ -13,616 +13,315 @@ Unifyl's Settings window provides centralized configuration for all aspects of t
 - [Overview](#overview)
 - [General](#general)
   - [Language](#language)
-  - [Appearance](#appearance)
-  - [File List Options](#file-list-options)
-  - [Default Sort](#default-sort)
-  - [Hidden Files](#hidden-files)
-  - [Startup Behavior](#startup-behavior)
-  - [Updates](#updates)
-- [Terminal](#terminal)
-  - [Shell Selection](#shell-selection)
-  - [Font and Size](#font-and-size)
-  - [Colors](#colors)
-  - [Behavior](#behavior)
-  - [Variable Insertion](#variable-insertion)
+  - [File List Display](#file-list-display)
+  - [File List Columns](#file-list-columns)
+  - [Layout](#layout)
+  - [Timing](#timing)
+  - [Confirmations](#confirmations)
+  - [Search](#search)
+  - [Fun](#fun)
+  - [Shortcut Cheat Sheet](#shortcut-cheat-sheet)
 - [File Colors](#file-colors)
-  - [Category Colors](#category-colors)
-  - [Custom Color Rules](#custom-color-rules)
-  - [Color Toggle](#color-toggle)
-- [AI](#ai)
-  - [AI Model Provider](#ai-model-provider)
-  - [AI Features Toggle](#ai-features-toggle)
-  - [Privacy Settings](#privacy-settings)
-  - [Performance](#performance)
+- [Icon Themes](#icon-themes)
+  - [Built-in Themes](#built-in-themes)
+  - [External Themes](#external-themes)
+  - [Popular Icon Themes](#popular-icon-themes)
+- [Plugins](#plugins)
 - [Companion](#companion)
-  - [iOS Companion App](#ios-companion-app)
-  - [Pairing](#pairing)
-  - [Sync Settings](#sync-settings)
+- [AI](#ai)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
   - [The Shortcut List](#the-shortcut-list)
-  - [Remapping a Shortcut](#remapping-a-shortcut)
-  - [Recording a New Shortcut](#recording-a-new-shortcut)
+  - [Recording a Shortcut](#recording-a-shortcut)
   - [Conflict Detection](#conflict-detection)
   - [Resetting Shortcuts](#resetting-shortcuts)
   - [Searching Shortcuts](#searching-shortcuts)
   - [Command Categories](#command-categories)
-- [Icon Themes](#icon-themes)
-  - [Selecting an Icon Theme](#selecting-an-icon-theme)
-  - [Built-in Themes](#built-in-themes)
-  - [Preset Downloads](#preset-downloads)
-  - [Custom SVG Themes](#custom-svg-themes)
-  - [Icon Theme Management](#icon-theme-management)
+- [Things That Are Not in Settings](#things-that-are-not-in-settings)
 
 ---
 
 ## Overview
 
-The Settings window uses a tab bar at the top with 7 tabs:
+The Settings window has a tab bar with 7 tabs, in this order:
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│  [General] [Terminal] [File Colors] [AI] [Companion] [Shortcuts] [Icons]  │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                       │
-│                    (tab content area)                                 │
-│                                                                       │
-└─────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [General] [File Colors] [Icon Themes] [Plugins] [Companion] [AI] [Keyboard Shortcuts] │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                             (tab content area)                               │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-All settings changes take effect immediately — there is no "Apply" or "Save" button. Changes are persisted automatically.
-
-**Quick access:** Use the Command Palette (Cmd+Shift+P) and type the setting name to jump directly to the relevant tab and section.
+Changes take effect immediately — there is no "Apply" or "Save" button. The window can be resized.
 
 ---
 
 ## General
 
-The General tab covers application-wide preferences including language, appearance, file list behavior, sorting, and startup options.
+The General tab is a single scrolling form with the sections below.
 
 ### Language
 
 | Setting | Options | Default |
 |---------|---------|---------|
-| **Application language** | English, Korean (한국어), Japanese (日本語), Chinese Simplified (简体中文), Chinese Traditional (繁體中文), German, French, Spanish | System language |
+| **App Language** | System Default, English, 한국어, 日本語, 简体中文, 繁體中文, Français, Deutsch, Español, Português, Italiano, Русский, العربية, ไทย, Tiếng Việt, Türkçe | System Default |
 
-Changing the language updates all menus, labels, dialogs, and messages. A restart is recommended for full effect, though most UI elements update immediately.
+After you change the language, the tab shows "Restart the app to apply the language change." The new language appears after a restart.
 
-### Appearance
-
-| Setting | Options | Default |
-|---------|---------|---------|
-| **Appearance mode** | Light, Dark, Auto (follow system) | Auto |
-| **Theme** | 12 built-in + custom themes | Default |
-| **Window opacity** | 50% - 100% slider | 100% |
-| **Sidebar transparency** | On/Off | Off |
-
-See [Themes and Customization](Themes-and-Customization) for detailed theme information.
-
-### File List Options
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Show file extensions** | Display file extensions in the name column | On |
-| **Show file size** | Display the size column | On |
-| **Show modification date** | Display the date column | On |
-| **Show permissions** | Display Unix permissions column | Off |
-| **Show owner** | Display file owner column | Off |
-| **Show icon** | Display file type icon | On |
-| **Show thumbnail** | Display image thumbnails instead of generic icons | Off |
-| **Thumbnail size** | Small (16px), Medium (24px), Large (32px), Extra Large (48px) | Medium |
-| **Alternate row colors** | Zebra striping on the file list | On |
-| **Grid lines** | Show horizontal/vertical grid lines | Horizontal only |
-| **Date format** | Relative ("2 hours ago"), Short ("03/15"), Medium ("Mar 15, 2024"), Long ("March 15, 2024 2:30 PM") | Medium |
-| **Size format** | Decimal (1000-based: KB, MB, GB) or Binary (1024-based: KiB, MiB, GiB) | Decimal |
-| **Single-click behavior** | Select (default) or Open | Select |
-| **Double-click behavior** | Open (default) or Enter folder/run | Open |
-
-### Default Sort
+### File List Display
 
 | Setting | Options | Default |
 |---------|---------|---------|
-| **Sort by** | Name, Date Modified, Date Created, Size, Extension, Kind | Name |
-| **Sort direction** | Ascending, Descending | Ascending |
-| **Folders first** | Always show folders before files | On |
-| **Natural sort** | Sort numbers naturally (1, 2, 10 vs. 1, 10, 2) | On |
-| **Case sensitivity** | Case-sensitive or case-insensitive name sorting | Case-insensitive |
+| **Size format** | Abbreviated (4.2 MB), Bytes (4,404,019 B), Both (4,404,019 B (4.2 MB)) | Abbreviated |
+| **Date format** | Short, Medium, Long, Relative ("2 hours ago"), ISO 8601 | Medium |
+| **Row font size** | 9–24 pt slider (also changed by Cmd+= / Cmd+-) | 11 pt |
+| **Link column widths across panels** | Both panels share one set of column widths; off gives each panel its own | On |
+| **Show background size gauge** | On/Off | On |
+| **Show git status dots** | On/Off | On |
 
-### Hidden Files
+### File List Columns
 
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Show hidden files** | Display files starting with `.` and system hidden files | Off |
-| **Show system files** | Display macOS system files (.DS_Store, .Spotlight-V100, etc.) | Off |
-| **Custom hidden patterns** | Additional patterns to hide (glob syntax) | `.git`, `node_modules` |
+The Name column is always shown. Smart Folder mode always shows the Path column regardless of its toggle.
 
-The hidden files toggle can also be quickly toggled with **Cmd+Shift+.** from the file list.
+| Column | Default |
+|--------|---------|
+| **Size** | On |
+| **Date Modified** | On |
+| **Kind** | On |
+| **Date Created** | Off |
+| **Extension** | Off |
+| **Permissions (rwxr-xr-x)** | Off |
+| **Tags** | Off |
+| **Path** | Off |
+| **Cloud status** | Off |
+| **Comment** | Off |
 
-### Startup Behavior
-
-| Setting | Options | Default |
-|---------|---------|---------|
-| **On startup** | Open home directory, Open last used directory, Open specific directory, Restore last session (all tabs) | Restore last session |
-| **Default startup path** | Path to open when "Open specific directory" is selected | ~ (Home) |
-| **Pane layout** | Single pane, Dual pane | Dual pane |
-| **Restore window position** | Remember window position and size | On |
-| **Open at login** | Launch Unifyl when macOS starts | Off |
-
-### Updates
+### Layout
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Check for updates** | Automatically check for updates (Sparkle framework) | On |
-| **Update frequency** | Daily, Weekly, Monthly | Weekly |
-| **Include beta versions** | Receive pre-release updates | Off |
+| **Pinned tabs open folders in a new tab** | A pinned tab keeps its folder; entering another folder opens it in a new tab (Total Commander's locked tab) | Off |
+| **Typing in the file list filters it** | Off: typing jumps the cursor to the first matching name. On: the first key opens the filter field with that character | Off |
+| **Show path bar** | On/Off | On |
+| **Show function key bar (F1–F8)** | On/Off | On |
+| **Show operation queue bar** | On/Off | On |
 
----
+### Timing
 
-## Terminal
+| Setting | Range | Default |
+|---------|-------|---------|
+| **Folder hover-to-open delay** | 0.4–2.5 s — how long a drag must pause over a folder before it opens | 1.0 s |
+| **Type-to-search reset** | 0.3–2.0 s — gap between keystrokes before type-ahead starts over | 0.75 s |
+| **Status message duration** | 0.5–6.0 s — how long brief status messages stay visible | 1.5 s |
+| **Double-click action** | Open / enter folder, Open with default app (always), Toggle selection | Open / enter folder |
 
-The Terminal tab configures the inline terminal panel that appears at the bottom of the main window.
+### Confirmations
 
-### Shell Selection
+| Setting | Default |
+|---------|---------|
+| **Confirm before copying** | On |
+| **Confirm before moving** | On |
+| **Confirm before deleting (to Trash)** | On |
+| **Confirm before permanent delete (bypassing Trash)** | On |
+| **Confirm before overwriting on rename-copy** | On |
+| **When a file already exists:** — Ask each time, Overwrite if newer, otherwise skip, Keep both (rename the incoming file), Skip, Always overwrite | Ask each time |
+| **Verify file integrity after copy and move (SHA-256)** | Off |
 
-| Setting | Options | Default |
-|---------|---------|---------|
-| **Shell** | zsh, bash, fish, sh, Custom | zsh (system default) |
-| **Custom shell path** | Path to custom shell binary | — |
-| **Login shell** | Use the shell as a login shell (-l flag) | On |
+The "When a file already exists" policy applies to copy, move, drag-and-drop and Copy As; anything other than "Ask each time" answers every conflict without a prompt. Integrity verification re-reads each copied file on both sides and compares SHA-256 checksums; a mismatch is reported and never deletes the original. It roughly doubles the I/O of a copy.
 
-### Font and Size
-
-| Setting | Options | Default |
-|---------|---------|---------|
-| **Font** | Any installed monospace font | SF Mono |
-| **Font size** | 8pt - 24pt | 12pt |
-| **Line spacing** | 1.0 - 2.0 | 1.2 |
-| **Cursor style** | Block, Underline, Bar | Block |
-| **Cursor blink** | On/Off | On |
-
-### Colors
-
-The terminal supports custom color schemes with 16 ANSI colors:
-
-| Color Index | Name | Default (Dark) | Default (Light) |
-|-------------|------|----------------|-----------------|
-| 0 | Black | `#1E1E1E` | `#000000` |
-| 1 | Red | `#FF6B6B` | `#CC0000` |
-| 2 | Green | `#69DB7C` | `#00730A` |
-| 3 | Yellow | `#FFD43B` | `#856600` |
-| 4 | Blue | `#74C0FC` | `#0055CC` |
-| 5 | Magenta | `#DA77F2` | `#8800AA` |
-| 6 | Cyan | `#66D9E8` | `#007070` |
-| 7 | White | `#E9ECEF` | `#CCCCCC` |
-| 8 | Bright Black | `#495057` | `#666666` |
-| 9 | Bright Red | `#FF8787` | `#FF0000` |
-| 10 | Bright Green | `#8CE99A` | `#00CC00` |
-| 11 | Bright Yellow | `#FFE066` | `#CCCC00` |
-| 12 | Bright Blue | `#91D5FF` | `#0088FF` |
-| 13 | Bright Magenta | `#E599F7` | `#CC00CC` |
-| 14 | Bright Cyan | `#99E9F2` | `#00CCCC` |
-| 15 | Bright White | `#F8F9FA` | `#FFFFFF` |
-
-Additional color settings:
+### Search
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Background** | Terminal background color | Theme-dependent |
-| **Foreground** | Default text color | Theme-dependent |
-| **Selection** | Selected text background | Semi-transparent blue |
-| **Cursor** | Cursor color | Accent color |
+| **Multilingual filename search** | Typing Latin or Hangul in the file filter also matches the corresponding CJK characters ("wen" matches 文書, "neko" matches ねこ/ネコ, "문" matches 文書) | On |
 
-**Presets:** Choose from built-in color presets (Solarized, Monokai, Dracula, Nord, One Dark, Gruvbox) or save your own.
-
-### Behavior
+### Fun
 
 | Setting | Description | Default |
 |---------|-------------|---------|
-| **Scrollback lines** | Number of lines to keep in scroll history | 10,000 |
-| **Bell** | Visual bell (flash), Audio bell, or None | Visual |
-| **Copy on select** | Automatically copy selected text to clipboard | Off |
-| **Paste with Cmd+V** | Allow Cmd+V to paste into terminal | On |
-| **Option as Meta** | Use Option key as Meta/Alt in terminal | Off |
-| **Initial directory** | Current file list directory, Home, or Custom | Current directory |
+| **Playful touches** | Small celebration on large transfers and friendly empty-folder messages. Errors always stay serious | On |
+| **Collect usage statistics (local only)** | Counts files and bytes you move, on this Mac only, never uploaded. Powers Tools > Statistics | On |
 
-### Variable Insertion
+### Shortcut Cheat Sheet
 
-The inline terminal supports special variables that are replaced when a command is executed:
-
-| Variable | Expansion | Example |
-|----------|-----------|---------|
-| `$F` | Full path of the focused file | `/Users/me/docs/report.pdf` |
-| `$D` | Current directory path | `/Users/me/docs` |
-| `$S` | Space-separated paths of all selected files | `/Users/me/docs/a.txt /Users/me/docs/b.txt` |
-| `$f` | Filename with extension | `report.pdf` |
-| `$n` | Filename without extension | `report` |
-| `$e` | File extension only | `pdf` |
-| `$O` | Other pane's current directory | `/Users/me/backup` |
-
-**Example usage:** Type `cp $F $O/` in the terminal to copy the focused file to the other pane's directory.
+The last section of the General tab is a read-only list of core keys (Return, Shift+Return / F2, Tab, Ctrl+T, Cmd+F, F3–F8, Insert, Cmd+A, Cmd+1…9, Backspace and others). To change a key, use the [Keyboard Shortcuts](#keyboard-shortcuts) tab.
 
 ---
 
 ## File Colors
 
-The File Colors tab controls the text color of filenames in the file list based on file type.
-
-### Category Colors
-
-Each file category has a color picker and enable/disable toggle:
-
-| Category | Default (Dark) | Default (Light) | Toggle |
-|----------|---------------|-----------------|--------|
-| **Folders** | White (bold) | Black (bold) | Always on |
-| **Executables** | `#69DB7C` | `#1A7A1A` | On |
-| **Images** | `#DA77F2` | `#8800AA` | On |
-| **Videos** | `#F783AC` | `#CC3366` | On |
-| **Audio** | `#66D9E8` | `#007070` | On |
-| **Archives** | `#FF6B6B` | `#CC0000` | On |
-| **Documents** | `#74C0FC` | `#0055CC` | On |
-| **Code** | `#FFD43B` | `#856600` | On |
-| **Data** | `#FFA94D` | `#CC6600` | On |
-| **Config** | `#868E96` | `#555555` | On |
-| **Text** | Default | Default | Off |
-| **System/Hidden** | `#495057` | `#AAAAAA` | On |
-| **Symlinks** | Italic + `#66D9E8` | Italic + `#007070` | On |
-
-### Custom Color Rules
-
-Create custom color rules that override category defaults:
-
-1. Click **Add Rule**
-2. Configure the rule:
-
-| Field | Description | Example |
-|-------|-------------|---------|
-| **Pattern** | Glob pattern for matching | `*.test.js` |
-| **Color** | Text color | Blue |
-| **Bold** | Bold text | Off |
-| **Italic** | Italic text | On |
-| **Priority** | Numeric priority (higher = takes precedence) | 100 |
-
-**Example rules:**
-
-| Pattern | Color | Use Case |
-|---------|-------|----------|
-| `*.min.js` | Gray | Distinguish minified files |
-| `*.test.*` | Green | Highlight test files |
-| `Makefile` | Yellow | Mark build files |
-| `*.lock` | Dim gray | De-emphasize lock files |
-| `TODO*` | Red bold | Highlight TODO files |
-
-### Color Toggle
-
-The master toggle at the top of the File Colors tab enables or disables all file color coding at once. When disabled, all files use the default text color.
-
----
-
-## AI
-
-The AI tab configures Unifyl's AI-powered features. All AI processing runs locally on your Mac.
-
-![AI Settings](images/ai-settings.png)
-
-### AI Model Provider
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Provider** | CoreML (local only) | CoreML |
-| **Vision model** | Model for image analysis (AI Rename, Image search) | MobileVLM v2 |
-| **Text model** | Model for document analysis and NLP | DistilBERT |
-| **Embedding model** | Model for semantic search embeddings | MiniLM-L6-v2 |
-
-**Model management:**
-
-| Action | Description |
-|--------|-------------|
-| **Download model** | Download a model that isn't yet installed |
-| **Update model** | Check for newer model versions |
-| **Delete model** | Remove a downloaded model to free disk space |
-| **Model info** | View model details: size, version, capabilities, benchmark score |
-
-**Available models:**
-
-| Category | Model | Size | Speed | Quality |
-|----------|-------|------|-------|---------|
-| Vision (small) | MobileVLM v2 | 500 MB | Fast | Good |
-| Vision (large) | LLaVA 1.6 7B | 4.2 GB | Moderate | Excellent |
-| Text (small) | DistilBERT | 260 MB | Fast | Good |
-| Text (large) | Phi-3 Mini | 2.3 GB | Moderate | Excellent |
-| Embedding | MiniLM-L6-v2 | 90 MB | Very fast | Good |
-| Embedding | BGE-M3 | 680 MB | Fast | Excellent |
-
-### AI Features Toggle
-
-Individual toggle for each AI feature:
-
-| Feature | Description | Default |
-|---------|-------------|---------|
-| **AI Rename** | Generate descriptive filenames from content | On |
-| **Semantic Search** | Search files by meaning, not just keywords | On |
-| **Auto-Classification** | Suggest file organization categories | On |
-| **Smart Tagging** | NLP-based keyword extraction for tag suggestions | On |
-| **Duplicate Intelligence** | Perceptual hashing for near-duplicate detection | On |
-| **Natural Language Commands** | Interpret natural language in Command Palette | On |
-
-Disabling individual features saves processing power and memory.
-
-### Privacy Settings
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Processing location** | Local only (no cloud) | Local only |
-| **Index location** | Where to store the vector database | ~/Library/Application Support/Unifyl/VectorDB/ |
-| **Exclude directories** | Directories to exclude from AI indexing | ~/Library, /System, /Applications |
-| **Clear index** | Delete all AI-generated data (embeddings, classifications) | — |
-
-**Privacy guarantee:** All AI processing in Unifyl runs entirely on your Mac using Apple Neural Engine (Apple Silicon) or CPU (Intel). No file contents, filenames, or metadata are ever transmitted to any server. The AI settings page displays a permanent privacy badge confirming this.
-
-### Performance
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Background indexing** | Index files for AI search in the background | On |
-| **Indexing priority** | CPU priority: Low (background), Medium, High | Low |
-| **Max memory for AI** | Maximum RAM for AI models | 1 GB |
-| **GPU acceleration** | Use Metal GPU for inference (Apple Silicon) | On |
-| **Concurrent operations** | Number of files to process simultaneously | 4 |
-
----
-
-## Companion
-
-The Companion tab configures the iOS Companion App for remote file access from your iPhone or iPad.
-
-### iOS Companion App
-
-The Unifyl Companion app (available separately on the App Store) allows you to:
-
-- Browse your Mac's file system from your iPhone/iPad
-- Transfer files between Mac and iOS device
-- Trigger file operations on your Mac remotely
-- Access bookmarks and recent locations
-- View file previews on mobile
-
-### Pairing
-
-| Step | Action |
-|------|--------|
-| 1 | Install Unifyl Companion on your iOS device |
-| 2 | Ensure both devices are on the same Wi-Fi network |
-| 3 | In Unifyl Settings > Companion, click **Enable Companion** |
-| 4 | A 6-digit pairing code is displayed |
-| 5 | Enter the code in the iOS app to pair |
-| 6 | Optionally, scan the QR code displayed in Settings for instant pairing |
-
-**Security:**
-- All communication is encrypted with TLS 1.3
-- Pairing generates a unique device certificate stored in Keychain
-- Each paired device can be revoked from Settings > Companion > Paired Devices
-
-### Sync Settings
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **Enable Companion** | Allow companion app connections | Off |
-| **Port** | Network port for companion connections | 52736 |
-| **Require authentication** | Prompt for Touch ID / Face ID on iOS before connecting | On |
-| **File transfer limit** | Maximum file size for wireless transfer | 500 MB |
-| **Auto-discovery** | Allow Bonjour discovery on local network | On |
-
----
-
-## Keyboard Shortcuts
-
-The Keyboard Shortcuts tab is where you can view, search, and remap every keyboard shortcut in Unifyl.
-
-![Keyboard Shortcuts](images/keyboard-shortcuts.png)
-
-### The Shortcut List
-
-The shortcut list displays all 120+ remappable commands:
-
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│  🔍 Search shortcuts...                                             │
-├─────────────────────────────────────────────────────────────────────┤
-│  Category    │ Command                  │ Shortcut          │ Status │
-│──────────────┼──────────────────────────┼───────────────────┼────────│
-│  File        │ New Tab                  │ Cmd+T             │        │
-│  File        │ Close Tab                │ Cmd+W             │        │
-│  File        │ Copy Files               │ F5                │        │
-│  File        │ Move Files               │ F6                │        │
-│  File        │ Delete                   │ Cmd+Delete        │        │
-│  File        │ Rename                   │ Return            │        │
-│  File        │ Multi-Rename             │ Ctrl+M            │        │
-│  Navigation  │ Go Back                  │ Cmd+[             │        │
-│  Navigation  │ Go Forward               │ Cmd+]             │        │
-│  Navigation  │ Go Up                    │ Cmd+Up            │        │
-│  View        │ Toggle Hidden Files      │ Cmd+Shift+.       │        │
-│  Compare     │ Compare Files            │ Cmd+D             │ ⚠      │
-│  ...                                                                 │
-├─────────────────────────────────────────────────────────────────────┤
-│  Double-click a shortcut to change  │  120 commands  │  1 conflict  │
-└─────────────────────────────────────────────────────────────────────┘
-```
-
-**Columns:**
-
-| Column | Description |
-|--------|-------------|
-| **Category** | Command category (File, Navigation, View, Search, Compare, Tools, Developer, Automation) |
-| **Command** | The command name |
-| **Shortcut** | Current assigned shortcut |
-| **Status** | Warning icon if there's a conflict |
-
-### Remapping a Shortcut
-
-To change a keyboard shortcut:
-
-1. Find the command in the list (scroll or search)
-2. Double-click the **Shortcut** column for that command
-3. The cell enters recording mode (shows "Press shortcut...")
-4. Press the desired key combination
-5. The new shortcut is saved immediately
-
-**Or:**
-
-1. Select the command
-2. Click the **Record Shortcut** button at the bottom
-3. Press the desired key combination
-4. Click **Accept** or press Return to confirm
-
-### Recording a New Shortcut
-
-When in recording mode:
-
-- Press any key combination (modifier keys + letter/number/function key)
-- Supported modifiers: Cmd, Opt (Alt), Ctrl, Shift
-- Function keys: F1-F19
-- Special keys: Return, Delete, Backspace, Tab, Space, Arrow keys, Home, End, Page Up/Down
-- Escape cancels recording without changing the shortcut
-
-**Examples of valid shortcuts:**
-
-| Shortcut | Keys |
-|----------|------|
-| `Cmd+N` | Command + N |
-| `Cmd+Shift+F` | Command + Shift + F |
-| `Ctrl+Opt+D` | Control + Option + D |
-| `F5` | F5 (no modifier) |
-| `Cmd+F5` | Command + F5 |
-| `Cmd+Opt+Shift+T` | Command + Option + Shift + T |
-
-### Conflict Detection
-
-Unifyl automatically detects when a newly assigned shortcut conflicts with an existing command.
-
-**When a conflict is detected:**
-
-1. A warning dialog appears: "Cmd+D is already assigned to 'Duplicate File'. Reassign?"
-2. Options:
-   - **Reassign** — Assign the shortcut to the new command; the old command becomes unassigned
-   - **Cancel** — Keep the original assignment unchanged
-   - **Assign Both** — Allow both commands to have the same shortcut (the active command depends on context)
-
-**Conflict indicators:**
-
-- A yellow warning icon appears in the **Status** column for conflicting commands
-- The status bar shows the total number of conflicts
-- Hovering over a conflict shows which other command shares the shortcut
-
-**System shortcut protection:** Certain macOS system shortcuts cannot be overridden:
-
-| Protected Shortcut | System Function |
-|-------------------|-----------------|
-| Cmd+Q | Quit application |
-| Cmd+H | Hide application |
-| Cmd+M | Minimize window |
-| Cmd+Tab | App switcher |
-| Cmd+Space | Spotlight |
-| Cmd+, | Open Settings |
-
-If you try to assign a protected shortcut, a message explains that it is reserved by macOS.
-
-### Resetting Shortcuts
-
-| Action | Description |
-|--------|-------------|
-| **Reset Single** | Right-click a command > "Reset to Default" |
-| **Reset Category** | Right-click a category header > "Reset Category to Defaults" |
-| **Reset All** | Click "Reset All to Defaults" button at the bottom |
-
-A confirmation dialog is shown before resetting to prevent accidental loss of custom shortcuts.
-
-### Searching Shortcuts
-
-The search field at the top of the shortcut list filters by:
-
-- **Command name:** Type "rename" to find all rename-related commands
-- **Shortcut key:** Type "Cmd+D" to find which command uses that shortcut
-- **Category:** Type "Developer" to show only developer commands
-
-### Command Categories
-
-All 120+ commands are organized into these categories:
-
-| Category | Count | Examples |
-|----------|-------|---------|
-| **File** | 25+ | New Tab, Copy, Move, Delete, Rename, Compress, Get Info |
-| **Edit** | 10+ | Undo, Redo, Cut, Copy, Paste, Select All |
-| **Navigation** | 15+ | Back, Forward, Up, Home, Go to Folder, Bookmarks |
-| **View** | 15+ | Hidden Files, Sort, Preview, Thumbnails, Font Size |
-| **Search** | 8+ | Filter, Advanced Search, Content Search, AI Search |
-| **Compare** | 8+ | File Diff, Binary Diff, Image Compare, Directory Compare, Sync, 3-Way Merge |
-| **Tools** | 12+ | Checksum, Hex Editor, Log Viewer, EXIF, Backup |
-| **Developer** | 10+ | Git Status, Git Commit, Git Push, Docker, SSH |
-| **Automation** | 8+ | Terminal, Command Palette, Macro Record, Scheduler |
-| **Window** | 5+ | Close Viewers, Minimize, Full Screen, Workspace |
+The File Colors tab sets the color used for each file type in the file list. Each row has a color well:
+
+| Category |
+|----------|
+| Folders |
+| Images (png, jpg, gif...) |
+| Videos (mp4, mov, mkv...) |
+| Audio (mp3, flac, wav...) |
+| Documents (pdf, doc, txt...) |
+| Spreadsheets (xls, csv...) |
+| Presentations (ppt, keynote...) |
+| Source Code (swift, py, js...) |
+| Archives (zip, tar, dmg...) |
+| Executables (app, exe...) |
+| Fonts (ttf, otf...) |
+| System (plist, log, conf...) |
+| Other Files |
+
+**Reset to Defaults** restores the built-in colors. There are no pattern-based color rules and no master on/off switch.
 
 ---
 
 ## Icon Themes
 
-The Icon Themes tab manages file and folder icon themes displayed in the file list.
+The Icon Themes tab chooses the icon set used in the file list. Click a theme card to activate it; the active card shows a checkmark.
 
 ![Icon Themes](images/icon-themes.png)
 
-### Selecting an Icon Theme
-
-The tab displays installed icon themes in a grid. Each theme shows a preview of sample icons. Click a theme to activate it immediately.
-
 ### Built-in Themes
 
-5 icon themes are included with Unifyl:
+| Theme | Description |
+|-------|-------------|
+| **Default** | Vivid colors for both light and dark mode |
+| **Monochrome** | All icons in a single blue accent color |
+| **Pastel** | Soft pastel colors |
+| **Neon** | Bright neon colors for dark backgrounds |
+| **Minimal** | Thin line icons with understated colors |
 
-| Theme | Style | Icon Count |
-|-------|-------|------------|
-| **Unifyl Default** | macOS-native, rounded | 200+ |
-| **Minimal** | Thin outlines | 150+ |
-| **Material** | Filled, Material Design | 200+ |
-| **Seti** | VS Code Seti UI style | 180+ |
-| **Catppuccin Icons** | Pastel colors | 200+ |
+### External Themes
 
-### Preset Downloads
+Themes placed as `.json` files in `~/Library/Application Support/Unifyl/IconThemes/` appear here. **Open Themes Folder** opens that folder and **Refresh** rescans it.
 
-Click the **Browse Presets** button to access 100+ downloadable icon theme presets.
+### Popular Icon Themes
 
-| Column | Description |
-|--------|-------------|
-| **Preview** | Sample icons from the theme |
-| **Name** | Theme name |
-| **Author** | Creator name |
-| **Icons** | Number of icons included |
-| **Size** | Download size |
-| **Status** | Not installed / Installed / Update available |
-
-Click **Download** to install a preset. Downloaded themes appear in the main grid alongside built-in themes.
-
-### Custom SVG Themes
-
-To install a custom SVG icon theme:
-
-1. Click **Install Custom Theme...**
-2. Select a directory containing SVG files and a `theme.json` manifest
-3. The theme is validated and installed
-4. It appears in your icon theme grid
-
-Alternatively, place the theme directory in `~/Library/Application Support/Unifyl/IconThemes/` and restart Unifyl.
-
-See [Themes and Customization > Custom SVG Icons](Themes-and-Customization#custom-svg-icons) for the `theme.json` manifest format and SVG requirements.
-
-### Icon Theme Management
-
-Right-click any installed theme for options:
-
-| Option | Description |
-|--------|-------------|
-| **Set as Active** | Activate this theme |
-| **Update** | Check for updates (downloaded themes) |
-| **Show in Finder** | Open the theme directory |
-| **Export** | Export as .zip for sharing |
-| **Delete** | Remove the theme (built-in themes cannot be deleted) |
+A searchable list of 100 themes inspired by popular icon packs, sorted by GitHub stars. **Install** adds a theme (entries marked **SVG** download their icon files); an installed theme shows **Apply** and a trash button to delete it.
 
 ---
 
-*See also: [Themes and Customization](Themes-and-Customization) for the theme editor and file color details, [Command Palette](Command-Palette) for quick access to settings, [Multi-Rename](Multi-Rename) for AI rename settings, [Tags](Tags) for tag configuration.*
+## Plugins
+
+The Plugins tab lists plugins loaded from `~/Library/Application Support/Unifyl/Plugins/` (`.unifylplugin` bundles).
+
+- **Open Folder** opens the plugins folder; **Reload** reloads every plugin.
+- **Loaded Plugins** shows each plugin with its type, version, author and requested permissions, plus a **Disable** button.
+- **Load Failed** lists bundles that could not be loaded, with the reason.
+
+In the Mac App Store edition this tab shows "Plugins are only available in the Direct Distribution version."
+
+---
+
+## Companion
+
+The Companion tab controls the Mac-side server for the iOS Unifyl Companion app. The tab itself notes that the iOS app is not yet on the App Store; the settings are kept for when it is.
+
+| Section | Setting | Default |
+|---------|---------|---------|
+| iOS Companion App | **Enable Companion Server** (shows "Running — port N" or "Server stopped") | Off |
+| Network | **Port** (0 = auto-assign) | Auto |
+| Network | **Max connections** (1–10) | 3 |
+| Network | **Allow local network only** | On |
+| Security | **Allow file modification (delete, rename, create folder)** — off means read and download only | Off |
+| Security | **Keep server running when window is closed (menu bar mode)** | Off |
+| Paired Devices | List of paired devices with **Unpair** | — |
+
+---
+
+## AI
+
+The AI tab chooses which provider handles each AI capability.
+
+| Capability (as labelled) | What it does | Default provider |
+|--------------------------|--------------|------------------|
+| **Embedding** | Generate vector embeddings of file contents | Built-in (CoreML) |
+| **Classification** | Auto-classify file types and categories | Built-in (CoreML) |
+| **Renaming** | Suggest names based on file contents | Built-in (CoreML) |
+| **Summarization** | Generate file content summaries | Built-in (CoreML) |
+| **Imagedescription** | Generate image content descriptions | Built-in (CoreML) |
+
+Each picker offers **Built-in (CoreML)** plus any installed AI plugin that declares that capability. **Test Selected Model** runs a test embedding and reports the result in the tab.
+
+---
+
+## Keyboard Shortcuts
+
+The Keyboard Shortcuts tab is where you view and remap the shortcuts in Unifyl's command catalogue (175 commands).
+
+![Keyboard Shortcuts](images/keyboard-shortcuts.png)
+
+### The Shortcut List
+
+- A search field ("Search commands…") at the top.
+- A category sidebar on the left.
+- A table with **Command** and **Shortcut** columns. Each row has a **Record** button; a customised row is tinted and gets a reset button (↺, "Reset to default").
+- Commands with no key show **None**.
+
+### Recording a Shortcut
+
+1. Click **Record** on the command's row. The shortcut cell shows "Press shortcut…".
+2. Press the key combination. It is saved immediately.
+
+While recording:
+
+- **Escape** cancels without changing anything.
+- **Delete** (Backspace) with no modifier clears the command's shortcut.
+- Modifiers: Control, Option, Shift, Command. Function keys F1–F19, arrows, Return, Tab, Space, Home/End, Page Up/Down, Forward Delete and Insert are accepted.
+- A bare letter or digit is refused, because unmodified letters and digits jump to a file by name.
+- A key Unifyl cannot bind (for example a numeric-keypad key) is refused with an explanation instead of being saved.
+
+### Conflict Detection
+
+- If the key is already used by another command, a **Shortcut Conflict** alert asks "… is already assigned to "…". Reassign?". **Reassign** moves the key to the new command and leaves the old one without a shortcut; **Cancel** keeps the original assignment.
+- Keys reserved by macOS — for example Cmd+Q, Cmd+H, Cmd+M, Cmd+C, Cmd+V, Cmd+X, Cmd+Z, Cmd+P and Cmd+Space — are refused with a "reserved by macOS" message.
+- A few keys the file panel handles itself (for example Cmd+G for Go to path and Ctrl+M for Multi-Rename) are also refused, with the action they already perform.
+
+### Resetting Shortcuts
+
+| Action | How |
+|--------|-----|
+| **Reset one command** | Click the ↺ button on a customised row |
+| **Reset a category** | Select the category (with the search field empty) and click **Reset "Category" to Defaults** |
+| **Reset all** | Click **Reset All to Defaults** |
+
+Both reset buttons ask for confirmation first, with Cancel as the default.
+
+### Searching Shortcuts
+
+The search field matches the command name, the category name, or the shortcut as displayed (for example `⌘D`). While searching, the category sidebar shows only categories with matches and each row shows its category.
+
+### Command Categories
+
+| Category | Commands | Examples |
+|----------|---------:|---------|
+| **File** | 35 | New Tab, Rename, Copy (F5), Move (F6), Compress to ZIP, Get Info |
+| **Edit** | 22 | Undo File Operation, Copy Files, Select All, Invert Selection, Clipboard History |
+| **Navigate** | 1 | Disconnect Remote |
+| **AI** | 7 | AI Rename…, AI Auto-Classify…, AI Summarize… |
+| **Tools** | 15 | Statistics…, Checksum, Hex Editor, Log Viewer, EXIF Editor |
+| **View** | 20 | Toggle Hidden Files, Sort by Name, Preview Panel, Thumbnail Grid, Brief View |
+| **General** | 1 | Restart Unifyl |
+| **Navigation** | 25 | Back, Forward, Go to Folder, Directory Hotlist, Connect to Server |
+| **Search** | 8 | Filter Current Directory, Advanced Search, Search File Contents |
+| **Compare** | 9 | Compare Files, Compare Directories, 3-Way Merge, Folder Sync |
+| **Developer** | 6 | Git Panel, Docker Container Explorer, SSH Tunnel Manager |
+| **Automation** | 8 | Command Palette, Terminal Panel, Macro Recorder, Manage Plugins |
+| **Selection** | 8 | Tag: Red … Tag: Gray, Clear Tags |
+| **Function Keys** | 8 | F1 — Help … F8 — Delete |
+| **Analysis** | 3 | Folder Heatmap, File X-Ray, File Monitor |
+
+---
+
+## Things That Are Not in Settings
+
+These are often looked for in Settings but live elsewhere:
+
+| What | Where |
+|------|-------|
+| Color theme | Toolbar **⋯** menu > Theme, or **View > Theme Editor…** — see [Themes and Customization](Themes-and-Customization) |
+| Hidden files | **View > Toggle Hidden Files** (Cmd+Shift+.) |
+| Sort order | **View > Sort By**, or click a column header |
+| Updates | **Unifyl > Check for Updates…** (direct-download build only; the App Store edition updates through the App Store). There is no automatic-check or beta-channel setting |
+| Terminal shell | Not configurable — the terminal panel runs commands through `/bin/zsh` |
+
+---
+
+*See also: [Themes and Customization](Themes-and-Customization) for the theme editor, [Command Palette](Command-Palette), [Multi-Rename](Multi-Rename), [Tags](Tags).*

@@ -35,8 +35,6 @@ This page covers the most common questions about Unifyl, organized by category. 
 **A:** Unifyl requires:
 - **macOS 14 Sonoma** or later
 - **Apple Silicon** (M1, M2, M3, M4 series) is recommended and optimized for, but Intel Macs are also supported
-- At least **4 GB of RAM** (8 GB or more recommended for AI features)
-- **150 MB** of disk space for the application itself; additional space for AI model files
 
 ### Q: Does Unifyl run on Intel Macs?
 
@@ -44,7 +42,7 @@ This page covers the most common questions about Unifyl, organized by category. 
 
 ### Q: How do I install Unifyl?
 
-**A:** Download the latest .dmg file from the official website or purchase through the Mac App Store. For the direct download version:
+**A:** Download the latest .dmg file from the official website, or get Unifyl from the Mac App Store (free to download; Pro is an in-app purchase). For the direct download version:
 1. Open the .dmg file
 2. Drag Unifyl to your Applications folder
 3. Launch Unifyl
@@ -62,9 +60,9 @@ This removes extended attributes that Gatekeeper uses.
 
 ## Getting Started
 
-### Q: How do I switch between single and dual pane mode?
+### Q: Can I switch to a single pane, or stack the panels?
 
-**A:** Press `Cmd+2` for dual pane or `Cmd+1` for single pane. You can also use View > Layout > Dual Pane from the menu.
+**A:** Unifyl always shows two panels; there is no single-pane mode. **View > Panels Above Each Other** stacks the two panels vertically instead of side by side. (`Cmd+1`…`Cmd+9` jump to tab 1–9, not to a layout.)
 
 ### Q: How do I create a new tab?
 
@@ -77,13 +75,15 @@ This removes extended attributes that Gatekeeper uses.
 ### Q: What does the function key bar at the bottom do?
 
 **A:** The function key bar mirrors the Total Commander convention:
-- **F3**: View / Hex Editor
+- **F1**: Help
+- **F2**: Rename
+- **F3**: View
 - **F4**: Edit
 - **F5**: Copy
 - **F6**: Move
-- **F7**: New Folder
+- **F7**: New Dir
 - **F8**: Delete
-These can be customized in Settings > Key Bindings.
+These can be customized in **Settings > Keyboard Shortcuts** (Function Keys category).
 
 ---
 
@@ -91,7 +91,7 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: What features are available in the Free tier?
 
-**A:** The Free tier includes: single/dual pane layout, basic search and filter, FTP/SFTP (basic), ZIP browsing, bookmarks, Command Palette, inline terminal, file history, checksum verification, file permissions editor, and Git status badges.
+**A:** The Free tier includes: the dual-pane layout, basic search and filter, FTP, FTPS and SFTP, ZIP browsing, creating archives, bookmarks, Command Palette, inline terminal, file history, checksum verification, file permissions editor, and Git status badges. (The inline terminal and Git status badges are in the direct-download build only.)
 
 ### Q: How much does Unifyl Pro cost?
 
@@ -103,15 +103,11 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: Can I try Pro features before buying?
 
-**A:** Yes, the 14-day trial gives you full access to all Pro features. Pro-only features show a lock overlay after the trial expires.
-
-### Q: Is there an educational or non-profit discount?
-
-**A:** Contact support through the LemonSqueezy order page for educational and non-profit pricing inquiries.
+**A:** Yes, the 14-day trial gives you full access to all Pro features. After the trial ends, using a Pro-only feature opens the upgrade sheet.
 
 ### Q: How many devices can I use Pro on?
 
-**A:** Up to **3 Macs** per license. You can deactivate a device from Settings to free up a slot for a new machine.
+**A:** Up to **3 Macs** per license key (direct-download build). There is no in-app Deactivate button; to free a slot for a new machine, contact support with your order ID. The App Store purchase follows your Apple Account instead.
 
 ---
 
@@ -119,19 +115,15 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: Keyboard shortcuts are not working when I type in Korean (Hangul)
 
-**A:** This is a known interaction between macOS input methods and keyboard shortcuts. When using the Korean IME:
-1. Shortcuts that use letter keys (e.g., `Cmd+C`) should work regardless of input method
-2. If a shortcut is not responding, press `Cmd+Space` to switch to the English input source, perform the shortcut, then switch back
-3. Function keys (F1-F12) and modifier-only shortcuts work in all input methods
-4. You can customize shortcuts in Settings > Key Bindings to use combinations that work better with Korean IME
+**A:** Unifyl matches shortcuts by the physical key, not by the character the input method produces, so shortcuts such as `Cmd+C` work the same with the Korean IME on. Type-to-jump in the file list, on the other hand, uses the characters you type, so Hangul input finds Hangul file names. If a particular shortcut still does not respond, check its current key in **Settings > Keyboard Shortcuts**.
 
 ### Q: How do I customize keyboard shortcuts?
 
-**A:** Go to Settings > Key Bindings. Unifyl supports remapping of 120+ commands. The `KeyBindingManager` includes conflict detection to warn you when two commands share the same shortcut.
+**A:** Go to **Settings > Keyboard Shortcuts**. You can remap any of the 175 commands in the catalogue. The `KeyBindingManager` includes conflict detection: if the key is already in use, you are asked whether to reassign it, and keys reserved by macOS are refused.
 
-### Q: What is the macOS standard for renaming files?
+### Q: How do I rename a file?
 
-**A:** Press `Return` (Enter) to rename a file, following the macOS Finder convention. This is different from Windows, where Enter opens a file.
+**A:** Press `Shift+Return` or `F2`. In Unifyl, `Return` opens a file or enters a folder (the Total Commander convention), unlike Finder where `Return` starts a rename.
 
 ### Q: How do I delete files?
 
@@ -139,7 +131,7 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: How do I Quick Look a file?
 
-**A:** Press `Space` to toggle Quick Look preview, just like in Finder.
+**A:** Press `Space` on a file: it opens Quick Look (and, Total Commander style, also marks the file and moves the cursor down). `F3` opens the file in Unifyl's own viewer window; PDF and Office documents go to Quick Look.
 
 ---
 
@@ -147,7 +139,7 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: Can I undo file operations?
 
-**A:** Yes. Press `Cmd+Z` to undo the last file operation. Unifyl tracks file operations with full undo/redo support:
+**A:** Yes. Press `Cmd+Z` (Undo File Operation) to undo the last file operation. There is no redo. Unifyl tracks:
 - Copy: Undo removes the copied files
 - Move: Undo moves files back to their original location
 - Delete (to Trash): Undo restores files from the Trash
@@ -167,11 +159,11 @@ These can be customized in Settings > Key Bindings.
 
 ### Q: Can I pause and resume file copy/move operations?
 
-**A:** Yes. Active file operations appear in the Operation Queue bar at the bottom. Click the pause button to pause, and the resume button to continue. You can also set speed limits.
+**A:** Yes. Active file operations appear in the Operation Queue bar at the bottom. Click the pause button to pause, and the resume button to continue. The copy progress window also has a speed-limit picker.
 
 ### Q: How do I extract a password-protected zip?
 
-**A:** Just extract it normally (F8, right-click → Extract, or navigate into the archive and press F5 on selected files). Unifyl detects encrypted archives automatically and shows a password prompt before running the extractor. Supports WinZip AES, LZMA, and PKZIP 5.1+ formats via the bundled 7zz binary — no need to install `p7zip` via Homebrew.
+**A:** Just extract it normally (**File > Extract Here**, **File > Extract to Folder…** (`Option+F9`), or navigate into the archive and press F5 on selected files). Unifyl checks whether the archive needs a password and shows a password prompt before extracting. In the direct-download build this uses the bundled 7zz binary — no need to install `p7zip` via Homebrew.
 
 If you enter the wrong password, the prompt re-opens with "Incorrect password. Please try again." so you can retry without navigating back.
 
@@ -183,11 +175,11 @@ If you enter the wrong password, the prompt re-opens with "Incorrect password. P
 
 **A:** Some archive tools package HWP / Numbers / Keynote / Pages documents as a same-named folder (e.g. `X.hwp/X.hwp`) inside the zip. Unifyl's wrapper-folder unwrap detects this pattern on extraction and flattens it automatically so you get a single file at the destination. If the wrapper folder contains multiple real user files, Unifyl leaves it intact to avoid data loss.
 
-For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively convert to PDF. If Hancom Office or Polaris Office v9+ is installed, the conversion error dialog offers an **"Open in `<app>`"** button that opens the HWPX in that app where you can use File → Export as PDF directly.
+For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively convert to PDF. If Hancom Office, Hancom Viewer or Polaris Office is installed, the conversion error dialog offers an **"Open in `<app>`"** button that opens the HWPX in that app where you can use File → Export as PDF directly.
 
 ### Q: How do I create an archive?
 
-**A:** Select files, then use File > Compress or right-click > Compress. Supported formats include ZIP, 7-Zip, TAR, GZ, BZ2, XZ, and ZSTD. Password-protected archives are supported for ZIP and 7z.
+**A:** Select files, then use **File > Compress…** (`Option+F5`). The dialog creates ZIP, TAR.GZ or TAR archives, with an optional password for ZIP (direct-download build only). Creating archives is free; editing inside an existing archive is Pro.
 
 ### Q: Can I browse inside archives without extracting?
 
@@ -197,13 +189,12 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 
 ## Search and Filtering
 
-### Q: What is the difference between Filter, Search, and Content Search?
+### Q: What is the difference between Filter, Advanced Search, and Content Search?
 
 **A:** 
 - **Filter** (`Cmd+F`): Filters the current file list by name in real-time (only shows matching files in the current directory)
-- **Search**: Searches for files by name across subdirectories
-- **Content Search**: Searches inside file contents (text files, PDFs, etc.)
-- **Advanced Search**: Multi-criteria search with conditions (name, size, date, type, etc.)
+- **Advanced Search** (`Cmd+Shift+F`): Searches for files across subdirectories with multiple criteria
+- **Content Search** (`Option+Cmd+F`, Pro): Searches inside file contents
 
 ### Q: How does AI Semantic Search differ from regular search?
 
@@ -215,15 +206,15 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 
 ### Q: Which protocols are supported in the Free tier?
 
-**A:** FTP and basic SFTP (password authentication) are available in the Free tier. All other protocols (FTPS, WebDAV, SMB, AFP, NFS) and cloud providers require Pro.
+**A:** FTP, FTPS and SFTP (with a password or an SSH key) are available in the Free tier. WebDAV, SMB and the cloud providers require Pro.
 
 ### Q: How do I connect to an SFTP server with an SSH key?
 
-**A:** Create a new connection in the Connections panel, select SFTP, enable "Use Key Auth", and provide the path to your private key file (e.g., `~/.ssh/id_rsa`). Pro tier required for key authentication.
+**A:** Choose **Go > Connect to Server…** (`Cmd+K`), select SFTP, set **Auth** to **SSH Key**, and choose your private key in **Key file** (e.g., `~/.ssh/id_rsa`). Key authentication is available in the Free tier.
 
 ### Q: Is iCloud Drive supported?
 
-**A:** Yes. iCloud Drive is automatically detected and appears in the Cloud Drives section of the Connections panel. It is accessed through its local mount point and is available in the Free tier.
+**A:** Yes. iCloud Drive is a local folder (`~/Library/Mobile Documents/com~apple~CloudDocs`), so you browse it like any other folder in the Free tier. The direct-download build also detects it and offers it as a one-click bookmark.
 
 ---
 
@@ -235,7 +226,7 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 
 ### Q: Do I need an API key for AI features?
 
-**A:** No. Unifyl uses on-device models that are included with the application. No cloud API keys (OpenAI, Google, etc.) are needed.
+**A:** No. The built-in AI provider runs on-device through Apple's frameworks (Core ML / Natural Language). No cloud API keys (OpenAI, Google, etc.) are needed.
 
 ### Q: AI features are slow on my Mac
 
@@ -243,11 +234,6 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 - **Apple Silicon M1+**: Best performance via Neural Engine
 - **Intel Macs**: Slower, uses CPU fallback
 - First-time indexing may take a while; subsequent searches use cached indexes
-- Check Settings > AI Models to adjust processing priority
-
-### Q: How much disk space do AI features use?
-
-**A:** The AI models require approximately 200-500 MB of disk space. The vector index size depends on the number of indexed files (approximately 1 KB per file).
 
 ---
 
@@ -255,10 +241,10 @@ For HWPX files (2010+ XML-based Hancom format), LibreOffice cannot natively conv
 
 ### Q: Unifyl is slow when opening a folder with many files
 
-**A:** Unifyl is optimized to handle 100,000+ files in under 0.5 seconds. If you experience slowness:
+**A:** Unifyl's design target is loading a 100,000-file folder in under 0.5 seconds. If you experience slowness:
 - Check if the folder is on a network drive (network latency adds overhead)
-- Hidden files and Git status checks add slight overhead; disable if not needed
-- Try disabling thumbnail generation for very large directories
+- Hidden files and Git status dots add slight overhead; turn off **Settings > General > Show git status dots** if you do not need it
+- For very large folders, use the list instead of the Thumbnail Grid (`Ctrl+G`)
 - Ensure your Mac has sufficient free RAM
 
 ### Q: Memory usage seems high
@@ -273,7 +259,7 @@ Close unused tabs and panels to reduce memory usage.
 ### Q: Large file copies are slower than Finder
 
 **A:** Unifyl targets 95%+ of native file copy speed. If copies seem slow:
-- Check if there is a speed limit configured in the Queue Manager
+- Check whether a speed limit is set in the copy progress window
 - Ensure the operation queue is not overloaded with many concurrent operations
 - For network transfers, bandwidth is typically the bottleneck
 
@@ -283,16 +269,15 @@ Close unused tabs and panels to reduce memory usage.
 
 ### Q: How does Unifyl update itself?
 
-**A:** Unifyl uses the **Sparkle** framework for automatic updates:
-- On launch, Unifyl checks for updates in the background
-- When an update is available, a notification appears
-- Click "Install Update" to download and install
+**A:** The direct-download build uses the **Sparkle** framework:
+- Choose **Unifyl > Check for Updates…** (or the button in the About window)
+- If an update is available, Sparkle shows it and offers to download and install it
 - The app restarts after updating
-- You can check manually via Unifyl > Check for Updates
+- Unifyl does not check for updates automatically in the background
 
 ### Q: Can I disable automatic update checks?
 
-**A:** Yes. Go to Settings > General and uncheck "Automatically check for updates." You can still check manually via the menu.
+**A:** There is nothing to disable: Unifyl only checks for updates when you choose **Check for Updates…**, and Settings has no update options.
 
 ### Q: I am on the Mac App Store version. How do I update?
 
@@ -307,7 +292,7 @@ Close unused tabs and panels to reduce memory usage.
 3. Quit Unifyl completely (Cmd+Q).
 4. Relaunch and try **Check for Updates** again.
 
-Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open System Settings" button whenever this specific Sparkle error occurs.
+Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click **Open Settings** button whenever this specific Sparkle error occurs.
 
 ### Q: "Check for Updates…" menu item is greyed out and unclickable
 
@@ -327,7 +312,7 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Can I use my license on multiple Macs?
 
-**A:** Yes. Each license supports up to **3 simultaneous activations**. If you need to move a license to a new Mac, deactivate it on the old device first.
+**A:** Yes. Each license supports up to **3 simultaneous activations**. There is no in-app Deactivate button, so if all three are in use and you move to a new Mac, contact support with your order ID to release the old activation.
 
 ### Q: What happens if I reinstall macOS?
 
@@ -339,11 +324,7 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Can I try Pro features before buying?
 
-**A:** Yes. Unifyl offers a **14-day Pro trial** — every Pro feature is fully unlocked, no credit card required. Start the trial from **Settings → License → Start Free Trial**. The trial timestamp is stored in the macOS Keychain (not UserDefaults), and a wall-clock ratchet prevents extending the trial by rolling the system clock backward.
-
-### Q: Is there a discount code?
-
-**A:** A promotional code **`PRODUCTHUNT`** offers **25% off** for Product Hunt launch week visitors (valid through 2026-05-13, limited to 100 uses). Apply at the LemonSqueezy checkout page.
+**A:** Yes. Unifyl offers a **14-day Pro trial** — every Pro feature is fully unlocked, no credit card required. The trial starts automatically on first launch; there is nothing to click. The first-launch timestamp is stored in the macOS Keychain, and a permanent expired flag stops the trial from coming back if the system clock is rolled backward.
 
 ---
 
@@ -351,9 +332,11 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Does Unifyl collect any user data?
 
-**A:** No. Unifyl does not collect analytics, usage telemetry, crash reports, or any personal data. The only network communication is:
-- License validation with LemonSqueezy (sends only the license key)
-- Update checks with the Sparkle update server (sends only the app version)
+**A:** No. Unifyl does not collect analytics, usage telemetry, crash reports, or any personal data. (The optional usage statistics in **Settings > General > Fun** stay on your Mac.) The network communication is:
+- License activation and validation with LemonSqueezy (the license key; on activation also your Mac's name as the activation's instance name)
+- Update checks with the Sparkle update server, only when you choose Check for Updates…
+- A static pricing file fetched when the direct build's upgrade sheet opens (no identifiers sent)
+- Icon files downloaded when you install a Popular Icon Theme
 - Cloud/remote connections that you explicitly configure
 
 ### Q: Is my license key transmitted securely?
@@ -362,10 +345,7 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Does Unifyl require Full Disk Access?
 
-**A:** Unifyl requests file access permissions as needed using Security-Scoped Bookmarks. Full Disk Access is not required for basic operations but may be needed for:
-- Accessing restricted directories
-- App Uninstaller support file detection
-- Process File Map
+**A:** Full Disk Access is not required for basic operations. macOS may ask for permission the first time Unifyl opens a protected folder, and folders macOS restricts without Full Disk Access stay unreadable until you grant it. The Mac App Store edition is sandboxed and works on the folders you give it access to.
 
 ---
 
@@ -373,7 +353,7 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Where is the terminal variable reference?
 
-**A:** The inline terminal supports these variables:
+**A:** The terminal panel (direct-download build) expands these variables in the commands you type:
 - `$F` = Full file path
 - `$D` = Current directory
 - `$S` = All selected file paths
@@ -383,11 +363,11 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: Can I use a different shell in the terminal?
 
-**A:** Yes. Go to Settings > Terminal to select your preferred shell (zsh, bash, fish, etc.).
+**A:** No. The terminal panel runs commands through `/bin/zsh`, and there is no shell setting.
 
 ### Q: How do I monitor a log file in real time?
 
-**A:** Right-click a log file and select "Open in Log Viewer", or use Developer > Log Viewer. The viewer tails the file in real time (like `tail -f`) with color-coded log levels and filtering.
+**A:** Put the cursor on the log file and choose **Tools > Developer > Log Viewer…** (Pro). The viewer tails the file in real time (like `tail -f`) with keyword highlighting and filters.
 
 ---
 
@@ -395,20 +375,20 @@ Starting with v1.0.3, Unifyl displays a dedicated dialog with a one-click "Open 
 
 ### Q: How do I change the theme?
 
-**A:** Go to Settings > Appearance or use View > Theme. Unifyl includes 12 built-in presets (Classic Navy, Midnight, Nord, Solarized, etc.) and supports custom themes via the Theme Editor.
+**A:** Open the toolbar's **⋯** (More) menu and choose **Theme**, or use **View > Theme Editor…**. Unifyl includes 12 built-in presets (macOS (Automatic), Midnight, Nord, Solarized Dark, Solarized Light, Dracula, One Dark, Gruvbox, Rosé Pine, GitHub Light, High Contrast, Unifyl Dark Pro) and supports custom themes via the Theme Editor.
 
 ### Q: Can I share custom themes?
 
-**A:** Yes. Custom themes can be exported as `.ultratheme` files and shared with other Unifyl users.
+**A:** Yes. In the Theme Editor, **Export** saves a custom theme as an `.ultratheme` file and **Import...** loads one from another Unifyl user.
 
 ### Q: How do I change the font size in the file list?
 
-**A:** Use View > Font Size or `Cmd+Plus`/`Cmd+Minus` to adjust the font size.
+**A:** Use **View > Increase Font Size** / **Decrease Font Size** (`Cmd+=` / `Cmd+-`), or the **Row font size** slider in **Settings > General**.
 
 ### Q: Can I change the icon theme?
 
-**A:** Yes. Go to Settings > Icons to choose between different icon themes, including the default system icons and custom icon sets.
+**A:** Yes. Go to **Settings > Icon Themes** to choose one of the 5 built-in icon themes, an external theme from the IconThemes folder, or one of the Popular Icon Themes.
 
 ### Q: How do I set up workspaces?
 
-**A:** Workspaces save the entire panel layout (tabs, paths, pane arrangement). Use Automation > Save Workspace to save the current layout, and Automation > Load Workspace to restore it.
+**A:** Your panels, tabs and paths are saved automatically and restored on the next launch. To keep named layouts, use **View > Save Layout…** and **View > Restore Layout…** (Pro).

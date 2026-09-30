@@ -40,12 +40,12 @@ The panel is a sheet on the main window. **Close** or `Esc` dismisses it.
 | **Files copied & moved** | Number of files, not operations — a 40-file copy counts 40 |
 | **Files renamed** | Includes inline rename, Multi-Rename and AI Rename |
 | **Files deleted** | Anything sent to the Trash or removed |
-| **Archives handled** | Archives created, extracted or tested |
-| **Searches run** | Filter, content search and Find Files |
-| **Remote transfers** | Bytes over FTP/SFTP/WebDAV/SMB and the cloud providers |
+| **Archives handled** | ZIP archives created plus archives extracted |
+| **Searches run** | Each run of **Advanced Search** or **Search File Contents** (the panel filter is not counted) |
+| **Remote transfers** | Bytes of online-only cloud files downloaded when you open them. The card appears only once this is above zero |
 | **With Unifyl** | Days since first launch — "Day 45" |
 
-Failed operations are not counted. A copy that errors out partway contributes only the bytes that actually landed.
+Failed operations are not counted. A copy or move that fails or is cancelled adds nothing to the counters.
 
 ---
 
@@ -69,7 +69,7 @@ On by default. Turning it off stops new events from being recorded; numbers alre
 
 ## Resetting the Numbers
 
-**Reset Statistics** at the top right of the panel clears every bucket, including the all-time totals and the first-launch date. It cannot be undone, and there is no per-metric or per-month reset.
+**Reset Statistics** at the top right of the panel asks for confirmation, then clears every monthly bucket, including past months and so the all-time totals. It cannot be undone, and there is no per-metric or per-month reset. The first-launch date is kept, so the **With Unifyl** day count carries on. The button is disabled while nothing has been recorded.
 
 ---
 

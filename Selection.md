@@ -12,13 +12,17 @@ Understanding how selection works in Unifyl is essential for efficient file mana
   - [Cursor Visual Appearance](#cursor-visual-appearance)
   - [Cursor After Operations](#cursor-after-operations)
 - [Selecting Items](#selecting-items)
-- [Group Selection (Total Commander Parity)](#group-selection-total-commander-parity)
   - [Insert Key -- Toggle and Advance](#insert-key----toggle-and-advance)
-  - [Space Key -- Toggle in Place](#space-key----toggle-in-place)
-  - [Shift+Arrow -- Extend Selection](#shiftarrow----extend-selection)
-  - [Cmd+A -- Select All / Deselect All](#cmda----select-all--deselect-all)
+  - [Space Key -- Toggle and Advance](#space-key----toggle-and-advance)
+  - [Shift+Arrow -- Toggle and Move](#shiftarrow----toggle-and-move)
+  - [Cmd+A -- Select All](#cmda----select-all)
   - [Cmd+Shift+A -- Invert Selection](#cmdshifta----invert-selection)
-  - [Mouse Click Selection](#mouse-click-selection)
+  - [Mouse Selection](#mouse-selection)
+- [Group Selection (Total Commander Parity)](#group-selection-total-commander-parity)
+  - [Select / Unselect by Pattern](#select--unselect-by-pattern)
+  - [The Numpad Gray Keys](#the-numpad-gray-keys)
+  - [Select Same Extension](#select-same-extension)
+  - [Left-Drag Marquee](#left-drag-marquee)
 - [selectedOrCursorItems -- The Core Pattern](#selectedorcursoritems----the-core-pattern)
   - [The Rule](#the-rule)
   - [Examples](#examples)
@@ -28,7 +32,7 @@ Understanding how selection works in Unifyl is essential for efficient file mana
 - [Selection and Filters](#selection-and-filters)
 - [Selection in Thumbnail Grid Mode](#selection-in-thumbnail-grid-mode)
 - [Selection in Smart Folder Mode](#selection-in-smart-folder-mode)
-- [macOS Tags via Selection](#macos-tags-via-selection)
+- [macOS Tags and the Cursor](#macos-tags-and-the-cursor)
 - [Common Selection Workflows](#common-selection-workflows)
 - [Selection Shortcut Summary](#selection-shortcut-summary)
 
@@ -40,15 +44,15 @@ This is the most important concept to understand in Unifyl:
 
 | Concept | Purpose | Visual | Quantity |
 |---------|---------|--------|----------|
-| **Cursor** | Shows your current position in the file list; indicates which item you are "looking at" | A single highlighted row (typically a colored background bar) | Always exactly **one** item |
-| **Selection** | Marks items for batch operations; indicates which items will be affected by the next operation | A distinct visual mark (e.g., colored text, checkmark, or highlight) separate from the cursor | **Zero or more** items |
+| **Cursor** | Shows your current position in the file list; indicates which item you are "looking at" | A single highlighted row | Always exactly **one** item |
+| **Selection** | Marks items for batch operations; indicates which items will be affected by the next operation | The item's name drawn in the mark colour (red unless the theme sets another) | **Zero or more** items |
 
 The cursor and selection are independent:
 
 - The cursor can be on a selected item or an unselected item.
 - You can have many items selected while the cursor is on a completely different, unselected item.
-- Moving the cursor does **not** change the selection.
-- Selecting items does **not** change the cursor (except for `Insert`, which advances it).
+- Moving the cursor with the arrow keys does **not** change the selection.
+- The marking keys `Insert` and `Space` move the cursor to the next item after toggling; `Shift+Arrow` moves it in the arrow's direction.
 
 ---
 
@@ -64,17 +68,12 @@ The cursor and selection are independent:
 | `End` | Jump cursor to the last item in the list |
 | `Page Up` | Move cursor up by one visible page |
 | `Page Down` | Move cursor down by one visible page |
+| Letters / digits | Jump to the first name starting with what you type (type-ahead) |
 | Click on a row | Move cursor to that row |
-
-The cursor wraps around: pressing `Down` on the last item moves to the first item, and `Up` on the first item moves to the last.
 
 ### Cursor Visual Appearance
 
-The cursor is displayed as a highlighted background row that is visually distinct from selection highlighting:
-
-- In the default theme, the cursor appears as a blue-tinted background row.
-- Selected items have a different visual treatment (typically a subtle color overlay or checkmark indicator).
-- When the cursor is on a selected item, both visual indicators are combined.
+The cursor is displayed as a highlighted row. Marked items are shown differently: their name is drawn in the mark colour. When the cursor is on a marked item, both are visible at once — the highlighted row with the name in the mark colour.
 
 ### Cursor After Operations
 
@@ -82,12 +81,12 @@ After certain operations, the cursor position is adjusted:
 
 | Operation | Cursor Behavior |
 |-----------|----------------|
-| **Delete** | Cursor moves to the next item after the deleted item(s) |
-| **Rename** | Cursor stays on the renamed item |
 | **New Folder** | Cursor moves to the newly created folder |
-| **Navigate into directory** | Cursor moves to the first item in the new directory |
+| **Navigate into directory** | Cursor starts on the first row (the `..` entry) |
 | **Navigate up** | Cursor moves to the directory you just exited |
-| **Directory reload** | Cursor tries to maintain its position; if the item no longer exists, it moves to the nearest valid position |
+| **Directory reload** (including after a delete) | Cursor keeps its row position; if the list is now shorter than that, it goes back to the top |
+
+Entering another folder also clears the marks in that tab. **Restore Selection** (`Ctrl+Opt+/`) brings back the marks that were cleared.
 
 ---
 
@@ -95,7 +94,7 @@ After certain operations, the cursor position is adjusted:
 
 ### Insert Key -- Toggle and Advance
 
-**`Insert`** is the primary selection key in Unifyl and the most efficient way to select multiple files:
+**`Insert`** is the classic Total Commander selection key:
 
 1. Press `Insert` on an item to **toggle its selection** (selected becomes unselected, or unselected becomes selected).
 2. The cursor **automatically advances** to the next item.
@@ -104,93 +103,80 @@ This "toggle and advance" behavior is designed for rapid sequential selection:
 
 ```
 File list:            After pressing Insert 3 times:
-  file1.txt           [*] file1.txt       (selected, cursor was here)
-  file2.txt  <cursor  [*] file2.txt       (selected)
+  file1.txt  <cursor  [*] file1.txt       (selected, cursor was here)
+  file2.txt           [*] file2.txt       (selected)
   file3.txt           [*] file3.txt       (selected)
   file4.txt            >  file4.txt       (cursor is now here)
   file5.txt               file5.txt
 ```
 
-This is the classic "Total Commander style" selection and is the fastest way to select a batch of contiguous files.
+This is the fastest way to select a batch of contiguous files from the keyboard.
 
-> **Tip:** Press `Insert` repeatedly to select several consecutive files. The cursor advances automatically, so you just keep pressing `Insert` until all desired files are selected.
+> **Tip:** Press `Insert` repeatedly to select several consecutive files. The cursor advances automatically, so you just keep pressing `Insert` until all desired files are selected. Most Mac keyboards have no `Insert` key; `Space` does the same and adds a preview.
 
-### Space Key -- Toggle in Place
+### Space Key -- Toggle and Advance
 
-**`Space`** toggles the selection of the cursor item **without advancing the cursor**:
+**`Space`** toggles the selection of the cursor item and **advances the cursor** to the next item, like `Insert`. In addition:
 
-1. Press `Space` on an item to toggle its selection.
-2. The cursor **stays on the same item**.
+- On a **file**, it opens the file in Quick Look.
+- On a **folder**, it calculates the folder's size and shows it in the Size column.
 
-This is useful when:
-- You want to select a single item without moving the cursor.
-- You want to toggle selection on scattered (non-contiguous) items by moving the cursor with arrow keys between `Space` presses.
+The status bar reminds you of this with a **Space preview** hint when the cursor is on a file.
 
-```
-Workflow for selecting scattered items:
-1. Move cursor to item A → press Space (selects A)
-2. Move cursor to item D → press Space (selects D)
-3. Move cursor to item G → press Space (selects G)
-Result: items A, D, and G are selected.
-```
+### Shift+Arrow -- Toggle and Move
 
-### Shift+Arrow -- Extend Selection
-
-**`Shift+Up`** and **`Shift+Down`** extend the selection in the direction of the arrow:
-
-- `Shift+Down`: Select the current item AND move the cursor down.
-- `Shift+Up`: Select the current item AND move the cursor up.
+**`Shift+Up`** and **`Shift+Down`** toggle the selection of the cursor item and then move the cursor one row in the direction of the arrow.
 
 This is useful for selecting a contiguous range starting from the current cursor position:
 
 ```
 Starting position:     After Shift+Down 3 times:
-  file1.txt             [*] file1.txt  <was here
-  file2.txt  <cursor    [*] file2.txt
+  file1.txt  <cursor    [*] file1.txt  <was here
+  file2.txt             [*] file2.txt
   file3.txt             [*] file3.txt
-  file4.txt             [*] file4.txt  <cursor now here
+  file4.txt                 file4.txt  <cursor now here
   file5.txt                 file5.txt
 ```
 
-> **Note:** If you extend in one direction and then reverse direction with the opposite Shift+Arrow, items are deselected as the cursor retracts.
+> **Note:** Each press toggles the row the cursor is leaving, so a press on a row that is already marked unmarks it.
 
-### Cmd+A -- Select All / Deselect All
+`Shift+Page Up`, `Shift+Page Down`, `Shift+Home` and `Shift+End` do the same for every row from the cursor to one page up or down, or to the first or last item.
 
-**`Cmd+A`** toggles between selecting all items and deselecting all items:
+### Cmd+A -- Select All
 
-- If **not all items** are currently selected: `Cmd+A` selects all items in the current directory.
-- If **all items** are already selected: `Cmd+A` deselects all items.
-
-This toggle behavior is consistent with the Total Commander model and allows quick "select all" and "clear selection" using the same keystroke.
+**`Cmd+A`** selects all items in the current directory. Pressing it again does not deselect; use **Deselect All** (`Ctrl+Cmd+A`) to clear the marks, or **Invert Selection** (`Cmd+Shift+A`).
 
 The `..` (parent directory) entry is **never** included in selection, even when "select all" is pressed.
 
 ### Cmd+Shift+A -- Invert Selection
 
-**`Cmd+Shift+A`** inverts the entire selection:
+**`Cmd+Shift+A`** (or keypad `*`) inverts the entire selection:
 
 - Every selected item becomes unselected.
 - Every unselected item becomes selected.
 
 This is useful when you want to select "everything except" a few items:
 
-1. Select the items you want to **exclude** (using `Insert` or `Space`).
+1. Select the items you want to **exclude** (using `Insert`, `Space` or Cmd+Click).
 2. Press `Cmd+Shift+A` to invert the selection.
 3. Now everything **except** the originally selected items is selected.
 
-### Mouse Click Selection
+### Mouse Selection
 
 - **Single click** on a row: Moves the cursor to that row (does not change selection).
-- **Cmd+Click** on a row: Toggles the selection of that row (like `Space`).
-- **Shift+Click** on a row: Selects all items between the cursor and the clicked row (like holding `Shift+Down` multiple times).
+- **Cmd+Click** on a row: Toggles the selection of that row and moves the cursor there.
+- **Shift+Click** on a row: Marks every row from the cursor to the clicked row (adding to the existing marks) and moves the cursor there.
+- **Right-click** on a row: Toggles the selection of that row.
+- **Right-drag** over rows: Marks the rows the drag covers, adding to the existing marks; a right-drag that starts on a marked row unmarks the range instead.
+- **Press and hold the right button** (about 0.8 seconds): Opens the context menu.
 
 ---
 
 ## Group Selection (Total Commander Parity)
 
 1.5.0 filled in the group-selection commands Total Commander users reach for by
-muscle memory. All of them live in the **Edit** menu, appear in the command
-palette, and are rebindable in Settings ▸ Key Bindings.
+muscle memory. The commands live in the **Edit** menu and are rebindable in
+Settings ▸ Keyboard Shortcuts.
 
 ### Select / Unselect by Pattern
 
@@ -204,8 +190,8 @@ item in the active panel matching a Total Commander-style mask.
 | `report*` | names starting with `report` |
 | `*.* \| *.bak;*.tmp` | everything **except** `.bak` and `.tmp` — `\|` splits include from exclude |
 
-A toast reports how many items the mask matched, so a mask that hits nothing is
-visibly a miss rather than a no-op.
+Matching is case-insensitive. A toast reports how many items the mask matched, so a mask that hits nothing is
+visibly a miss rather than a no-op. The dialog remembers your last ten masks.
 
 ### The Numpad Gray Keys
 
@@ -216,7 +202,6 @@ In the file list the keypad keys do what they do in Total Commander:
 | keypad `+` | Select by Pattern |
 | keypad `−` | Unselect by Pattern |
 | keypad `*` | Invert Selection |
-| `Alt` + keypad `+` | Select Same Extension |
 
 These are matched by keypad key code, not by character, so the top-row `+ − *`
 still flow into type-ahead search where you expect them to.
@@ -225,7 +210,7 @@ still flow into type-ahead search where you expect them to.
 
 **Edit ▸ Select Same Extension** adds every file in the panel sharing the
 cursor item's extension to the selection. Put the cursor on any `.png` and one
-keystroke marks all of them.
+command marks all of them. It has no default shortcut; assign one in Settings ▸ Keyboard Shortcuts if you use it often.
 
 ### Left-Drag Marquee
 
@@ -247,7 +232,7 @@ rows are present: the space below them is part of the table.
 
 ### The Rule
 
-Every file operation in Unifyl follows this decision logic:
+File operations in Unifyl follow this decision logic:
 
 ```
 IF (one or more items are selected)
@@ -297,28 +282,28 @@ The **selectedOrCursorItems** pattern provides the best of both worlds:
 
 1. **For single files**: No need to explicitly select -- just navigate to the file and press the operation key. This is faster than "select, then operate."
 2. **For multiple files**: Select the batch first, then press the operation key once to apply to all of them.
-3. **No ambiguity**: The rule is simple and consistent across all operations. You always know what will be affected.
+3. **No ambiguity**: The rule is simple and consistent. You always know what will be affected.
 
 ---
 
 ## Selection and the Status Bar
 
-The status bar at the bottom of each panel displays selection information:
+The status bar at the bottom of each panel reflects the selection the Total Commander way — marked against total:
 
 ```
-5 items, 2 selected (1.2 MB)
+3 of 41 files, 1 of 6 folders · 12.4 MB of 1.2 GB
 ```
 
 | Component | Description |
 |-----------|-------------|
-| **Total items** | The number of items in the current directory (or visible items if filtered) |
-| **Selected count** | The number of explicitly selected items (0 if no selection) |
-| **Selected size** | The total size of all selected files (only files, not directories unless their size is computed) |
+| **Files** | Marked files against the files in the folder |
+| **Folders** | Marked folders against the folders in the folder |
+| **Size** | Size of the marked items against the size of everything listed |
 
-When no items are selected, the status bar shows only the total item count:
+When nothing is marked, the status bar describes the cursor item instead (name, size and date, with a **Space preview** hint for files). With the cursor on `..`, it shows the folder's totals:
 
 ```
-5 items
+41 files, 6 folders · 1.2 GB
 ```
 
 This provides at-a-glance feedback on your current selection state.
@@ -330,17 +315,18 @@ This provides at-a-glance feedback on your current selection state.
 - **Each tab maintains its own selection.** Switching tabs preserves the selection in the tab you left.
 - **Each panel has independent selection.** Switching focus between panels does not affect either panel's selection.
 - **Selection does not cross tabs or panels.** A file operation applies only to the selection in the active panel's active tab.
+- **Entering another folder clears the tab's marks.** Restore Selection (`Ctrl+Opt+/`) brings them back.
 
 ---
 
 ## Selection and Filters
 
-When a filter is active (`Cmd+F`):
+Unifyl has two filters, and they treat marks differently:
 
-- **Selection applies to visible items only.** You can only select items that pass the current filter.
-- **Previously selected items that are hidden by the filter remain selected** but are not visible and are not affected by operations.
-- **Clearing the filter** reveals previously selected items with their selection intact.
-- **`Cmd+A` (Select All) during a filter** selects only the visible (filtered) items.
+- **The toolbar filter field (`Cmd+F`)** reloads the listing with only the matching names. Selection then applies to what is listed: `Cmd+A` marks only the matching items. Marks on items the filter hides are dropped when the filter is applied, so clearing the filter does not bring them back.
+- **The in-panel filter bar** (opened with `/` in the file list, or by typing when **Typing in the file list filters it** is on in Settings ▸ General) only hides rows. `Cmd+A` marks every item in the folder, including the hidden ones, and marked items that are hidden are still included in file operations. Closing the bar shows them again with their marks.
+
+Entering another folder clears either filter. To mark only the items that match a name, [Select by Pattern](#select--unselect-by-pattern) is the direct route.
 
 ---
 
@@ -348,12 +334,11 @@ When a filter is active (`Cmd+F`):
 
 In thumbnail grid mode (`Ctrl+G`):
 
-- Selection works identically to list mode.
 - `Insert` toggles selection and advances to the next thumbnail.
-- `Space` toggles selection of the current thumbnail.
-- `Cmd+A` selects all visible thumbnails.
-- Selected thumbnails show a visual indicator (e.g., a checkmark overlay or highlighted border).
-- Arrow keys navigate in a 2D grid pattern; `Shift+Arrow` extends selection accordingly.
+- `Cmd+A` selects all items.
+- Arrow keys move the cursor across the grid.
+- `Return` opens the item, `Backspace` goes to the parent folder, and typing jumps to a name.
+- Marked thumbnails are filled with an orange tint; the cursor thumbnail has an accent-coloured ring.
 
 ---
 
@@ -367,9 +352,9 @@ When the Smart Folder cart is displayed in a panel (see [Smart Folders](Smart-Fo
 
 ---
 
-## macOS Tags via Selection
+## macOS Tags and the Cursor
 
-You can apply macOS color tags to selected items (or the cursor item if nothing is selected):
+You can apply a macOS color tag to the **cursor item**. Unlike file operations, tag shortcuts act on the cursor row only, not on the marked items:
 
 | Shortcut | Tag Color |
 |----------|-----------|
@@ -382,7 +367,7 @@ You can apply macOS color tags to selected items (or the cursor item if nothing 
 | `Ctrl+7` | Gray |
 | `Ctrl+0` | Clear all tags |
 
-Tags are written to the macOS extended attributes, so they are visible in Finder and other macOS applications that support tags.
+Applying a colour replaces the item's existing tags with that one tag. Tags are written as Finder tags, so they are visible in Finder and other macOS applications that support tags. Tags apply to local files only, not to items inside an archive or on a remote server.
 
 ---
 
@@ -393,33 +378,32 @@ Tags are written to the macOS extended attributes, so they are visible in Finder
 1. Move cursor to the first file in the range.
 2. Hold `Shift` and press `Down` repeatedly to extend the selection to the last file in the range.
 
+Or click the first file, then Shift+Click the last one.
+
 ### Select specific scattered files
 
-1. Move cursor to the first file.
-2. Press `Space` to select it.
-3. Move cursor to the next desired file.
-4. Press `Space` again.
-5. Repeat for all desired files.
+1. Cmd+Click each file you want.
+
+Or, from the keyboard: move the cursor to a file and press `Insert` (or `Space`, which also previews a file). The cursor moves on to the next row; move it to the next file you want and press the key again.
 
 ### Select all except a few
 
 1. Press `Cmd+A` to select all.
-2. Move cursor to each file you want to exclude.
-3. Press `Space` to deselect it.
+2. Cmd+Click each file you want to exclude (or put the cursor on it and press `Insert`).
 
-### Select all of one type (using filter)
+### Select all of one type
 
-1. Press `Cmd+F` to open the filter.
-2. Type the extension (e.g., `pdf`).
-3. Press `Cmd+A` to select all visible (filtered) items.
-4. Press `Escape` to close the filter (selection persists on the filtered items).
+1. Choose **Edit ▸ Select by Pattern…** (or press keypad `+`).
+2. Type the mask, e.g. `*.pdf`, and confirm.
+
+Or put the cursor on one file of that type and choose **Edit ▸ Select Same Extension**.
 
 ### Quick copy of a single file
 
 1. Move cursor to the file (no selection needed).
 2. Press `F5` to copy to the opposite panel.
 
-> **Tip:** The `Insert` key is the most powerful selection tool for batch operations. Its "toggle and advance" behavior lets you rapidly select a sequence of files with minimal keystrokes.
+> **Tip:** The `Insert` key (or `Space`) is the most powerful selection tool for batch operations. Its "toggle and advance" behavior lets you rapidly select a sequence of files with minimal keystrokes.
 
 ---
 
@@ -428,12 +412,15 @@ Tags are written to the macOS extended attributes, so they are visible in Finder
 | Shortcut | Action | Cursor Movement |
 |----------|--------|-----------------|
 | `Insert` | Toggle selection | Advances to next item |
-| `Space` | Toggle selection | Stays in place |
-| `Shift+Up` | Select and extend up | Moves up |
-| `Shift+Down` | Select and extend down | Moves down |
-| `Cmd+A` | Select all / deselect all | No change |
-| `Cmd+Shift+A` | Invert selection | No change |
+| `Space` | Toggle selection (Quick Look for a file, size for a folder) | Advances to next item |
+| `Shift+Up` | Toggle selection | Moves up |
+| `Shift+Down` | Toggle selection | Moves down |
+| `Cmd+A` | Select all | No change |
+| `Ctrl+Cmd+A` | Deselect all | No change |
+| `Ctrl+Opt+/` | Restore the last cleared selection | No change |
+| `Cmd+Shift+A` / keypad `*` | Invert selection | No change |
+| keypad `+` / keypad `−` | Select / Unselect by Pattern | No change |
 | `Cmd+Click` | Toggle clicked item | Moves to clicked row |
 | `Shift+Click` | Select range to clicked row | Moves to clicked row |
-| `Ctrl+1` through `Ctrl+7` | Apply macOS color tag | No change |
-| `Ctrl+0` | Clear all tags | No change |
+| `Ctrl+1` through `Ctrl+7` | Apply macOS color tag to the cursor item | No change |
+| `Ctrl+0` | Clear the cursor item's tags | No change |

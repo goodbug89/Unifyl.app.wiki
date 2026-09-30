@@ -1,6 +1,8 @@
 # Git Integration
 
-Unifyl provides a comprehensive built-in Git integration that brings essential version control operations directly into your file manager workflow. No need to switch to a separate Git client or terminal -- stage, commit, push, pull, and browse history without ever leaving Unifyl.
+Unifyl provides a built-in Git integration that brings essential version control operations directly into your file manager workflow. No need to switch to a separate Git client or terminal -- stage, commit, push, pull, and browse history without ever leaving Unifyl.
+
+Git integration is part of the Direct edition only. The Mac App Store edition has no Git features (no status dots, branch badge, Git Panel or Git History).
 
 ---
 
@@ -36,9 +38,9 @@ Unifyl's Git integration consists of three interconnected components:
 
 | Component | Purpose | Access |
 |-----------|---------|--------|
-| **Path Bar Git Branch** | Shows the current branch name in the path bar for any directory inside a Git repository | Always visible (Free tier) |
-| **Git Panel** | Full staging, committing, push/pull interface with inline diff | Developer > Git Panel (Pro tier) |
-| **Git History** | Per-file commit log with diff viewer and version restore | Right-click > Git History (Pro tier) |
+| **Path Bar Git Branch** | Shows the current branch name in the path bar when the folder is a repository root | Automatic (Free tier) |
+| **Git Panel** | Staging, committing, push/pull interface with inline diff | Tools > Developer > Git Panel… (Pro tier) |
+| **Git History** | Per-file commit log with diff viewer and version restore | Right-click > Git History... (Pro tier) |
 
 The underlying `GitStatusProvider` actor caches results for 5 seconds to keep the file list responsive, even in large repositories. All Git commands are executed via `/usr/bin/git` in a detached task to avoid blocking the main thread.
 
@@ -46,65 +48,66 @@ The underlying `GitStatusProvider` actor caches results for 5 seconds to keep th
 
 ## Git Status in the Path Bar
 
-When you navigate into a directory that is part of a Git repository, Unifyl automatically detects this and displays the current branch name in the path bar. This feature is available in the Free tier.
+When a local panel shows the root folder of a Git repository (the folder that contains `.git`), Unifyl displays the current branch name in the path bar. This feature is available in the Free tier.
 
 ### How It Works
 
 1. The `GitStatusProvider` actor runs `git rev-parse --git-dir` to determine if the current directory is inside a Git working tree.
-2. If it is, `git branch --show-current` retrieves the active branch name.
-3. The branch name appears as a capsule badge next to the directory path in the path bar.
+2. If it is, `git rev-parse --abbrev-ref HEAD` retrieves the active branch name.
+3. If the folder contains a `.git` entry, the branch name appears as a badge (branch icon + name) in the path bar. Subfolders of a repository show status dots but no branch badge.
 4. Results are cached for 5 seconds to avoid excessive process spawning.
 
 ### Branch Display Format
 
 - **Normal branch**: Displays the branch name (e.g., `main`, `feature/login`)
-- **Detached HEAD**: Displays the abbreviated commit hash
+- **Detached HEAD**: Displays `(detached <short hash>)`
 - **Non-Git directory**: No branch badge is shown
 
 ### File Status Indicators
 
-In the file list, each file that has a Git status receives a colored indicator:
+In the file list, each file that has a Git status receives a small colored dot on its icon:
 
-| Status | Badge | Color | Meaning |
-|--------|-------|-------|---------|
-| Modified | `M` | Orange | File has been changed since the last commit |
-| Added | `A` | Green | New file staged for commit |
-| Deleted | `D` | Red | File has been deleted |
-| Renamed | `R` | Default | File has been renamed |
-| Untracked | `?` | Gray (secondary) | File is not tracked by Git |
-| Conflict | `!` | Purple | File has merge conflicts |
+| Status | Dot color | Meaning |
+|--------|-----------|---------|
+| Modified (`M`) | Yellow | File has been changed since the last commit |
+| Added (`A`) | Green | New file staged for commit |
+| Deleted (`D`) | Red | File has been deleted |
+| Untracked (`?`) | Gray | File is not tracked by Git |
+| Renamed, Copied, Unmerged (`R`, `C`, `U`) | Orange | Other states, including merge conflicts |
+
+A folder that contains changed files gets a dot too. VoiceOver reads the status in words. You can hide the dots with **Settings > General > Show git status dots**.
 
 ---
 
 ## Git Panel
 
-The Git Panel is a full-featured staging and commit interface, comparable to the Git views found in VS Code or Tower. It opens as an independent NSPanel window (via ViewerWindowManager), meaning you can reposition it, resize it, and keep it open alongside your file manager panels.
+The Git Panel is a staging and commit interface. It opens as an independent NSPanel window (via ViewerWindowManager), meaning you can reposition it, resize it, and keep it open alongside your file manager panels.
 
 ### Opening the Git Panel
 
 There are several ways to open the Git Panel:
 
-1. **Menu**: Developer > Git Panel
-2. **Command Palette**: `Cmd+Shift+P`, then type "Git Panel"
-3. **Keyboard shortcut**: Configurable via Settings > Key Bindings
+1. **Menu**: Tools > Developer > Git Panel…
+2. **Keyboard shortcut**: `Opt+Cmd+G` (rebindable in Settings > Keyboard Shortcuts)
+3. **Command Palette**: `Shift+Cmd+P`, then type "Git Panel"
 
-The panel opens for the currently active panel's directory. If that directory is inside a Git repository, the panel loads immediately. If not, you will see a prompt to initialize a new repository.
+The panel opens for the currently active panel's directory. If that directory is inside a Git working tree (checked with `git rev-parse --is-inside-work-tree`), the panel loads immediately. If not, you will see a prompt to initialize a new repository.
 
 ### Branch Display
 
-At the top of the Git Panel toolbar, the current branch name is displayed in a monospaced font inside a capsule-shaped badge:
+In the Git Panel toolbar, the current branch name (from `git branch --show-current`) is displayed in a monospaced font inside a capsule-shaped badge:
 
 ```
 [arrow.triangle.branch icon]  Git Panel    main
 ```
 
-The branch name updates automatically when you refresh the panel or after performing Git operations that may change the branch.
+The branch name updates when you click the refresh button or after performing Git operations. On a detached HEAD no branch badge is shown.
 
 ### Changed Files List
 
-The left side of the Git Panel shows all changed files detected by `git status --porcelain`. Each file entry displays:
+The left side of the Git Panel ("Changed Files") shows all changed files detected by `git status --porcelain -z`. Each file entry displays:
 
-- **Status badge**: A single character (`M`, `A`, `D`, `R`, `?`, `!`) in a monospaced bold font, color-coded by status type
+- **Status badge**: A single character (`M`, `A`, `D`, `R`, `?`, `!`) in a monospaced bold font, color-coded by status type (M orange, A green, D red, ? gray, ! purple for conflicts)
 - **Filename**: The last path component of the file
 - **Relative path**: Shown in a smaller font below the filename
 - **Stage/Unstage button**: A mini bordered button that toggles the file's staging state
@@ -113,7 +116,7 @@ The file count is shown in a capsule badge in the section header. When there are
 
 ### Inline Diff Viewer
 
-The right side of the Git Panel shows a syntax-colored diff for the currently selected file. The diff uses standard `git diff` output with the following color coding:
+The right side of the Git Panel ("Diff Preview") shows a color-coded diff for the currently selected file. The diff uses standard `git diff` output with the following color coding:
 
 | Line prefix | Color | Background | Meaning |
 |-------------|-------|------------|---------|
@@ -142,7 +145,7 @@ Behind the scenes:
 - **Unstage**: Runs `git restore --staged -- <filepath>`
 - **Stage All**: Runs `git add -A`
 
-After each staging operation, the file list and diff view refresh automatically.
+After each staging operation, the file list refreshes automatically.
 
 ### Committing Changes
 
@@ -157,8 +160,8 @@ To commit:
 1. Stage the files you want to include
 2. Type your commit message in the text field
 3. Press the **Commit** button or use `Cmd+Return`
-4. On success, the message field clears and a green "Committed successfully" status message appears for 3 seconds
-5. On failure, a red error message appears
+4. On success, the message field clears and "Committed successfully" appears in the toolbar for 3 seconds
+5. On failure, "Commit failed:" followed by Git's error appears in the toolbar
 
 The Commit button is disabled when:
 - The commit message is empty (whitespace-only counts as empty)
@@ -172,9 +175,8 @@ The toolbar includes Pull and Push buttons:
 - **Push** (`arrow.up.circle` icon): Runs `git push` to the default remote
 
 Both operations:
-- Show a loading state while in progress
-- Display a green success or red error message for 3 seconds
 - Are disabled while another operation is running
+- Show a success or failure message ("Pushed successfully", "Push failed: …", etc.) in the toolbar for 3 seconds
 
 ### Initializing a Repository
 
@@ -195,11 +197,11 @@ The Git History view shows the commit log for a specific file, letting you brows
 
 ### Opening Git History
 
-1. **Right-click a file** in the file list and select "Git History"
-2. **Menu**: Developer > Git History (operates on the selected file)
-3. Available for any file that is tracked in a Git repository
+1. **Right-click a file** in the file list and select "Git History..."
+2. **Menu**: Tools > Developer > Git History… (shows the history of the active panel's current folder)
+3. **Command Palette**: "Git History" (also the current folder)
 
-The history view opens as an independent NSPanel window (minimum 800x500 pixels).
+The history view opens as an independent NSPanel window (minimum 850x500 pixels).
 
 ### Commit List
 
@@ -236,11 +238,11 @@ To restore a file to a previous version:
 
 1. Select the desired commit in the history list
 2. Click the "Restore this version" button
-3. Unifyl retrieves the file content at that commit using `git show <hash>:<relative-path>`
-4. The content is written atomically to the current file location
+3. Unifyl resolves the file's repository path with `git ls-files --full-name` and retrieves its content at that commit using `git show <hash>:<relative-path>`
+4. The content replaces the file on disk (keeping the file's metadata)
 5. The button is disabled while the restore operation is in progress
 
-**Important**: This overwrites the current file on disk. The change will appear as a modification in Git, so you can always undo it by reverting the working tree change.
+**Important**: This overwrites the current file on disk, including uncommitted work. Unifyl keeps a copy of the previous contents first, so you can take the restore back with `Cmd+Z` (Undo File Operation) or from Undo History, where it is listed as "Restored 1 file(s) to an earlier Git revision".
 
 ---
 
@@ -248,15 +250,15 @@ To restore a file to a previous version:
 
 Beyond the Git Panel, Unifyl shows Git status information directly in the main file list:
 
-1. **Status badges**: Each file with a Git status shows a colored badge (M, A, D, etc.) in the file list
-2. **Path bar branch**: The current Git branch is always visible in the path bar
-3. **Automatic refresh**: Status overlays update when you navigate, create, or modify files (cached for 5 seconds)
+1. **Status dots**: Each file with a Git status shows a colored dot on its icon
+2. **Path bar branch**: At a repository root, the current Git branch is shown in the path bar
+3. **Automatic refresh**: Status is re-read each time a local folder loads (cached for 5 seconds)
 
 The `GitStatusProvider` actor provides this data efficiently:
-- Uses `git status --porcelain` for file statuses
-- Uses `git branch --show-current` for the branch name
+- Uses `git status --porcelain=v1` for file statuses
+- Uses `git rev-parse --abbrev-ref HEAD` for the branch name
 - Caches results per directory with a 5-second TTL
-- Supports cache invalidation when file operations occur
+- Skips remote connections
 
 ---
 
@@ -264,10 +266,12 @@ The `GitStatusProvider` actor provides this data efficiently:
 
 | Feature | Tier |
 |---------|------|
-| Git status badges in file list | Free |
+| Git status dots in file list | Free |
 | Branch name in path bar | Free |
 | Git Panel (stage, commit, push, pull) | Pro |
 | Git History (commit log, diff, restore) | Pro |
+
+All of the above are Direct edition only.
 
 ---
 
@@ -275,11 +279,12 @@ The `GitStatusProvider` actor provides this data efficiently:
 
 | Action | Default Shortcut |
 |--------|-----------------|
-| Open Git Panel | Configurable via Settings |
+| Open Git Panel | `Opt+Cmd+G` |
+| Open Git History | None by default (assignable in Settings > Keyboard Shortcuts) |
 | Commit (in Git Panel) | `Cmd+Return` |
 | Close Git Panel | `Esc` |
 | Close Git History | `Esc` |
-| Refresh | Click refresh button |
+| Refresh (Git Panel) | Click refresh button |
 
 ---
 
@@ -289,7 +294,7 @@ The `GitStatusProvider` actor provides this data efficiently:
 
 ![Git Panel](images/git-panel.png)
 
-The Git Panel showing the branch selector, changed files list with status badges, inline diff viewer with color-coded additions and deletions, and the commit bar at the bottom.
+The Git Panel showing the branch badge, changed files list with status badges, inline diff viewer with color-coded additions and deletions, and the commit bar at the bottom.
 
 ### Git History
 
@@ -305,27 +310,29 @@ The Git History window displaying the commit list for a selected file on the lef
 
 - Ensure the directory is inside a Git working tree (not just adjacent to one)
 - Check that `/usr/bin/git` is available on your system (Xcode Command Line Tools must be installed)
-- If the `.git` directory is in a parent folder, navigate to a subdirectory within the working tree
+- You are using the Mac App Store edition, which has no Git features -- use the Direct edition
 
-### Git Panel shows no changes but terminal shows modifications
+### No branch badge in the path bar
 
-- Click the **Refresh** button to clear the cache
-- The GitStatusProvider caches results for 5 seconds; wait and try again
-- Ensure the panel is pointing to the correct directory
+- The badge appears only at the repository root (the folder containing `.git`); navigate up to it
+
+### File list dots don't match the terminal
+
+- Status is cached for 5 seconds; reload the folder after a moment
+- The Git Panel does not use this cache -- click its refresh button to re-run `git status`
 
 ### Push fails with "Authentication required"
 
-- Unifyl runs `git push` using the system Git configuration
-- Ensure your SSH keys or HTTPS credentials are configured in the system keychain or SSH agent
-- The `GIT_TERMINAL_PROMPT` environment variable is set to `0` to prevent interactive prompts that would hang the process
+- Unifyl runs `git push` using the system Git configuration and cannot answer interactive credential prompts
+- Ensure your SSH keys or HTTPS credentials are available without a prompt (for example an SSH agent or the `osxkeychain` credential helper)
 
 ### Diff shows nothing for a staged file
 
 - Staged files use `git diff --cached`. If the file was staged and then modified again, the diff shows only the staged changes
-- Unstage the file to see the working tree diff, or check both views
+- Unstage the file to see the working tree diff
 
 ### "Restore this version" does not work
 
 - The file's relative path must be correctly resolved by `git ls-files --full-name`
-- Binary files may not restore correctly if their content is not valid UTF-8 (the restore uses `String.write`)
+- Binary files may not restore correctly, because the content is handled as UTF-8 text
 - Check write permissions on the target file

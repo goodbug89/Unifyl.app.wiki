@@ -11,13 +11,14 @@ Unifyl provides powerful file inspection tools for examining file structure, ver
    - [Structure Tab](#structure-tab)
    - [Hex Dump Tab](#hex-dump-tab)
    - [Magic Description](#magic-description)
-   - [Metadata Tree](#metadata-tree)
+   - [What X-Ray Analyzes](#what-x-ray-analyzes)
 2. [Checksum Verification](#checksum-verification)
    - [Opening Checksum View](#opening-checksum-view)
    - [Supported Algorithms](#supported-algorithms)
    - [Computing Checksums](#computing-checksums)
    - [Verifying Against a Known Hash](#verifying-against-a-known-hash)
    - [Multiple Files](#multiple-files)
+   - [Checksum Files](#checksum-files)
 3. [File Info (Get Info)](#file-info-get-info)
 4. [Feature Tier](#feature-tier)
 5. [Screenshots](#screenshots)
@@ -27,15 +28,15 @@ Unifyl provides powerful file inspection tools for examining file structure, ver
 
 ## File X-Ray
 
-File X-Ray is Unifyl's deep file inspection tool. It analyzes a file's internal structure and presents it as a navigable metadata tree, revealing details that are normally hidden -- EXIF data in images, codec information in media files, TIFF tags, color profiles, and more.
+File X-Ray is Unifyl's deep file inspection tool. It analyzes a file's internal structure and presents it as a navigable metadata tree, revealing details that are normally hidden -- Mach-O load commands and linked libraries, ZIP entries and compression ratios, EXIF and TIFF tags in images, PDF document metadata, and more.
 
 ### Opening File X-Ray
 
-1. **Menu**: Tools > File X-Ray
+1. **Menu**: Tools ▸ File X-Ray…
 2. **Command Palette**: `Cmd+Shift+P`, type "File X-Ray"
-3. **Context menu**: Right-click a file > "File X-Ray"
+3. **Context menu**: Right-click a file > "X-Ray..."
 
-The X-Ray view opens as an independent floating panel with the filename in the header: "File X-Ray: example.jpg"
+The X-Ray view opens as a sheet with the filename in the header: "File X-Ray: example.jpg"
 
 ### Structure Tab
 
@@ -47,55 +48,36 @@ The default tab shows a hierarchical tree of metadata extracted from the file. E
 | **Label** | The metadata key name in monospaced font (e.g., "PixelWidth", "ColorModel") |
 | **Value** | The metadata value in monospaced caption font, right-aligned and in secondary color |
 
-The tree supports expand/collapse for nested metadata groups. Common top-level groups include:
-
-#### Image Files
-
-- **Image Info**: Pixel dimensions, DPI, color space, bit depth, alpha channel
-- **EXIF**: Camera model, exposure time, aperture, ISO, focal length, date taken, GPS
-- **TIFF**: Orientation, compression, software, make/model
-- **JFIF**: Version, density units, thumbnail dimensions
-- **ICC Profile**: Color profile name, color space, rendering intent
-
-#### Media Files
-
-- **Video Track**: Codec, frame rate, resolution, bit rate, duration
-- **Audio Track**: Codec, sample rate, channels, bit depth, bit rate
-- **Container**: Format name, duration, creation date
-
-#### PDF Files
-
-- **Document Info**: Title, author, creator, producer, creation/modification dates
-- **Page Info**: Page count, page dimensions, media box
-
-#### Archive Files
-
-- **Archive**: Entry count, compression method, total uncompressed size
+The tree supports expand/collapse for nested metadata groups. What appears depends on the file type — see [What X-Ray Analyzes](#what-x-ray-analyzes).
 
 ### Hex Dump Tab
 
-Switch to the "Hex Dump" tab to see a raw hex dump of the file's first bytes. This provides a quick look at the file header without opening the full Hex Editor. The hex dump uses the same three-column format (offset, hex bytes, ASCII) as the Hex Editor.
+Switch to the "Hex Dump" tab to see a raw hex dump of the file's first 4 KB. This provides a quick look at the file header without opening the full Hex Editor. The hex dump uses the same three-column format (offset, hex bytes, ASCII) as the Hex Editor.
 
 ### Magic Description
 
-At the top-right of the X-Ray header, a capsule badge displays the file's magic description -- a human-readable identification of the file type based on its content (not just its extension). For example:
+At the top-right of the X-Ray header, a capsule badge displays the file's magic description -- an identification of the file type from its first bytes (not its extension). The recognized signatures are:
 
-- "JPEG image data, JFIF standard"
-- "PDF document, version 1.7"
-- "Mach-O 64-bit executable arm64"
-- "Zip archive data"
+- "Mach-O (32-bit)", "Mach-O (64-bit)", "Mach-O (64-bit, LE)", "Mach-O (32-bit, LE)", "Mach-O Universal Binary"
+- "ZIP Archive", "GZIP Archive", "BZ2 Archive", "7-Zip Archive"
+- "PDF Document", "PNG Image", "JPEG Image", "GIF Image", "ELF Binary"
 
-### Metadata Tree
+Anything else shows as "Unknown (magic: XX XX XX XX)" with the first four bytes; a folder shows "Directory" and a file under 4 bytes "Empty or too small"
 
-The metadata tree is populated by analyzing the file using Apple's framework APIs:
+### What X-Ray Analyzes
 
-- **Images**: `CGImageSource` with `CGImageSourceCopyPropertiesAtIndex` extracts all EXIF, TIFF, IPTC, GPS, and ICC profile data
-- **PDFs**: `PDFDocument` API extracts document attributes and page information
-- **Media files**: `AVAsset` provides track information, codec details, and container metadata
-- **Archives**: Unifyl's `ArchiveEngine` reads archive headers for entry counts and compression info
-- **All files**: Basic `URLResourceValues` provides file system metadata (size, dates, permissions, type identifier)
+The analyzer is chosen by the file's content or extension:
 
-Each metadata dictionary is recursively converted into `XRayNode` objects, which form the tree structure. Nodes have:
+| File | Tree contents |
+|------|---------------|
+| **Mach-O binaries** (detected by header) | For universal binaries, each architecture with its offset and size; for each slice: Architecture, File Type, number and size of Load Commands, Flags, and a list of load commands with segment names, linked library paths and versions, rpaths, UUID, minimum OS version and entry point |
+| **ZIP / JAR / IPA** | Entry count, and up to 500 entries with uncompressed size and compression ratio |
+| **Images** (PNG, JPEG, HEIC, TIFF, GIF, BMP, WebP) | **Image Info** (frame count, type, dimensions, DPI, bit depth, color model, alpha), **EXIF Data** and **TIFF Metadata** — every key the image carries |
+| **PDF** | Page count; **Metadata** (title, author, subject, creator, producer, created, modified); **Pages** — size in points of the first 10 pages |
+| **DMG / ISO** | UDIF disk image details: total file size, data and resource fork sizes (or a note when the file lacks the UDIF trailer) |
+| **Everything else** | **File Attributes** (size, created, modified, type) and **Magic Bytes** — the first 256 bytes in hex |
+
+Each result is a tree of `XRayNode` objects. Nodes have:
 - A label (the key name)
 - An optional value (the formatted metadata value)
 - Optional children (for nested dictionaries)
@@ -110,27 +92,24 @@ The Checksum Verification tool computes cryptographic hash values for one or mor
 ### Opening Checksum View
 
 1. **Select one or more files** in the file list
-2. **Menu**: Tools > Checksum
-3. **Context menu**: Right-click selected files > "Checksum"
-4. **Command Palette**: `Cmd+Shift+P`, type "Checksum"
+2. **Menu**: Tools ▸ Checksum…
+3. **Command Palette**: `Cmd+Shift+P`, type "Checksum Verification"
 
-The checksum view opens as a floating panel (minimum 600x360 pixels).
+The checksum view opens as a sheet (minimum 600x360 points).
 
 ### Supported Algorithms
 
-Unifyl supports 7 checksum algorithms via the `ChecksumEngine` (in the UnifylCore package):
+Unifyl supports 5 checksum algorithms via the `ChecksumEngine` (in the UnifylCore package):
 
-| Algorithm | Output Length | Speed | Use Case |
-|-----------|-------------|-------|----------|
-| **CRC32** | 8 hex chars | Fastest | Quick error detection, not cryptographic |
-| **MD5** | 32 hex chars | Fast | Legacy compatibility (not recommended for security) |
-| **SHA-1** | 40 hex chars | Fast | Legacy compatibility (deprecated for security) |
-| **SHA-256** | 64 hex chars | Medium | General-purpose integrity verification (default) |
-| **SHA-512** | 128 hex chars | Medium | Higher security margin |
-| **SHA3-256** | 64 hex chars | Medium | Modern standard, quantum-resistant design |
-| **Blake3** | 64 hex chars | Fastest | Modern, parallelizable, excellent performance |
+| Algorithm | Output Length | Use Case |
+|-----------|-------------|----------|
+| **CRC32** | 8 hex chars | Quick error detection, not cryptographic; saved as `.sfv` |
+| **MD5** | 32 hex chars | Legacy compatibility (not recommended for security) |
+| **SHA-1** | 40 hex chars | Legacy compatibility (deprecated for security) |
+| **SHA-256** | 64 hex chars | General-purpose integrity verification (default) |
+| **SHA-512** | 128 hex chars | Higher security margin |
 
-The algorithm is selected using a segmented picker. **SHA-256 is the default**.
+The algorithm is selected using a segmented picker. **SHA-256 is the default**. Switching the algorithm clears the previous results, so a hash is never shown next to the wrong algorithm.
 
 ### Computing Checksums
 
@@ -142,17 +121,17 @@ The algorithm is selected using a segmented picker. **SHA-256 is the default**.
    - **Hash value** in monospaced font
    - A **Copy** button to copy the hash to the clipboard
 
-The computation runs asynchronously and does not block the UI. The "Computing..." text and progress indicator appear in the toolbar during the operation.
+The computation runs asynchronously and does not block the UI. The "Computing…" text and progress indicator appear in the toolbar during the operation. A file that cannot be read shows its error in place of a hash.
 
 ### Verifying Against a Known Hash
 
 When only a single file is selected, an additional "Verify" section appears below the results:
 
 1. Paste or type the expected hash value into the verification text field
-2. The tool compares the computed hash with the provided value (case-insensitive)
+2. Click **Verify** — the tool compares the computed hash with the provided value (case-insensitive)
 3. Results:
-   - **Match**: Green checkmark indicator
-   - **Mismatch**: Red X indicator
+   - **Match**: Green "Hashes match"
+   - **Mismatch**: Red "Hashes do NOT match"
 
 This is useful for verifying downloaded files against published checksums from software distributors.
 
@@ -164,26 +143,37 @@ When multiple files are selected:
 - The verification section is hidden (it only works with single files)
 - Progress reflects overall completion across all files
 
+### Checksum Files
+
+Two toolbar buttons work with checksum list files, as in Total Commander:
+
+- **Save…** writes the computed hashes to a checksum file named `checksums.<ext>` by default — `.sfv` for CRC32, otherwise `.md5`, `.sha1`, `.sha256` or `.sha512`
+- **Verify File…** opens an existing `.sfv` / `.md5` / `.sha256` (etc.) file and checks every file it lists, relative to the checksum file's folder. Each entry is marked **OK**, **MISMATCH**, **MISSING** or **ERROR**, with a summary such as "12/12 verified OK · against checksums.sha256". Checksum files over 16 MB are refused.
+
 ---
 
 ## File Info (Get Info)
 
-Unifyl provides access to macOS's native Get Info panel:
+Unifyl has its own Get Info sheet:
 
-- **Keyboard shortcut**: `Cmd+I`
-- **Menu**: File > Get Info
+- **Keyboard shortcut**: `Cmd+I` (or `Opt+Return`)
+- **Menu**: File ▸ Get Info
+- **Context menu**: Right-click > "Get Info"
 
-This opens the standard Finder "Get Info" window for the selected file, showing:
+For a single item it shows:
 
-- General information (kind, size, location, creation/modification dates)
-- More Info (for media files: dimensions, codec, etc.)
-- Name & Extension
-- Comments
-- Open With (default application)
-- Preview
-- Sharing & Permissions
+- Kind
+- Size (with the exact byte count; a folder's size is calculated)
+- Where (the containing folder)
+- Created and Modified dates
+- Permissions
+- Tags
+- Links to (for a symbolic link, or "Broken link")
+- Hidden (when the item is hidden)
 
-This is equivalent to right-clicking a file in Finder and selecting "Get Info." Unifyl delegates to the system for this functionality to maintain consistency with macOS behavior.
+With several items marked it shows the selection count (files and folders), the total size, and where they are.
+
+A **Reveal in Finder** button shows the item in Finder. To change permissions or attributes, use **File ▸ File Permissions…** (`Cmd+Opt+I`) or **Change Attributes…** (`Cmd+Opt+A`).
 
 ---
 
@@ -203,7 +193,7 @@ This is equivalent to right-clicking a file in Finder and selecting "Get Info." 
 
 ![File X-Ray](images/file-xray.png)
 
-The File X-Ray view showing a hierarchical metadata tree for a JPEG image. The tree is expanded to show Image Info (PixelWidth: 4032, PixelHeight: 3024), EXIF data (ExposureTime: 1/120, FNumber: 1.8, ISOSpeedRatings: 50), and TIFF metadata. The magic description "JPEG image data" appears in a capsule badge in the header. The segmented control at top switches between Structure and Hex Dump tabs.
+The File X-Ray view showing a hierarchical metadata tree for a JPEG image. The tree is expanded to show Image Info (Dimensions: 4032 x 3024 px), EXIF data (ExposureTime, FNumber, ISOSpeedRatings), and TIFF metadata. The magic description "JPEG Image" appears in a capsule badge in the header. The segmented control at top switches between Structure and Hex Dump tabs.
 
 ### Checksum Verification
 
@@ -223,7 +213,7 @@ The Checksum Verification view with the algorithm segmented picker set to SHA-25
 
 ### Checksum computation is slow
 
-- Large files take longer to hash. Blake3 is the fastest algorithm; try switching to it for large files
+- Large files take longer to hash. CRC32 is the cheapest to compute if you only need to detect accidental corruption
 - The computation runs off the main thread, so the UI remains responsive
 - SSD vs HDD: disk I/O speed is the primary bottleneck for large files
 
@@ -233,8 +223,8 @@ The Checksum Verification view with the algorithm segmented picker set to SHA-25
 - Check for trailing whitespace in the pasted hash value
 - Some publishers use uppercase hashes; Unifyl compares case-insensitively, but double-check the hash length matches the algorithm
 
-### File X-Ray magic description is missing
+### File X-Ray magic description says "Unknown"
 
-- The magic description requires the file to have recognizable header bytes
-- Empty files or files with unrecognized headers will show no description
-- Renamed files (e.g., a JPEG renamed to .txt) will still be correctly identified by their header bytes
+- The badge recognizes only the signatures listed under [Magic Description](#magic-description); other formats show "Unknown (magic: …)" with the first four bytes
+- Files under 4 bytes show "Empty or too small"
+- Renamed files (e.g., a JPEG renamed to .txt) are still identified by their header bytes, but the Structure tab picks its analyzer partly by extension, so such a file gets the generic File Attributes / Magic Bytes view

@@ -1,6 +1,6 @@
 # Themes and Customization
 
-Unifyl offers a comprehensive theming and visual customization system. From 12 built-in themes to a full custom theme editor, file type color coding, and SVG icon packs, you can tailor every visual aspect of the application to your preferences.
+Unifyl offers a theming and visual customization system. From 12 built-in themes to a custom theme editor, file type color coding, and file icon themes, you can tailor how the application looks.
 
 ![Theme Editor](images/theme-editor.png)
 
@@ -9,30 +9,28 @@ Unifyl offers a comprehensive theming and visual customization system. From 12 b
 ## Table of Contents
 
 - [Overview](#overview)
-- [Dark, Light, and Auto Mode](#dark-light-and-auto-mode)
+- [Light, Dark, and Automatic](#light-dark-and-automatic)
 - [Built-in Themes](#built-in-themes)
-- [Custom Theme Editor](#custom-theme-editor)
+- [Theme Editor](#theme-editor)
   - [Opening the Theme Editor](#opening-the-theme-editor)
-  - [Color Tokens](#color-tokens)
+  - [Theme List](#theme-list)
+  - [Color Fields](#color-fields)
+  - [Contrast Checks](#contrast-checks)
   - [Live Preview](#live-preview)
-  - [Creating a Theme from Scratch](#creating-a-theme-from-scratch)
-  - [Editing an Existing Theme](#editing-an-existing-theme)
+  - [Creating a Theme](#creating-a-theme)
+  - [Editing a Built-in Theme](#editing-a-built-in-theme)
 - [Theme Export and Import (.ultratheme)](#theme-export-and-import-ultratheme)
   - [Exporting a Theme](#exporting-a-theme)
   - [Importing a Theme](#importing-a-theme)
-  - [Community Sharing](#community-sharing)
+  - [File Format](#file-format)
 - [File Type Color Coding](#file-type-color-coding)
-  - [Default Color Assignments](#default-color-assignments)
+  - [Categories](#categories)
   - [Customizing File Colors](#customizing-file-colors)
-  - [Color Coding Rules](#color-coding-rules)
-- [SVG Icon Packs](#svg-icon-packs)
+- [Icon Themes](#icon-themes)
   - [Built-in Icon Themes](#built-in-icon-themes)
-  - [Icon Theme Presets (100+)](#icon-theme-presets-100)
-  - [Downloading Icon Themes from GitHub](#downloading-icon-themes-from-github)
-  - [Icon Theme Management](#icon-theme-management)
-  - [Custom SVG Icons](#custom-svg-icons)
-- [Font Customization](#font-customization)
-- [Toolbar Customization](#toolbar-customization)
+  - [Popular Icon Themes (100)](#popular-icon-themes-100)
+  - [External Icon Themes](#external-icon-themes)
+- [Font Size](#font-size)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 
 ---
@@ -43,165 +41,122 @@ Unifyl's visual customization is organized into several layers:
 
 | Layer | What It Controls | Where to Configure |
 |-------|-----------------|-------------------|
-| **Appearance mode** | Light/Dark/Auto | Settings > General or system menu bar |
-| **Theme** | Overall color scheme (backgrounds, text, accents) | Settings > Themes or View menu |
-| **File colors** | Per-file-type text colors in file list | Settings > File Colors |
-| **Icon theme** | File and folder icons | Settings > Icon Themes |
-| **Font** | File list and viewer fonts | Settings > General |
-| **Toolbar** | Which buttons appear in the toolbar | View > Customize Toolbar |
+| **Theme** | Overall color scheme (backgrounds, text, accent, selection) — and with it light or dark appearance | Toolbar **⋯ ▸ Theme**, the Command Palette, or View ▸ Theme Editor… |
+| **File colors** | Per-file-type filename colors in the file list | Settings ▸ File Colors |
+| **Icon theme** | File and folder icons in the file list | Settings ▸ Icon Themes |
+| **Font size** | File list row text size | Settings ▸ General ▸ File List Display, or View ▸ Increase / Decrease Font Size |
 
-All customization changes take effect immediately with no restart required.
+All changes take effect immediately with no restart required.
 
 ---
 
-## Dark, Light, and Auto Mode
+## Light, Dark, and Automatic
 
-Unifyl supports three appearance modes:
+There is no separate appearance switch: each built-in theme is either a light or a dark theme, and one theme — **macOS (Automatic)** — follows the system appearance and switches between light and dark with it.
 
-| Mode | Behavior |
-|------|----------|
-| **Light** | Always use light appearance regardless of system setting |
-| **Dark** | Always use dark appearance regardless of system setting |
-| **Auto** | Follow macOS system appearance (switches automatically) |
-
-**Changing appearance mode:**
-
-- **Settings:** Settings > General > Appearance
-- **Menu:** View > Appearance > Light / Dark / Auto
-- **Command Palette:** Cmd+Shift+P, type "Appearance"
-
-Each built-in theme provides both light and dark variants. When in Auto mode, the theme automatically switches between its light and dark variant as the system appearance changes.
+When you create a custom theme, you choose its **Appearance** (Dark or Light) in the Theme Editor.
 
 ---
 
 ## Built-in Themes
 
-Unifyl ships with 12 carefully crafted themes, each with light and dark variants:
+Unifyl ships with 12 built-in themes:
 
-| # | Theme Name | Description | Primary Accent |
-|---|-----------|-------------|----------------|
-| 1 | **Default** | Clean, macOS-native feel with system colors | System Blue |
-| 2 | **Classic Navy** | Traditional file manager aesthetic, deep navy backgrounds | Navy Blue |
-| 3 | **Midnight** | Pure dark theme with high contrast | Electric Blue |
-| 4 | **Nord** | Based on the popular Nord color palette, muted arctic tones | Nord Frost Blue |
-| 5 | **Solarized Light** | Ethan Schoonover's Solarized palette, warm tones | Solarized Yellow |
-| 6 | **Solarized Dark** | Solarized dark variant, easy on eyes for long sessions | Solarized Cyan |
-| 7 | **Monokai** | Inspired by the classic Monokai editor theme | Monokai Pink |
-| 8 | **Dracula** | Based on the Dracula color scheme, rich purples | Dracula Purple |
-| 9 | **One Dark** | Atom One Dark inspired, balanced contrast | One Dark Blue |
-| 10 | **Gruvbox** | Retro groove color scheme, warm earth tones | Gruvbox Orange |
-| 11 | **Catppuccin** | Pastel color palette, soothing and modern | Catppuccin Mauve |
-| 12 | **Tokyo Night** | Inspired by Tokyo city lights, cool blues and purples | Tokyo Night Blue |
+| # | Theme Name | Appearance | Accent |
+|---|-----------|------------|--------|
+| 1 | **macOS (Automatic)** | Follows the system | System accent |
+| 2 | **Midnight** | Dark | `#9B72CF` |
+| 3 | **Nord** | Dark | `#88C0D0` |
+| 4 | **Solarized Dark** | Dark | `#2AA198` |
+| 5 | **Solarized Light** | Light | `#268BD2` |
+| 6 | **Dracula** | Dark | `#FF79C6` |
+| 7 | **One Dark** | Dark | `#61AFEF` |
+| 8 | **Gruvbox** | Dark | `#D79921` |
+| 9 | **Rosé Pine** | Dark | `#EB6F92` |
+| 10 | **GitHub Light** | Light | `#0969DA` |
+| 11 | **High Contrast** | Dark | `#FFD60A` |
+| 12 | **Unifyl Dark Pro** (default) | Dark | `#6366F1` |
 
 **Switching themes:**
 
-- **Settings:** Settings > Themes > select from the grid
-- **Menu:** View > Theme > (theme name)
-- **Command Palette:** Cmd+Shift+P, type theme name
-- **Keyboard:** No default shortcut, but can be assigned in Settings > Keyboard Shortcuts
-
-Each theme in the Settings grid shows a small preview swatch with the key colors, so you can visually compare before switching.
+- **Toolbar:** the **⋯** overflow menu ▸ **Theme** lists the built-in themes and your custom themes; the active one has a checkmark
+- **Command Palette:** Cmd+Shift+P, type "Theme:" followed by the theme name (for example "Theme: Nord")
+- **Theme Editor:** right-click a theme in the sidebar ▸ **Apply**
 
 ---
 
-## Custom Theme Editor
+## Theme Editor
 
-The Custom Theme Editor provides full control over every color in Unifyl's interface.
+The Theme Editor lets you create your own themes from scratch or from any built-in theme.
 
 ![Theme Editor](images/theme-editor.png)
 
 ### Opening the Theme Editor
 
-- **Settings:** Settings > Themes > click **Edit** on any theme, or click **Create New Theme**
-- **Menu:** View > Theme > Edit Theme...
+- **Menu:** View ▸ Theme Editor…
+- **Keyboard:** Cmd+Opt+Shift+T
+- **Toolbar:** **⋯** ▸ Theme ▸ Theme Editor...
 - **Command Palette:** Cmd+Shift+P, type "Theme Editor"
 
-### Color Tokens
+It opens as an independent window; opening it again brings the existing window to the front.
 
-The theme system uses 20+ color tokens that control different parts of the interface. Each token can be set independently for both Light and Dark appearances.
+The header has a **Live Apply** switch (when on, every color change is applied to the running app instantly) and **Import...** / **Export** buttons.
 
-**Background colors:**
+### Theme List
 
-| Token | Controls |
+The sidebar has two sections:
+
+- **Built-in Presets** — the 12 built-in themes. Selecting one loads its colors into the editor. Right-click for **Apply** or **Duplicate as Custom Theme**.
+- **Custom Themes** — themes you created or imported. Right-click for **Apply** or **Delete**.
+
+The active theme carries an **ACTIVE** badge. The **+** button at the bottom creates a new custom theme.
+
+### Color Fields
+
+Each theme has a **Theme Name**, an **Appearance** (Dark or Light) and the following colors. Every color has a color well and a hex text field.
+
+**Chrome Colors:**
+
+| Field | Controls |
 |-------|----------|
-| `background.primary` | Main window background |
-| `background.secondary` | Secondary panels (sidebar, info bar) |
-| `background.tertiary` | Nested panels, popovers |
-| `background.selected` | Selected row/item background |
-| `background.hover` | Hovered row/item background |
-| `background.toolbar` | Toolbar background |
-| `background.statusBar` | Status bar background |
+| **Accent** | Accent color (buttons, active indicators) |
+| **Background** | Main background |
+| **Surface** | Panels and bars on top of the background |
+| **Selection** | Selection color (the Preview draws marked filenames in it) |
+| **Alt Row** | Alternate row background |
+| **Cursor** | Cursor row highlight |
+| **Text Primary** | Main text (filenames) |
+| **Text Secondary** | Secondary text (sizes, dates) |
 
-**Text colors:**
+**File Category Colors** (optional): **Folder**, **Image Files**, **Archives**, **Documents**, **Executables**, **Hidden Files**. When the theme is applied, the first five replace those categories' colors in Settings ▸ File Colors; Hidden Files is stored in the theme but not applied to the file list. For the other categories (spreadsheets, presentations, code, audio, video, fonts and more), the **Open File Type Colors…** link opens Settings.
 
-| Token | Controls |
-|-------|----------|
-| `text.primary` | Main text (filenames, content) |
-| `text.secondary` | Secondary text (file sizes, dates, metadata) |
-| `text.disabled` | Disabled/grayed out text |
-| `text.accent` | Links, interactive text |
-| `text.selected` | Text color when selected |
+At the bottom:
 
-**Border and separator colors:**
+- **Save Changes** — save without activating
+- **Apply as Active Theme** — save and make it the app theme
+- **Reset to Defaults** — reset every color (the name is kept)
 
-| Token | Controls |
-|-------|----------|
-| `border.primary` | Panel borders, dividers |
-| `border.focused` | Focused element border |
-| `border.subtle` | Subtle separators between rows |
+### Contrast Checks
 
-**Accent and semantic colors:**
-
-| Token | Controls |
-|-------|----------|
-| `accent.primary` | Primary accent color (buttons, active indicators) |
-| `accent.secondary` | Secondary accent (badges, counts) |
-| `semantic.success` | Success indicators (green) |
-| `semantic.warning` | Warning indicators (yellow) |
-| `semantic.error` | Error indicators (red) |
-| `semantic.info` | Info indicators (blue) |
-
-**File list specific:**
-
-| Token | Controls |
-|-------|----------|
-| `fileList.alternateRow` | Alternate row background (zebra striping) |
-| `fileList.gridLine` | Grid line color between columns |
-| `fileList.headerBackground` | Column header background |
-| `fileList.headerText` | Column header text color |
+Below the chrome colors, the editor checks the palette as you edit and warns when primary text on the cursor row or secondary text on the background falls below a 4.5:1 contrast ratio, or when the surface is indistinguishable from the background. When nothing is wrong it reads "Contrast checks pass."
 
 ### Live Preview
 
-As you modify any color token, the preview pane on the right side of the Theme Editor updates in real-time. The preview shows a miniature representation of:
+The **Preview** pane shows sample file list rows drawn with the theme's colors: a marked folder (in the selection color), a folder under the cursor (cursor highlight), and several files (an image, an archive, a Markdown file, a shell script and a hidden file) in their category colors.
 
-- File list with sample files (folders, images, code files, documents)
-- Toolbar with sample buttons
-- Status bar with sample text
-- Selected and hovered states
-- Path bar / breadcrumb
-
-This lets you see exactly how your changes look before applying them.
-
-### Creating a Theme from Scratch
+### Creating a Theme
 
 1. Open the Theme Editor
-2. Click **Create New Theme**
-3. Enter a theme name
-4. Optionally select a base theme to start from (or start with all defaults)
-5. Modify color tokens using the color picker for each token
-6. Toggle between Light and Dark tabs to set colors for both appearances
-7. Click **Save**
+2. Click **+** at the bottom of the sidebar
+3. Enter a **Theme Name** and pick the **Appearance**
+4. Adjust the colors
+5. Click **Save Changes**, or **Apply as Active Theme** to use it right away
 
-The new theme appears in your theme list and can be selected like any built-in theme.
+The new theme appears under **Custom Themes** and in the toolbar's Theme menu.
 
-### Editing an Existing Theme
+### Editing a Built-in Theme
 
-1. Select the theme you want to modify
-2. Click **Edit** (or double-click the theme swatch)
-3. Modify colors as desired
-4. Click **Save** to update the theme, or **Save As** to create a copy
-
-**Note:** Built-in themes cannot be overwritten. Clicking **Edit** on a built-in theme automatically creates a copy with "(Custom)" appended to the name.
+Built-in themes are never modified. Select one in **Built-in Presets**, change its colors, and save — the result is stored as a new custom theme named "*Theme Name* (Copy)". **Duplicate as Custom Theme** in the right-click menu does the same without editing first.
 
 ---
 
@@ -209,325 +164,150 @@ The new theme appears in your theme list and can be selected like any built-in t
 
 ### Exporting a Theme
 
-To share your custom theme:
-
-1. Open Settings > Themes
-2. Right-click the theme you want to export
-3. Select **Export Theme...**
-4. Choose a save location
-5. The theme is saved as a `.ultratheme` file
-
-The `.ultratheme` file is a JSON-based format containing:
-- Theme name and metadata (author, description, version)
-- All color tokens for both Light and Dark appearances
-- Optional preview image
-
-**File structure example:**
-
-```json
-{
-  "name": "My Custom Theme",
-  "author": "Your Name",
-  "description": "A warm, earthy theme for comfortable file browsing",
-  "version": "1.0",
-  "appearance": {
-    "light": {
-      "background.primary": "#FAFAF5",
-      "background.secondary": "#F0EDE5",
-      "text.primary": "#2D2A24",
-      "accent.primary": "#B87333"
-    },
-    "dark": {
-      "background.primary": "#1E1C18",
-      "background.secondary": "#2A2720",
-      "text.primary": "#E8E4DB",
-      "accent.primary": "#D4944C"
-    }
-  }
-}
-```
+1. Open the Theme Editor
+2. Select the theme you want to share
+3. Click **Export** in the header
+4. Choose a save location — the file is named `<Theme Name>.ultratheme`
 
 ### Importing a Theme
 
-To install a theme from a `.ultratheme` file:
+1. Open the Theme Editor
+2. Click **Import...** in the header
+3. Select a `.ultratheme` file
 
-1. Double-click the `.ultratheme` file in Finder or Unifyl (auto-imports)
-2. Or: Settings > Themes > click **Import Theme** button > select the file
+The imported theme is added under **Custom Themes** (with a new internal id, so it never collides with an existing one) and opened in the editor. Themes exported by older versions of Unifyl are still accepted; missing colors are derived from the ones present.
 
-After importing, the theme appears in your theme list and can be selected immediately.
+### File Format
 
-### Community Sharing
+A `.ultratheme` file is plain JSON with the theme's fields:
 
-The `.ultratheme` format is designed for sharing. You can:
-- Share themes via email, messaging, or file sharing
-- Post themes to community forums or GitHub repositories
-- Browse and download community-created themes
+```json
+{
+  "id": "0F4C1C7E-8A63-4E0B-9D41-2B7C5E8A1F20",
+  "name": "My Custom Theme",
+  "scheme": "dark",
+  "accentHex": "#4A9EE0",
+  "backgroundHex": "#16181D",
+  "surfaceHex": "#1F232B",
+  "selectionHex": "#2D3340",
+  "altRowHex": "#1A1D24",
+  "cursorHex": "#4A9EE0",
+  "textPrimaryHex": "#E5E9F0",
+  "textSecondaryHex": "#8F9AB0",
+  "folderColorHex": "#89B4FA",
+  "imageFileHex": "#F5C2E7",
+  "archiveFileHex": "#F38BA8",
+  "documentFileHex": "#A6E3A1",
+  "executableFileHex": "#FAB387",
+  "hiddenFileHex": "#6C7086"
+}
+```
+
+`scheme` is `"dark"` or `"light"`. The six file-category fields are optional.
 
 ---
 
 ## File Type Color Coding
 
-File type color coding assigns different text colors to files based on their type, making it easy to visually distinguish file categories at a glance in the file list.
+File type color coding gives filenames in the file list a different color by file category, so file types stand out at a glance.
 
-### Default Color Assignments
+### Categories
 
-| File Category | Default Color (Dark) | Default Color (Light) | Extensions |
-|--------------|---------------------|----------------------|------------|
-| **Folders** | White (bold) | Black (bold) | (directories) |
-| **Executables** | Green | Dark Green | `.app`, `.exe`, `.sh`, `.command`, `.bat` |
-| **Images** | Magenta | Purple | `.jpg`, `.png`, `.gif`, `.tiff`, `.heic`, `.svg`, `.webp`, `.bmp`, `.ico`, `.psd` |
-| **Videos** | Pink | Dark Pink | `.mp4`, `.mov`, `.avi`, `.mkv`, `.webm`, `.flv`, `.wmv` |
-| **Audio** | Cyan | Teal | `.mp3`, `.flac`, `.wav`, `.aac`, `.ogg`, `.m4a`, `.aiff`, `.wma` |
-| **Archives** | Red | Dark Red | `.zip`, `.7z`, `.tar`, `.gz`, `.bz2`, `.xz`, `.rar`, `.zst`, `.dmg`, `.iso` |
-| **Documents** | Blue | Dark Blue | `.pdf`, `.doc`, `.docx`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.pages`, `.numbers`, `.key` |
-| **Code** | Yellow | Dark Yellow | `.swift`, `.py`, `.js`, `.ts`, `.java`, `.c`, `.cpp`, `.rs`, `.go`, `.rb`, `.php` |
-| **Data** | Orange | Dark Orange | `.json`, `.yaml`, `.xml`, `.csv`, `.sql`, `.db`, `.sqlite` |
-| **Config** | Gray | Dark Gray | `.env`, `.ini`, `.conf`, `.cfg`, `.toml`, `.plist` |
-| **Text** | Default | Default | `.txt`, `.md`, `.rtf`, `.log` |
-| **System/Hidden** | Dim Gray | Light Gray | `.DS_Store`, `.gitignore`, dotfiles |
-| **Symlinks** | Italic + Cyan | Italic + Teal | (any symlinked file) |
+Settings ▸ File Colors lists 13 categories:
+
+| Category | Examples |
+|----------|----------|
+| **Folders** | (directories) |
+| **Images** | png, jpg, gif... |
+| **Videos** | mp4, mov, mkv... |
+| **Audio** | mp3, flac, wav... |
+| **Documents** | pdf, doc, txt... |
+| **Spreadsheets** | xls, csv... |
+| **Presentations** | ppt, keynote... |
+| **Source Code** | swift, py, js... |
+| **Archives** | zip, tar, dmg... |
+| **Executables** | app, exe... |
+| **Fonts** | ttf, otf... |
+| **System** | plist, log, conf... |
+| **Other Files** | everything else |
+
+Each category has separate default colors for light and dark appearance, chosen to stay readable on that background (for example, folders are bright gold on dark themes and dark amber on light ones).
 
 ### Customizing File Colors
 
-To customize file type colors:
+1. Open **Settings ▸ File Colors**
+2. Click a category's color well to open the macOS color picker
+3. Pick a color — the change applies immediately to all file lists
 
-1. Open **Settings > File Colors**
-2. Each file category is listed with a color swatch
-3. Click the color swatch to open the macOS color picker
-4. Select a new color
-5. Changes apply immediately to all file lists
+A color you pick replaces that category's default in both light and dark appearance. **Reset to Defaults** restores the built-in colors. Applying a custom theme that sets file category colors (see [Color Fields](#color-fields)) also updates these settings.
 
-**Per-category toggle:** Each category has an on/off toggle. Turning off a category makes those files use the default text color instead of the category color.
-
-**Custom categories:** You can create custom color rules:
-
-1. Click **Add Rule** at the bottom of the File Colors settings
-2. Enter a pattern (e.g., `*.test.js`, `Makefile`, `*.min.*`)
-3. Choose a color
-4. Set priority (custom rules override default categories)
-
-### Color Coding Rules
-
-The color assignment follows a priority system:
-
-1. **Custom rules** (highest priority) — user-defined patterns
-2. **macOS tags** — if a file has a macOS color tag, that color dot is shown alongside the file type color
-3. **Category colors** — based on file extension matching
-4. **Default color** — if no rule matches
-
-**Important:** File type colors affect the filename text color in the file list. They do not affect the file icon, which is controlled by the Icon Theme system.
+File colors affect the filename text in the file list. They do not change the file icon, which comes from the icon theme.
 
 ---
 
-## SVG Icon Packs
+## Icon Themes
 
-Unifyl uses SVG-based icon themes for file and folder icons in the file list, providing crisp, scalable icons at any display resolution.
+Settings ▸ Icon Themes chooses the icons shown next to files and folders in the file list.
 
 ![Icon Themes](images/icon-themes.png)
 
 ### Built-in Icon Themes
 
-Unifyl ships with 5 built-in icon themes:
+Unifyl ships with 5 built-in icon themes. Each maps every file category to an SF Symbol and a color:
 
-| # | Icon Theme | Description | Icons |
-|---|-----------|-------------|-------|
-| 1 | **Unifyl Default** | Custom-designed icons matching macOS aesthetics | 200+ icons |
-| 2 | **Minimal** | Clean, simple outline icons | 150+ icons |
-| 3 | **Material** | Material Design inspired, filled icons | 200+ icons |
-| 4 | **Seti** | Based on the popular Seti UI icon set from VS Code | 180+ icons |
-| 5 | **Catppuccin Icons** | Pastel-colored icons matching the Catppuccin palette | 200+ icons |
+| # | Icon Theme | Description |
+|---|-----------|-------------|
+| 1 | **Default** | Vivid colors optimized for both light and dark mode |
+| 2 | **Monochrome** | All icons in a single blue accent color for a clean, uniform look |
+| 3 | **Pastel** | Soft pastel colors that are gentle on the eyes |
+| 4 | **Neon** | Bright vivid neon colors that pop on dark backgrounds |
+| 5 | **Minimal** | Thin line icons with subtle, understated colors |
 
-Each icon theme includes icons for:
-- Common file types (documents, images, videos, audio, code, archives)
-- Programming languages (Swift, Python, JavaScript, TypeScript, Rust, Go, Java, C/C++, Ruby, PHP, and 50+ more)
-- Configuration files (Dockerfile, Makefile, .gitignore, package.json, tsconfig.json, etc.)
-- Folder types (node_modules, .git, src, build, docs, tests, etc.)
-- Special files (README, LICENSE, .env, .editorconfig, etc.)
+Each theme card shows sample icons for folders, PDF, PNG, Swift, MP4, MP3, ZIP and CSV files. Click a card to apply it.
 
-### Icon Theme Presets (100+)
+### Popular Icon Themes (100)
 
-Beyond the 5 built-in themes, Unifyl provides access to 100+ community icon theme presets that can be downloaded on demand.
+The **Popular Icon Themes** section lists 100 presets inspired by popular community icon packs, sorted by GitHub stars. Each entry shows its name, author and star count, and a search field filters by name or author.
 
-**Browsing presets:**
+- **Install** creates a color theme from the pack's palette, saves it, and applies it
+- Three packs — **Material Icon Theme**, **Seti UI** and **VSCode Icons** — are marked **SVG**: installing them also downloads the pack's SVG file icons from GitHub, which are then used for the file types they cover
+- An installed preset shows **Apply** and a delete button; the active one shows a checkmark
 
-1. Open **Settings > Icon Themes**
-2. Click the **Browse Presets** tab
-3. Scroll through the categorized preset list:
-   - **Popular** — Most downloaded presets
-   - **Minimal** — Clean, simple icon sets
-   - **Colorful** — Vibrant, distinctive icons
-   - **Monochrome** — Single-color icon sets
-   - **Language-specific** — Optimized for specific ecosystems (Web, iOS, Python, etc.)
+### External Icon Themes
 
-Each preset shows:
-- Preview grid of sample icons
-- Icon count
-- Author name
-- Download size
-- Rating / download count
+You can add your own icon themes as JSON files:
 
-### Downloading Icon Themes from GitHub
+- **Location:** `~/Library/Application Support/Unifyl/IconThemes/` — the **Open Themes Folder** button opens it
+- **Refresh** rescans the folder; valid files appear under **External Themes**
 
-Icon theme presets are hosted on GitHub and downloaded directly within Unifyl:
-
-1. Browse presets in Settings > Icon Themes > Browse Presets
-2. Click **Download** on any preset
-3. The preset downloads (typically 1-5 MB of SVG files)
-4. Once downloaded, the preset appears in your installed themes list
-5. Select it to apply immediately
-
-**Manual GitHub installation:**
-
-You can also install icon themes manually from any GitHub repository:
-
-1. Settings > Icon Themes > click **Install from URL...**
-2. Paste the GitHub repository URL (e.g., `https://github.com/user/unifyl-icons-mytheme`)
-3. Unifyl clones the repository and installs the icon theme
-4. The repository must contain a `theme.json` manifest and SVG icon files
-
-**Repository structure for icon themes:**
-
-```
-unifyl-icons-mytheme/
-├── theme.json              # Theme manifest (name, author, icon mappings)
-├── icons/
-│   ├── file.svg            # Default file icon
-│   ├── folder.svg          # Default folder icon
-│   ├── folder-open.svg     # Open folder icon
-│   ├── swift.svg           # Swift file icon
-│   ├── python.svg          # Python file icon
-│   ├── javascript.svg      # JavaScript file icon
-│   └── ...                 # Additional icons
-└── README.md               # Optional description
-```
-
-**Auto-update:** Downloaded icon themes check for updates periodically. When an update is available, a badge appears in Settings > Icon Themes.
-
-### Icon Theme Management
-
-**Settings > Icon Themes** provides full management of installed icon themes:
-
-| Action | Description |
-|--------|-------------|
-| **Select** | Click a theme to make it active |
-| **Preview** | Hover over a theme to see a larger preview grid |
-| **Delete** | Right-click > Delete (built-in themes cannot be deleted) |
-| **Update** | Right-click > Check for Update (GitHub-sourced themes) |
-| **Export** | Right-click > Export as .zip (for sharing) |
-| **Reveal** | Right-click > Show in Finder (opens the icon theme directory) |
-
-**Icon theme directory:** Custom and downloaded icon themes are stored in:
-```
-~/Library/Application Support/Unifyl/IconThemes/
-```
-
-### Custom SVG Icons
-
-You can create your own icons or modify existing ones:
-
-**Requirements for SVG icons:**
-- SVG 1.1 format
-- Recommended viewBox: `0 0 24 24` (24x24 base size)
-- Use `currentColor` for dynamic theme color support
-- Keep file size under 10 KB per icon
-- Avoid embedded raster images — pure vector only
-
-**Creating a custom icon theme:**
-
-1. Create a directory with your SVG icon files
-2. Create a `theme.json` manifest:
+An external theme uses the same format as the built-in ones: an `id`, `name`, `author`, `description`, `isBuiltIn` (false), and a `mappings` object that maps each file category to an SF Symbol name and an `[r, g, b, a]` color:
 
 ```json
 {
+  "id": "my-icons",
   "name": "My Icons",
   "author": "Your Name",
-  "version": "1.0",
-  "description": "My custom icon theme for Unifyl",
-  "iconDefinitions": {
-    "file": "icons/file.svg",
-    "folder": "icons/folder.svg",
-    "folder-open": "icons/folder-open.svg"
-  },
-  "fileExtensions": {
-    "swift": "icons/swift.svg",
-    "py": "icons/python.svg",
-    "js": "icons/javascript.svg"
-  },
-  "fileNames": {
-    "Dockerfile": "icons/docker.svg",
-    "Makefile": "icons/makefile.svg",
-    ".gitignore": "icons/git.svg"
-  },
-  "folderNames": {
-    "node_modules": "icons/folder-node.svg",
-    ".git": "icons/folder-git.svg",
-    "src": "icons/folder-src.svg"
+  "description": "My custom icon theme",
+  "isBuiltIn": false,
+  "mappings": {
+    "directory": { "symbolName": "folder.fill", "color": [0.35, 0.6, 1.0, 1.0] },
+    "image":     { "symbolName": "photo",       "color": [0.4, 0.9, 0.4, 1.0] },
+    "code":      { "symbolName": "chevron.left.forwardslash.chevron.right", "color": [0.4, 0.85, 1.0, 1.0] }
   }
 }
 ```
 
-3. Place the directory in `~/Library/Application Support/Unifyl/IconThemes/`
-4. The theme appears in Settings > Icon Themes
-
-**Icon resolution priority:**
-1. `fileNames` — exact filename match (highest priority)
-2. `fileExtensions` — extension match
-3. `folderNames` — exact folder name match
-4. `iconDefinitions.file` / `iconDefinitions.folder` — default fallback
+A file that cannot be read as a theme is set aside rather than deleted.
 
 ---
 
-## Font Customization
+## Font Size
 
-Unifyl allows customization of fonts used in the file list and viewers:
+The file list row text size can be set from 9 to 24 points (default 11 pt):
 
-**Settings > General > Fonts:**
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| **File list font** | Font used for filenames and metadata columns | System (SF Pro) |
-| **File list font size** | Size in points | 13 pt |
-| **Viewer font** | Font used in text/code viewers | SF Mono |
-| **Viewer font size** | Size in points | 13 pt |
-| **Terminal font** | Font used in the inline terminal | SF Mono |
-| **Terminal font size** | Size in points | 12 pt |
-
-**Quick font size adjustment:**
-
-- In file list: **Cmd+=** to increase, **Cmd+-** to decrease
-- In viewers: Same shortcuts
-- **Cmd+0** resets to default size
-
-**Monospace requirement:** Viewer and Terminal fonts must be monospaced. The font picker filters to show only monospaced fonts for these settings.
-
----
-
-## Toolbar Customization
-
-Customize the toolbar buttons displayed at the top of the main window:
-
-1. Right-click the toolbar area
-2. Select **Customize Toolbar...**
-3. Drag buttons from the palette to add, or drag buttons off the toolbar to remove
-4. Rearrange buttons by dragging within the toolbar
-5. Click **Done**
-
-**Available toolbar items:**
-
-| Item | Description |
-|------|-------------|
-| Back / Forward | Navigation history |
-| Path Bar | Breadcrumb path display |
-| View Mode | Switch between list, column, icon views |
-| Sort | Sort order dropdown |
-| Search | Filter bar toggle |
-| New Folder | Create new folder |
-| Terminal | Toggle inline terminal |
-| Compare | Open comparison tools |
-| Sync | Open folder sync |
-| Archive | Compress selected files |
-| Spacer | Fixed-width space |
-| Flexible Space | Expanding space |
+- **Settings ▸ General ▸ File List Display ▸ Row font size** slider
+- **View ▸ Increase Font Size** (Cmd+=) and **View ▸ Decrease Font Size** (Cmd+-)
+- Toolbar **⋯** ▸ Font Size ▸ Increase / Decrease
 
 ---
 
@@ -537,9 +317,9 @@ Customize the toolbar buttons displayed at the top of the main window:
 |----------|--------|
 | **Cmd+=** | Increase font size |
 | **Cmd+-** | Decrease font size |
-| **Cmd+0** | Reset font size |
-| **Cmd+Shift+P** | Command Palette (search for theme/appearance commands) |
+| **Cmd+Opt+Shift+T** | Theme Editor |
+| **Cmd+Shift+P** | Command Palette (type "Theme:" to switch themes) |
 
 ---
 
-*See also: [Settings](Settings) for all customization preferences, [Command Palette](Command-Palette) for quick theme switching, [Tags](Tags) for macOS tag color dots in the file list.*
+*See also: [Settings](Settings) for all customization preferences, [Command Palette](Command-Palette) for quick theme switching.*

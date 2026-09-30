@@ -13,7 +13,6 @@ Unifyl provides multiple search and filtering capabilities, from real-time direc
   - [Filter Behavior Details](#filter-behavior-details)
   - [Filter and Selection Interaction](#filter-and-selection-interaction)
 - [Advanced Search (Cmd+Shift+F)](#advanced-search-cmdshiftf)
-- [Saved Searches](#saved-searches)
   - [Opening Advanced Search](#opening-advanced-search)
   - [Search Scope](#search-scope)
   - [Search Criteria](#search-criteria)
@@ -23,6 +22,7 @@ Unifyl provides multiple search and filtering capabilities, from real-time direc
   - [Subfolders Toggle](#subfolders-toggle)
   - [Search Results](#search-results)
   - [Result Actions](#result-actions)
+- [Saved Searches](#saved-searches)
 - [Content Search (Opt+Cmd+F)](#content-search-optcmdf)
 - [AI Semantic Search (Opt+Cmd+S)](#ai-semantic-search-optcmds)
 - [Duplicate File Finder (Cmd+Shift+U)](#duplicate-file-finder-cmdshiftu)
@@ -37,24 +37,26 @@ The real-time filter is the fastest way to narrow down the file list in the curr
 
 ### How the Filter Works
 
-1. Press `Cmd+F` to open the filter bar at the top of the active panel.
+1. Press `Cmd+F` (**Search ▸ Filter Current Directory**) to put the cursor in the **Filter** field in the toolbar.
 2. Start typing a filter string.
-3. As you type, the file list **instantly** updates to show only items whose names match the filter.
-4. Press `Escape` to close the filter and restore the full file list.
-5. Press `Return` to close the filter bar while keeping the filter active.
+3. As you type, the active panel's file list **instantly** updates to show only items whose names match the filter.
+4. To clear the filter, press `Cmd+F` again while the field has focus (or delete the text). Focus returns to the file list.
 
-The filter matches **file names** using a case-insensitive substring match. For example:
+The filter matches **file names**, case-insensitively, in one of three modes:
 
-| Filter Text | Matches |
-|-------------|---------|
-| `pdf` | `report.pdf`, `My_PDF_File.pdf`, `pdf-guide.txt` |
-| `2024` | `report-2024.xlsx`, `2024-01-backup.zip` |
-| `img` | `IMG_0001.jpg`, `background-img.png` |
+| Filter Text | Mode | Matches |
+|-------------|------|---------|
+| `pdf` | Plain text: substring | `report.pdf`, `My_PDF_File.pdf`, `pdf-guide.txt` |
+| `2024` | Plain text: substring | `report-2024.xlsx`, `2024-01-backup.zip` |
+| `img` | Plain text: substring | `IMG_0001.jpg`, `background-img.png` |
+| `*.png` | Wildcards `*` and `?`: the whole name must match | `photo.png`, but not `photo.png.bak` |
+| `/^IMG_\d+/` | Regular expression between slashes | `IMG_0001.jpg`, not `old_IMG_1.jpg` |
 
 ### Filter Behavior Details
 
 - **Case-insensitive**: Typing `pdf` matches `PDF`, `Pdf`, `pdf`.
-- **Substring match**: The filter text can appear anywhere in the filename.
+- **Substring match**: Plain filter text can appear anywhere in the filename.
+- **Multilingual**: With **Settings ▸ General ▸ Search ▸ Multilingual filename search** on (the default), Latin or Hangul input also matches CJK names — `wen` matches 文書, `neko` matches ねこ.
 - **Directories included**: Both files and directories are filtered.
 - **`..` always visible**: The parent directory entry (`..`) is never filtered out, ensuring you can always navigate up.
 - **Real-time**: The filter updates with every keystroke, with no delay.
@@ -65,7 +67,7 @@ The filter matches **file names** using a case-insensitive substring match. For 
 
 When a filter is active:
 
-- **Existing selections are preserved**: Items that were selected before the filter remain selected, even if hidden.
+- **Marks on hidden items are dropped**: Items the filter hides lose their selection; items that stay visible keep it.
 - **`Cmd+A` selects visible items only**: Select All applies only to items currently shown by the filter.
 - **Operations apply to visible selected items**: If you press `F5` (Copy), only the selected items that are currently visible are included.
 
@@ -80,10 +82,9 @@ Advanced Search is a powerful multi-criteria search tool that can search across 
 ### Opening Advanced Search
 
 - Press `Cmd+Shift+F` to open the Advanced Search window.
-- Or use the **Search** menu > **Advanced Search**.
-- Or use the Command Palette (`Cmd+Shift+P`) and type "Advanced Search".
+- Or use **Search ▸ Advanced Search…**.
 
-The Advanced Search window opens as a separate panel with a search scope selector, criteria builder, and results area.
+The Advanced Search window opens as a separate panel with a search scope selector, criteria builder, and results area. Advanced Search is free; only the **Contents** criterion needs Pro.
 
 ### Search Scope
 
@@ -93,6 +94,8 @@ At the top of the Advanced Search window, you can set the search scope:
 |---------|-------------|
 | **Search in:** | Shows the current search directory |
 | **Change...** | Opens a directory picker to select a different search root |
+| **Marked items only** | Search inside the items marked in the active panel instead of the scope folder (available when something is marked) |
+| **Inside archives** | Also list matching entries inside ZIP, 7z, RAR and tar archives found along the way (matched by name, extension, size and date) |
 | **Include subfolders** | Toggle to search recursively or only in the top-level directory |
 
 By default, the search scope is set to the active panel's current directory. You can change it to any directory on your system.
@@ -117,12 +120,12 @@ For example:
 
 | Field | Description | Example Values |
 |-------|-------------|----------------|
-| **File Name** | The file or directory name | `report`, `IMG_*`, `^backup-\d+` (regex) |
-| **Extension** | The file extension (without the dot) | `pdf`, `jpg`, `swift` |
-| **Size** | The file size | `100MB`, `1GB`, `500KB` |
+| **File Name** | The file or directory name | `report`, `README.md`, `^backup-\d+` (regex) |
+| **Extension** | The file extension, or a list of them | `pdf`, `pdf;doc;txt`, `*.jpg, *.png` |
+| **Size** | The file size | `100MB`, `1.5GB`, `500KB` |
 | **Modified Date** | The last modification date | `7` (days), `2024-01-15` |
 | **Created Date** | The creation date | `30` (days), `2024-06-01` |
-| **Contents** | Text inside the file | `TODO`, `import Foundation` |
+| **Contents** (Pro) | Text inside the file | `TODO`, `import Foundation` |
 | **Tag** | macOS color tags | `Red`, `Blue`, or empty (= has any tag) |
 
 ### Operators by Field
@@ -141,9 +144,9 @@ Each field supports specific operators:
 
 | Operator | Description | Example |
 |----------|-------------|---------|
-| `equals` | Exact extension match | `pdf` matches all `.pdf` files |
+| `equals` | Exact extension match (case-insensitive) | `pdf` matches all `.pdf` files |
 
-> **Note:** Do not include the dot in the extension value. Enter `pdf`, not `.pdf`.
+> **Note:** You can list several extensions separated by `;` or `,`, and a leading dot or `*.` is accepted: `pdf;doc`, `.png`, `*.jpg, *.png` all work.
 
 #### Size Operators
 
@@ -153,11 +156,11 @@ Each field supports specific operators:
 | `<` (less than) | Files smaller than the value | `1KB` finds files < 1 KB |
 | `between` | Files within a size range | `10MB` to `500MB` |
 
-Size values support units:
-- `KB` -- kilobytes (1,000 bytes)
-- `MB` -- megabytes (1,000,000 bytes)
-- `GB` -- gigabytes (1,000,000,000 bytes)
-- Bare numbers are treated as bytes.
+Size values support units, counted in powers of 1,024 (as in Finder and Total Commander):
+- `KB` -- 1,024 bytes
+- `MB` -- 1,048,576 bytes
+- `GB` -- 1,073,741,824 bytes
+- Decimals such as `1.5GB` are allowed. Bare numbers are treated as bytes.
 
 #### Date Operators
 
@@ -172,16 +175,18 @@ Size values support units:
 | Operator | Description | Example |
 |----------|-------------|---------|
 | `contains` | Case-insensitive substring match in file text | `TODO` finds files containing "TODO" |
-| `regex` | Regular expression match in file text | `import\s+Foundation` |
+| `regex` | Regular expression match in file text; `^` and `$` match at line boundaries | `import\s+Foundation` |
 
-> **Warning:** Content search reads file contents, which can be slow for large directories. Files larger than 5 MB are automatically skipped to prevent excessive scan times.
+> **Warning:** Content search reads file contents, which can be slow for large directories. Files of 50 MB or more are skipped. Text in legacy encodings (such as CP949 or Shift-JIS) is decoded before matching. The Contents criterion requires Pro; without it the search is not run.
 
 #### Tag Operators
 
 | Operator | Description | Example |
 |----------|-------------|---------|
-| `contains` | Tag name substring match | `Red` finds items tagged Red |
-| `equals` | Exact tag name match | `Blue` matches only the Blue tag |
+| `contains` | Tag name match (case-insensitive) | `Red` finds items tagged Red |
+| `equals` | Tag name match (case-insensitive) | `Blue` matches only the Blue tag |
+
+Both operators match a whole tag name; `contains` does not match part of a name.
 
 In the tag criterion row, color buttons are provided for quick selection instead of typing the tag name.
 
@@ -214,7 +219,7 @@ Criteria with **empty values are automatically skipped**. This means if you add 
 ### Adding and Removing Criteria
 
 - Click **"+ Add Condition"** to add a new criterion row.
-- Click the **red minus button** (--) on a criterion row to remove it.
+- Click the **red minus button** on a criterion row to remove it.
 - You must have at least one criterion with a non-empty value to run a search.
 - There is no limit to the number of criteria you can add.
 
@@ -243,9 +248,9 @@ Additional result features:
 
 - **Select All** toggle: Check/uncheck all results at once (or `Cmd+A`).
 - **Result count**: Shows "N found, M selected" at the top of the results.
-- **Double-click to navigate**: Double-click any result to close Advanced Search and navigate the active panel to that file's directory, with the file highlighted.
+- **Double-click to navigate**: Double-click any result to close Advanced Search and navigate the active panel to that file's directory, with the file highlighted. A result found inside an archive opens that archive at the entry.
 - **Safety limit**: Results are capped at 5,000 items to prevent memory issues in very large searches.
-- **Status message**: Shows scan progress (e.g., "Scanning... 15,000 checked, 142 matched").
+- **Progress and status**: While searching, the results area shows "Searching... N found"; afterwards the status line reports how many items were scanned.
 
 ### Result Actions
 
@@ -253,10 +258,10 @@ The action bar at the bottom of the Advanced Search window provides:
 
 | Button | Action | Description |
 |--------|--------|-------------|
-| **Add to Smart Folder** | `Ctrl+S` context | Add selected results to the Smart Folder cart |
+| **Add to Smart Folder** | Adds and opens the cart | Add selected results to the Smart Folder cart |
 | **Copy to...** | Opens directory picker | Copy selected results to a chosen directory |
 | **Move to...** | Opens directory picker | Move selected results to a chosen directory |
-| **Delete** | Trash | Move selected results to the macOS Trash |
+| **Delete** | Trash, after confirmation | Move selected results to the macOS Trash |
 | **Navigate** | Go to file | Navigate the active panel to the first selected result's location |
 
 > **Tip:** The "Add to Smart Folder" action is particularly powerful -- it lets you collect search results from one search and combine them with results from other searches in the Smart Folder cart for batch processing.
@@ -269,14 +274,15 @@ A search you build in Advanced Search can be kept and re-applied. Added in
 1.6.0, next to **Add Condition**, as a **Saved** menu.
 
 **What is saved:** the full condition list, the scope folder, and the
-include-subfolders toggle — everything the form holds. Not the results.
+include-subfolders toggle. Not the results, and not the **Marked items only** or
+**Inside archives** toggles.
 
 | Action | How |
 |---|---|
 | Save the current form | **Saved ▸ Save Current Search…**, give it a name |
 | Re-apply | **Saved ▸** pick the template |
 | Overwrite | Save again under the same name |
-| Delete | **Saved ▸ Manage…** |
+| Delete | **Saved ▸ Delete Template ▸** pick the template |
 
 Applying a template **fills the form without running it**, so you can adjust
 the scope or tweak a condition before pressing Search. This is deliberate: the
@@ -295,17 +301,16 @@ extension" — each is four or five conditions you never have to assemble twice.
 
 ## Content Search (Opt+Cmd+F)
 
-Content Search allows you to search inside file contents (similar to `grep`):
+Content Search allows you to search inside file contents (similar to `grep`). It is a Pro feature:
 
-1. Press `Opt+Cmd+F` to open the Content Search tool.
-2. Enter a search term or regex pattern.
-3. Set the search scope directory.
-4. Results show files that contain the search term, with context snippets.
+1. Press `Opt+Cmd+F` (**Search ▸ Search File Contents…**) to open the Content Search tool.
+2. Enter the text to find. It is matched literally, not as a regular expression.
+3. Optionally set **Pattern** (file masks such as `*.swift;*.h`), the **Directory** to search, and **Case sensitive**.
+4. Results list each matching file with its matching lines and line numbers.
 
 Content search limitations:
-- Only text-based files are searched (binary files are skipped).
-- Files larger than 5 MB are skipped for performance.
-- Encoding detection is automatic (UTF-8 is assumed for unknown encodings).
+- The result list stops at 50 matching lines.
+- A binary file that matches is listed as "(binary file — contains a match)" instead of a quoted line.
 
 ---
 
@@ -314,31 +319,30 @@ Content search limitations:
 AI Semantic Search uses local machine learning models to search files by meaning rather than exact text:
 
 1. Press `Opt+Cmd+S` to open the AI Semantic Search.
-2. Type a natural language query (e.g., "photos from last vacation", "tax documents 2024", "project proposal").
-3. The AI engine uses local embeddings and a vector database to find semantically related files.
-4. Results are ranked by relevance score.
+2. Type a natural language query (e.g., "tax documents 2024", "project proposal").
+3. The AI engine compares your query against a local index of file embeddings to find semantically related files.
+4. Results are ranked by relevance score. Each result has **Show in Panel**, **Open** and **Reveal in Finder**.
 
 **Key characteristics:**
-- **Privacy-first**: All AI processing runs locally on your Mac using CoreML and the Apple Neural Engine.
-- **No internet required**: The embedding models are stored locally.
-- **Requires indexing**: Files must be indexed before they can be found by semantic search. Indexing happens in the background.
+- **Local**: Embeddings are computed and stored on your Mac.
+- **Requires indexing**: Files must be indexed before they can be found. On the **Index** tab, click **Index Active Panel** or **Choose Directory…**; text files in that folder are indexed.
 - **Pro feature**: AI Semantic Search is available in the Pro edition.
 
 ---
 
 ## Duplicate File Finder (Cmd+Shift+U)
 
-Find duplicate files using content hashing:
+Find duplicate files using content hashing (Pro):
 
-1. Press `Cmd+Shift+U` to open the Duplicate File Finder.
-2. Select the directory to scan.
-3. The tool computes hashes for all files and groups exact duplicates.
-4. Review duplicate groups and choose which copies to keep or remove.
+1. Navigate the active panel to the folder you want to check.
+2. Press `Cmd+Shift+U` (**Search ▸ Find Duplicate Files…**). The scan starts on that folder.
+3. Duplicates are grouped, with the space they waste.
+4. Review each group: **Keep Newest, Delete Others** marks the older copies, and **Delete Selected** moves the marked files to the Trash.
 
-The duplicate finder uses progressive hashing:
-- First compares file sizes (fast elimination of non-duplicates).
-- Then compares partial hashes (first and last blocks).
-- Finally compares full file hashes for confirmation.
+How the scan works:
+- First groups files by size (fast elimination of non-duplicates). Empty files are ignored, and hard links to the same file are not counted as duplicates.
+- Then compares full SHA-256 hashes to confirm exact duplicates.
+- It also groups visually similar images and near-identical text files.
 
 ---
 
@@ -348,10 +352,10 @@ The duplicate finder uses progressive hashing:
 |----------|---------|-------------|
 | `Cmd+F` | Real-Time Filter | Filter the current directory by filename |
 | `Cmd+Shift+F` | Advanced Search | Multi-criteria search across directory trees |
-| `Opt+Cmd+F` | Content Search | Search inside file contents |
+| `Opt+Cmd+F` | Content Search | Search inside file contents (Pro) |
 | `Opt+Cmd+S` | AI Semantic Search | Natural language search using AI (Pro) |
-| `Cmd+Shift+U` | Duplicate Finder | Find duplicate files by content hash |
-| `Ctrl+S` | Smart Folders | Add cursor/selected items to Smart Folder cart |
+| `Cmd+Shift+U` | Duplicate Finder | Find duplicate files by content hash (Pro) |
+| `Ctrl+S` | Smart Folders | Add cursor/selected items to Smart Folder cart (Pro) |
 
 ---
 
@@ -361,7 +365,7 @@ The duplicate finder uses progressive hashing:
 
 - **Use `Cmd+F` for in-directory filtering.** It is instant and requires no configuration. Just type and the list updates.
 - **Combine filter with selection.** Filter to show only `.png` files, then `Cmd+A` to select all of them.
-- **Close the filter with `Escape`** to see the full list again. Your selection is preserved.
+- **Clear the filter with `Cmd+F`** (while the field has focus) to see the full list again. Marks on items that stayed visible are kept.
 
 ### For Advanced Search
 
@@ -379,6 +383,6 @@ The duplicate finder uses progressive hashing:
 
 ### Performance Considerations
 
-- **Content search is the slowest criterion.** If you combine content search with other criteria, the other criteria are evaluated first (filename, extension, size, date), and only files that pass all other criteria have their contents searched. This is much faster than searching all file contents.
+- **Content search is the slowest criterion.** Criteria are checked in the order they are listed, and checking stops at the first one a file fails. Put the Contents criterion last, so only files that pass the name, extension, size and date criteria have their contents read.
 - **The 5,000-result safety limit** prevents memory issues. If your search would return more than 5,000 results, consider narrowing the criteria or scope.
 - **Searching system directories** (like `/System`, `/Library`) may return many results and take longer. Narrow the scope to your user directories when possible.

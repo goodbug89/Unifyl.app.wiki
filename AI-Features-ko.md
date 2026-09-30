@@ -1,6 +1,6 @@
 # AI 기능
 
-Unifyl은 Apple의 CoreML과 Neural Engine으로 구동되는 로컬 AI 기능을 통합하여, 디바이스에서 완전히 실행되는 지능형 파일 관리 기능을 제공합니다. 외부 서버로 데이터가 전송되지 않으며, 클라우드 API 키가 필요하지 않고, 텔레메트리도 수집하지 않습니다.
+Unifyl의 AI 기능은 Apple의 내장 NaturalLanguage·Vision 프레임워크를 이용해 Mac에서 실행됩니다. 계정도 API 키도 필요 없고, 파일 내용을 어떤 AI 서비스로도 보내지 않습니다. 모든 AI 기능은 Pro에 포함됩니다.
 
 ---
 
@@ -21,12 +21,12 @@ Unifyl은 Apple의 CoreML과 Neural Engine으로 구동되는 로컬 AI 기능�
    - [macOS 태그 통합](#macos-태그-통합)
    - [스마트 태그 사용하기](#스마트-태그-사용하기)
 5. [AI 리네임](#ai-리네임)
-   - [이미지 인식 (VLM)](#이미지-인식-vlm)
+   - [이미지 인식](#이미지-인식)
    - [문서 내용 분석](#문서-내용-분석)
    - [AI 리네임 사용하기](#ai-리네임-사용하기)
 6. [중복 인텔리전스](#중복-인텔리전스)
-   - [지각 해싱](#지각-해싱)
-   - [임베딩 비교](#임베딩-비교)
+   - [중복 파일 찾기](#중복-파일-찾기)
+   - [고급 중복 검사](#고급-중복-검사)
    - [다중 신호 점수](#다중-신호-점수)
    - [Keep Best 어드바이저](#keep-best-어드바이저)
 7. [파일 요약](#파일-요약)
@@ -43,294 +43,302 @@ Unifyl은 Apple의 CoreML과 Neural Engine으로 구동되는 로컬 AI 기능�
 
 ## 개요 및 프라이버시
 
-Unifyl의 AI 기능은 클라우드 기반 AI 어시스턴트와 근본적으로 다릅니다.
+| 원칙 | 구현 |
+|------|------|
+| **로컬 우선** | 텍스트 분석은 Apple NaturalLanguage 프레임워크, 이미지 분석은 Apple Vision 프레임워크를 사용하며 둘 다 Mac에서 실행됩니다 |
+| **클라우드 AI 없음** | 파일 내용을 OpenAI, Google, Apple Intelligence 등 어떤 AI 서비스로도 보내지 않으며, 그런 서비스를 켜는 설정도 없습니다 |
+| **모델 다운로드 없음** | AI 기능을 쓰기 전에 내려받는 것이 없습니다. macOS에 들어 있는 프레임워크를 사용합니다 |
+| **데이터는 사용자의 것** | 검색 색인과 캐시된 요약은 로컬 SQLite 데이터베이스에 저장됩니다 |
 
-| 원칙 | 구현 방식 |
-|-----------|---------------|
-| **로컬 우선** | 모든 AI 처리는 Apple Neural Engine과 CoreML을 사용하여 사용자의 Mac에서 실행됩니다 |
-| **클라우드 API 미사용** | 기본적으로 OpenAI, Google, 기타 어떤 클라우드 AI 프로바이더로도 데이터를 전송하지 않습니다 |
-| **텔레메트리 미수집** | Unifyl은 사용자의 파일 사용에 대한 분석 데이터를 수집·전송·저장하지 않습니다 |
-| **온디바이스 모델** | 임베딩 모델과 LLM은 CoreML 및 Metal Performance Shaders를 통해 로컬에서 실행됩니다 |
-| **사용자의 데이터는 사용자의 것** | 파일 내용은 절대 업로드되지 않으며, 임베딩과 인덱스는 로컬에 저장됩니다 |
+"Mac 밖으로 나가지 않는다"의 예외가 하나 있습니다: **AI 요약**이 GPS 좌표가 있는 사진을 설명할 때, Unifyl은 장소 이름을 얻기 위해 Apple의 지오코딩 서비스(`CLGeocoder`)에 좌표를 보냅니다.
 
-AI 엔진은 `UnifylAI` 패키지에 구축되어 있으며 다음을 포함합니다.
-- `AIEngine` -- 모든 AI 기능을 위한 중앙 코디네이터
+AI 엔진은 `UnifylAI` 패키지에 구현되어 있으며, 다음을 포함합니다:
+- `AIEngine` -- 중앙 코디네이터
 - `EmbeddingEngine` / `EmbeddingProvider` -- 로컬 텍스트 임베딩
 - `VectorStore` / `VectorIndex` -- SQLite 기반 벡터 데이터베이스
-- `SemanticSearchEngine` -- 벡터 유사도 검색
-- `AIClassifier` -- 파일 분류
-- `AIRenameEngine` -- 지능형 파일 리네임
+- `SemanticSearchEngine` -- 시맨틱 검색 프런트엔드
+- `AIClassifier` -- 파일 분류 및 주제 태그
+- `AIRenameEngine` -- 파일 이름 제안
 - `SmartTagger` -- NLP 키워드 추출
 - `DuplicateDetector` -- 다중 신호 중복 탐지
-- `ContentExtractor` -- 다양한 파일 형식에서 텍스트 추출
+- `ContentExtractor` -- 다양한 파일 형식의 텍스트 추출
 - `SummarizationEngine` -- 텍스트 및 이미지 요약
 
 ---
 
 ## 시맨틱 검색
 
-시맨틱 검색을 사용하면 정확한 파일명이나 내용 일치 대신 의미를 기반으로 파일을 찾을 수 있습니다. "Q4 revenue report" 대신 "지난 분기 재무 결과"로 검색해도 관련 파일을 찾을 수 있습니다.
+시맨틱 검색은 색인해 둔 폴더에서 정확한 파일 이름이 아니라 내용으로 파일을 찾습니다. 결과는 의미 기반 일치와 키워드 일치를 함께 반영합니다.
 
 ### 작동 방식
 
-1. **콘텐츠 추출**: `ContentExtractor`가 문서(PDF, DOCX, TXT, Markdown 등)에서 텍스트를 읽습니다
-2. **임베딩 생성**: `EmbeddingEngine`이 로컬 CoreML 모델을 사용하여 텍스트를 고차원 벡터로 변환합니다
-3. **벡터 저장**: 임베딩이 `VectorStore`(SQLite + 커스텀 벡터 인덱스)에 저장됩니다
-4. **유사도 검색**: 쿼리를 입력하면, 쿼리 텍스트가 임베딩되어 저장된 벡터와 코사인 유사도로 비교됩니다
-5. **결과 랭킹**: 파일이 쿼리에 대한 시맨틱 유사도 순으로 정렬됩니다
+1. **콘텐츠 추출**: `ContentExtractor`가 일반 텍스트·소스 코드 파일, PDF, Office 문서(Word, Excel, PowerPoint, RTF, OpenDocument)에서 텍스트를 읽습니다. 이미지와 그 밖의 파일은 파일 이름으로 색인됩니다
+2. **임베딩 생성**: `EmbeddingEngine`이 파일 이름과 텍스트 앞부분을 Apple 내장 영어 단어 벡터(`NLEmbedding`)의 평균으로 300차원 벡터로 바꿉니다
+3. **벡터 저장**: 벡터, 키워드, 짧은 미리보기가 로컬 SQLite 데이터베이스(`~/Library/Application Support/Unifyl/ai_index.sqlite`)에 저장됩니다
+4. **유사도 검색**: 질의도 같은 방식으로 임베딩해 저장된 벡터와 코사인 유사도로 비교합니다
+5. **결과 순위**: 점수는 키워드·최신성·이름 일치와 섞여 매겨집니다([검색 블렌딩](#검색-블렌딩) 참고)
+
+단어 벡터가 영어이므로 의미 기반 부분은 영어 단어에 작동합니다. 한국어 등 다른 언어의 질의는 키워드 부분으로 일치를 찾습니다.
 
 ### 시맨틱 검색 사용하기
 
-1. **시맨틱 검색 열기**: Search > AI Semantic Search 메뉴, 또는 `Cmd+Shift+P` > "Semantic Search"
-2. **자연어 쿼리 입력**: 일반 언어로 찾고자 하는 내용을 입력합니다
-3. **결과 확인**: 파일이 관련도 점수 순으로 나열되며, 파일명, 경로, 미리보기 스니펫이 표시됩니다
-4. **이동**: 결과를 클릭하면 활성 패널에서 해당 파일로 이동합니다
+1. **시맨틱 검색 열기**: **검색 ▸ AI 시맨틱 검색…** (`Option+Cmd+S`), 또는 `Cmd+Shift+P` > "AI Semantic Search"
+2. **처음 사용할 때**: 아직 색인한 것이 없으면 **AI 시맨틱 검색 사용** 카드가 **홈 폴더 색인**, **폴더 선택…**, **나중에 하기**를 제시합니다
+3. **질의 입력**: **의미** 탭에서 찾는 내용을 입력하고 Return(두 글자 이상 입력해도 검색)
+4. **결과 검토**: 파일이 관련도 점수와 함께 나열됩니다
+5. **열기**: 결과를 더블클릭하면 열립니다. 오른쪽 클릭으로 **패널에서 보기**, **열기**, **Finder에서 보기**
 
 ### 검색 블렌딩
 
-`SearchBlender`는 여러 검색 전략을 결합합니다.
+`SearchBlender`는 네 가지 신호를 하나의 순위로 합칩니다:
 
-- **시맨틱 검색**: 벡터 유사도(의미 기반)
-- **키워드 검색**: 전통적인 텍스트 매칭
-- **Spotlight 통합**: macOS Spotlight 인덱스 결과
+| 신호 | 가중치 |
+|------|--------|
+| 시맨틱 유사도(벡터) | 60% |
+| 이름·키워드·미리보기의 키워드 일치 | 25% |
+| 최신성 | 10% |
+| 이름 일치 | 5% |
 
-세 가지 소스의 결과가 병합 및 중복 제거되며, 소스별 가중치를 조정할 수 있습니다.
+최소 점수 미만의 결과는 버리고 최대 30개를 보여 줍니다. Spotlight는 사용하지 않습니다.
 
 ### 인덱싱
 
-`FileIndexer`가 백그라운드 인덱싱을 처리합니다.
+색인은 AI 검색 창의 **색인** 탭에서 직접 시작합니다:
 
-- 디렉터리를 스캔하여 콘텐츠를 추출하고 임베딩을 생성합니다
-- 파일을 점진적으로 처리합니다(신규 또는 수정된 파일만)
-- 시스템 성능 영향을 최소화하기 위해 낮은 우선순위로 실행됩니다
-- 인덱스 데이터를 로컬 SQLite 데이터베이스에 저장합니다
-- `DirectoryProfiler`가 디렉터리 콘텐츠를 분석하여 인덱싱 전략을 최적화합니다
+- **활성 패널 색인**은 활성 패인에 보이는 폴더를(하위 폴더 포함) 색인하고, **디렉터리 선택…**으로 다른 폴더를 고를 수 있습니다
+- 파일을 네 개씩 처리하며 진행 막대와 **중지** 버튼이 있습니다. 중지해도 이미 색인한 파일은 남습니다
+- 증분 방식입니다: 마지막 색인 이후 내용이 바뀌지 않은 파일은 건너뜁니다
+- 숨김 파일, 패키지 내부, 50 MB보다 큰 파일은 건너뜁니다
+- **색인 지우기**는 (확인 후) 저장된 모든 벡터를 삭제합니다
+
+자동 백그라운드 색인은 없습니다. 색인을 정상 위치에 저장할 수 없으면 색인 탭에 임시 저장소를 쓰고 있다는 경고가 표시됩니다.
 
 ---
 
 ## AI 자동 분류
 
-AI 자동 분류는 파일 콘텐츠를 분석하여 어떤 파일이 어떤 폴더에 가야 하는지 정리 구조를 제안합니다.
+AI 자동 분류는 표시한 파일(또는 커서 아래 파일)을 살펴 파일마다 분류(카테고리)를 정하고 주제 태그를 제안합니다.
 
 ### 분류 작동 방식
 
-`AIClassifier`는 여러 신호를 활용합니다.
+`AIClassifier`는 다음을 사용합니다:
 
-1. **파일 콘텐츠**: 추출된 텍스트를 주제와 카테고리별로 분석합니다
-2. **파일 메타데이터**: 이름, 확장자, 크기, 생성 날짜, EXIF 데이터
-3. **디렉터리 컨텍스트**: `DirectoryProfiler`가 기존 폴더 구조와 명명 패턴을 분석합니다
-4. **패턴 감지**: `NamingPatternDetector`가 현재 디렉터리의 명명 규칙을 식별합니다
+1. **파일 확장자**: 기본 분류(문서, 이미지, 코드 등)를 정함
+2. **파일 내용**: 256 KB 미만 파일은 파일 이름과 본문 앞 2 KB를 Apple NaturalLanguage 프레임워크로 분석해, 사람·조직·장소 이름과 자주 나오는 명사를 최대 5개의 주제 태그로 만듦
+3. **코드 파일**: 언어 태그(Swift, Python, JavaScript 등)가 붙음
 
-이러한 신호를 바탕으로 분류기는 다음을 제안합니다.
-- 각 파일의 대상 폴더
-- 제안에 대한 신뢰도 점수
-- 분류에 대한 근거
+각 결과에는 분류, 제안 태그, 신뢰도(읽을 수 있는 텍스트가 있으면 80%, 아니면 50%)가 표시됩니다.
 
 ### AI 분류 사용하기
 
-1. 파일 목록에서 **파일을 선택합니다**
-2. **메뉴**: Search > AI Classify, 또는 우클릭 > "AI Classify"
-3. **제안 확인**: `AIClassifySheet`이 각 파일과 제안된 대상 폴더, 신뢰도 점수를 표시합니다
-4. **수락 또는 거부**: 적용할 제안을 선택합니다
-5. **실행**: 확정된 이동은 표준 파일 작업으로 수행됩니다(Undo 지원)
+1. 파일 목록에서 **파일 선택**
+2. **메뉴**: **검색 ▸ AI 자동 분류…**
+3. **분석 시작**을 누르면 결과가 파일별로 나타납니다
+4. **고르기**: 신뢰도 60% 초과 파일이 미리 선택되며, **전체 선택** / **전체 해제** 또는 체크박스로 조정합니다
+5. **태그 적용**은 선택한 파일에 제안 태그를 macOS Finder 태그로 쓰며, 기존 태그를 대체합니다
+
+AI 검색 창의 **분류** 탭도 같은 분석을 제공합니다(**선택 항목 분류** 후 파일별 **태그 적용**).
+
+AI 자동 분류는 파일을 옮기지 않습니다. 폴더 재구성은 아래 정리 추천을 참고하세요.
 
 ### 정리 추천
 
-`OrganizationAnalyzer`와 `RecommendationEngine`이 능동적인 제안을 제공합니다.
+**검색 ▸ AI 자동 정리…**는 활성 패인에 보이는 폴더를 분석해 중요한 것부터 제안을 나열합니다:
 
-- `PeriodicScanScheduler`가 지정된 디렉터리를 주기적으로 스캔합니다
-- 추천이 `OrganizationSheet` / `RecommendationRow` 뷰에 표시됩니다
-- 각 추천은 파일, 제안된 작업, 근거를 보여줍니다
+- 파일이 많은 평평한 폴더를 파일 종류별 하위 폴더로 묶기
+- 잘못 놓인 파일을 더 알맞은 폴더로 옮기기
+- 폴더의 주된 이름 패턴을 따르지 않는 이름 정리하기
+- 빈 하위 폴더 제거, 내용이 겹치는 폴더 합치기, 깊은 중첩 줄이기
+
+제안마다 제안된 작업과 **적용**, **닫기**가 있고, **모두 적용**과 **다시 분석**은 목록 전체에 작동합니다. 적용하면 나열된 폴더를 만들고 나열된 파일을 옮기거나 이름을 바꾸며, 실행 취소 기록에 남습니다. 구체적인 작업이 없는 제안(빈 폴더, 합치기, 깊은 중첩)은 조언일 뿐입니다. 분석은 시트를 열 때 실행되며, 주기적인 백그라운드 검사는 없습니다.
 
 ---
 
 ## 스마트 태그
 
-스마트 태그는 자연어 처리를 사용하여 파일 콘텐츠를 기반으로 관련 태그를 자동 생성합니다.
+스마트 태그는 파일 내용에서 태그를 만들어 macOS Finder 태그로 씁니다.
 
 ### NLP 키워드 추출
 
-`SmartTagger`는 다음을 사용하여 키워드를 추출합니다.
+태그는 AI 자동 분류와 같은 분석에서 나옵니다:
 
-1. **Natural Language 프레임워크**: 토큰화, 어휘 정규화, 개체명 인식을 위한 Apple 내장 NLP 도구
-2. **TF-IDF 분석**: 단어 빈도-역문서 빈도로 특징적인 키워드를 식별합니다
-3. **콘텐츠 추출**: `ContentExtractor`를 사용하여 문서에서 텍스트를 추출합니다
+1. **Natural Language 프레임워크**: Apple의 태거가 파일 이름과 본문 앞 2 KB에서 사람·조직·장소 이름을 찾고, 이어서 자주 나오는 명사를 찾음
+2. **코드 파일**: 언어 태그가 추가됨
+3. 읽을 수 있는 텍스트가 없는 파일(이미지, 대부분의 바이너리 문서, 256 KB 이상인 텍스트 파일)은 제안이 없음
 
 ### macOS 태그 통합
 
-생성된 태그는 네이티브 macOS Finder 태그로 적용됩니다.
+생성된 태그는 macOS 네이티브 Finder 태그로 적용됩니다:
 
-- 태그는 Finder 사이드바에 표시되며 Finder 검색에 사용할 수 있습니다
-- macOS 규칙(Red, Orange, Yellow, Green, Blue, Purple, Gray)에 따라 태그에 색상을 지정할 수 있습니다
-- 태그는 확장 속성에 저장되어 파일과 함께 이동합니다
+- 태그는 Finder에 표시되며 Finder와 Spotlight 검색에 사용할 수 있습니다
+- 태그는 확장 속성에 저장되므로 파일과 함께 이동합니다
+- 생성된 태그는 이름 태그이며 색상이 없습니다
 
 ### 스마트 태그 사용하기
 
-1. 파일 목록에서 **파일을 선택합니다**
-2. **메뉴**: Search > Smart Tags, 또는 우클릭 > "AI Smart Tags"
-3. **생성된 태그 확인**: `SmartTagSheet`이 각 파일에 제안된 태그를 표시합니다
-4. **태그 편집**: 적용 전에 제안된 태그를 추가, 제거, 수정할 수 있습니다
-5. **적용**: 태그가 macOS 네이티브 태그로 파일에 기록됩니다
+1. 파일 목록에서 **파일 선택**
+2. **메뉴**: **검색 ▸ AI 스마트 태깅…**
+3. **생성된 태그 검토**: **스마트 태그** 시트가 열리자마자 파일을 분석해 파일별 태그를 나열합니다
+4. **태그 편집**: 파일을 클릭하고, ✕로 태그를 빼거나 **태그 추가…**에 직접 입력해 추가합니다
+5. **파일에 적용**은 파일마다 보이는 태그를 쓰며, 기존 태그를 대체합니다
+
+Unifyl이 태그를 표시하고 검색하는 방법은 [태그](Tags-ko)를 참고하세요.
 
 ---
 
 ## AI 리네임
 
-AI 리네임은 파일 콘텐츠를 기반으로 새 파일명을 지능적으로 제안하여, "IMG_0001.jpg"나 "Document (3).pdf"와 같은 일반적인 이름을 설명적인 이름으로 교체합니다.
+AI 리네임은 "IMG_0001.jpg"나 "Document (3).pdf" 같은 일반적인 이름을 대신할 새 파일 이름을 파일 내용이나 메타데이터로 제안합니다. 두 곳에서 쓸 수 있습니다:
 
-### 이미지 인식 (VLM)
+- [Multi-Rename](Multi-Rename-ko#ai-제안)의 **AI 제안** 규칙 — 이미지 인식도 함
+- **검색 ▸ AI 이름 변경…** — 텍스트 내용, 이름 정리, 날짜로 이름을 제안하는 시트
 
-이미지 파일의 경우, `AIRenameEngine`은 Vision Language Model(VLM)을 사용하여 다음을 수행합니다.
+### 이미지 인식
 
-1. 이미지 콘텐츠를 분석합니다(객체, 장면, 텍스트, 얼굴)
-2. 설명적인 캡션을 생성합니다
-3. 캡션을 정돈된 파일명으로 포맷팅합니다
+Multi-Rename의 AI 제안 규칙에서 이미지(JPEG, PNG, HEIC/HEIF, TIFF, BMP, GIF, WebP)는 Apple Vision 프레임워크(`VNClassifyImageRequest`)로 분류됩니다. 가장 확신도가 높은 레이블 최대 3개가 이름이 됩니다:
 
-예: `IMG_4523.jpg`는 `Golden_Gate_Bridge_Sunset_2024.jpg`로 리네임될 수 있습니다
+예: `IMG_4523.jpg` → `outdoor-sky-bridge.jpg`
+
+Vision이 레이블을 찾지 못하면, 사진에 EXIF 촬영일과 GPS 좌표가 있을 경우 그것으로 이름을 만듭니다(예: `2024-05-01_37.77--122.42.jpg`). 캡션을 생성하는 언어 모델은 없습니다.
 
 ### 문서 내용 분석
 
-문서의 경우, 엔진은 다음을 수행합니다.
+64 KB 미만의 텍스트 파일에 대해 엔진은:
 
-1. `ContentExtractor`를 사용하여 텍스트 콘텐츠를 추출합니다
-2. 문서의 주제, 제목, 또는 본질을 식별합니다
-3. 콘텐츠를 기반으로 설명적인 파일명을 생성합니다
+1. 본문 앞 4 KB를 읽고
+2. Apple NaturalLanguage 프레임워크로 명사를 최대 3개 골라
+3. 이를 이어 붙여 이름을 만들고 확장자는 유지합니다
 
-예: `Untitled.pdf`는 `Quarterly_Revenue_Report_Q4_2025.pdf`로 리네임될 수 있습니다
+예: `notes.txt` → `invoice-payment-total.txt`
+
+또한 현재 이름을 정리한 버전(구분자 통합, 전부 소문자나 전부 대문자인 이름은 단어 첫 글자 대문자로)과 파일 수정일을 붙인 버전도 제안합니다.
 
 ### AI 리네임 사용하기
 
-1. 파일 목록에서 **파일을 선택합니다**
-2. **메뉴**: Search > AI Rename, 또는 우클릭 > "AI Rename"
-3. **제안 확인**: `AIRenameSheet`이 각 파일의 현재 이름과 제안된 새 이름을 나란히 표시합니다
-4. **편집**: 적용 전에 제안을 수정할 수 있습니다
-5. **적용**: 표준 파일 작업으로 파일이 리네임됩니다(Undo 지원)
+1. 파일 목록에서 **파일 선택**(폴더는 제외)
+2. **메뉴**: **검색 ▸ AI 이름 변경…**
+3. **파일 분석**을 누릅니다(파일이 5개 이하면 자동으로 시작)
+4. **제안 검토**: 파일마다 **현재 이름**과 제안 목록 및 **(원래 이름 유지)**가 든 **제안된 이름** 메뉴가 표시됩니다
+5. **제안 전체 선택**은 모든 파일에 첫 제안을 고릅니다
+6. **이름 변경**은 고른 이름을 하나의 일괄 작업으로 적용하며, **Cmd+Z**로 되돌릴 수 있습니다
 
 ---
 
 ## 중복 인텔리전스
 
-향상된 중복 탐지는 단순 해시 비교를 넘어 시각적으로 유사하거나, 시맨틱적으로 관련되거나, 거의 중복된 파일을 찾아냅니다.
+단순 바이트 비교를 넘어 중복을 찾는 도구가 두 가지 있습니다. 둘 다 **크기가 정확히 같은** 파일끼리만 비교하며, 숨김 파일은 살펴보지 않습니다.
 
-### 지각 해싱
+### 중복 파일 찾기
 
-이미지의 경우, 지각 해싱(pHash)은 정확한 바이트가 아닌 시각적 콘텐츠를 기반으로 지문을 생성합니다.
+**검색 ▸ 중복 파일 찾기…**는 활성 폴더를 검사해 파일을 다음과 같이 묶습니다:
 
-- 동일 장면의 다른 해상도 사진 두 장은 유사한 해시를 생성합니다
-- 동일 이미지의 JPEG와 PNG는 유사한 해시를 생성합니다
-- 작은 편집(크롭, 밝기 조정)은 유사한 해시를 생성합니다
-- 완전히 다른 이미지는 매우 다른 해시를 생성합니다
+| 그룹 | 의미 |
+|------|------|
+| **Exact** | SHA-256이 동일 |
+| **Visual** | 64비트 지각 해시(dHash) 차이가 4비트 이하인 이미지 |
+| **Content** | 임베딩이 매우 비슷한 텍스트(0.97 이상) |
+| **Near** | 임베딩이 비슷한 텍스트(0.90–0.97) |
 
-### 임베딩 비교
+파일을 표시하고 **선택 항목 삭제**를 누르거나 **가장 최근 것만 남기고 삭제**를 씁니다. 제거된 파일은 휴지통으로 갑니다.
 
-문서의 경우, 임베딩 벡터가 시맨틱 의미를 포착합니다.
+### 고급 중복 검사
 
-- 동일 주제의 두 문서는 유사한 임베딩을 생성합니다
-- 동일 문서의 다른 초안은 유사한 임베딩을 생성합니다
-- 유사도 임계값은 설정 가능합니다
+**검색 ▸ 고급 중복 검사…**는 활성 폴더에서 크기가 같은 모든 파일 쌍에 점수를 매기고([다중 신호 점수](#다중-신호-점수) 참고) 쌍을 클러스터로 묶습니다:
+
+- **Exact Hash**, **Visual**, **Content**, **Mixed**로 **필터**
+- **최소 신뢰도** 슬라이더(50–100%)
+- 클러스터의 **가장 나은 것 남기기**는 추천 파일을 남기고 나머지를 휴지통으로 옮기며, **"가장 나은 것 남기기" 전체 적용**은 모든 클러스터에 이를 적용합니다
 
 ### 다중 신호 점수
 
-`MultiSignalScorer`는 여러 유사도 신호를 결합합니다.
+`MultiSignalScorer`는 다음 신호를 결합합니다:
 
 | 신호 | 가중치 | 설명 |
-|--------|--------|-------------|
-| Byte hash | 최고 | 정확한 콘텐츠 일치(SHA-256) |
-| Perceptual hash | 높음 | 이미지의 시각적 유사도 |
-| Embedding distance | 중간 | 문서의 시맨틱 유사도 |
-| Filename similarity | 낮음 | 이름 기반 매칭 |
-| Size proximity | 낮음 | 유사한 크기의 파일 |
+|------|--------|------|
+| 바이트 해시 | 35% | 정확한 내용 일치(SHA-256) |
+| 임베딩 유사도 | 30% | 두 파일 벡터의 코사인 유사도 — 둘 다 시맨틱 색인에 있을 때만 |
+| 지각 해시 | 25% | 이미지 전용: dHash 거리, 해시를 계산할 수 없으면 Vision feature print 거리 |
+| 메타데이터 | 10% | 파일 크기, 이름 유사도, 날짜 근접성 |
+
+해당하지 않는 신호는 계산에서 빠지므로, 바이트가 같은 두 파일은 여전히 100%가 됩니다. 쌍이 클러스터가 되려면 결합 신뢰도가 70% 이상이어야 합니다.
 
 ### Keep Best 어드바이저
 
-`KeepBestAdvisor`는 어떤 사본을 보존할지 자동으로 추천합니다.
+`KeepBestAdvisor`는 각 파일에 다음 기준으로 점수를 매겨 남길 사본을 추천합니다:
 
-- 더 높은 품질(해상도, 비트 심도, 적은 압축)을 선호합니다
-- 잘 정리된 위치(Photos Library > Downloads)를 선호합니다
-- 일반 파일명보다 설명적 파일명을 선호합니다
-- 더 최근에 수정된 파일을 선호합니다
-- 잘린 파일보다 완전한 파일을 선호합니다
+- 더 높은 이미지 해상도
+- 더 큰 파일 크기
+- 메타데이터: Finder 태그와 EXIF 데이터 유무
+- 더 최근의 수정
+- 더 짧은 경로(덜 깊게 중첩된 위치)
 
 ---
 
 ## 파일 요약
 
-`SummarizationEngine`은 파일 콘텐츠의 간결한 요약을 제공합니다.
+`SummarizationEngine`은 파일 내용의 짧은 요약을 만듭니다. 요약은 로컬 색인 데이터베이스에 캐시되어 파일 내용이 바뀔 때까지 재사용됩니다.
 
 ### 텍스트 요약
 
-`TextSummarizer`는 텍스트 기반 파일에 대한 요약을 생성합니다.
-
-- 추출적 요약을 사용하여 핵심 문장을 추출합니다
-- 문서, 코드 파일, 이메일, 노트를 지원합니다
-- 요약 길이 설정 가능(짧음, 중간, 김)
-- 결과는 `SummaryCache`에 의해 캐시됩니다
+텍스트·소스 코드 파일, PDF, Office 문서의 요약은 파일 텍스트(앞 3,000자)의 **첫 문장들**입니다 — 선택에 따라 1, 2, 3문장. 언어 모델은 쓰지 않습니다.
 
 ### 이미지 요약
 
-`ImageSummarizer`는 이미지 콘텐츠를 설명합니다.
-
-- VLM을 사용하여 자연어 설명을 생성합니다
-- 이미지의 객체, 장면, 텍스트, 동작을 식별합니다
-- 결과는 `FileSummaryPanel`에 표시됩니다
+이미지는 Vision 분류 레이블(최대 3개), GPS 태그 사진의 장소 이름(Apple 지오코딩 서비스로 조회), EXIF 촬영일로 한 줄 설명을 만듭니다 — 예: "Image showing beach, sky, ocean; Lisbon, Portugal; taken on 2024:05:01 14:22:10."
 
 ### 일괄 요약
 
-`BatchSummarizeSheet`을 사용하면 여러 파일을 한 번에 요약할 수 있습니다.
+**검색 ▸ AI 요약…**은 활성 패인에 보이는 폴더에 대해 **일괄 요약**을 엽니다:
 
-1. 여러 파일 선택
-2. 요약 길이 선택
-3. 모든 파일을 일괄 처리
-4. 리스트 뷰에서 요약 검토
+1. **하위 폴더 포함**과 **요약당 문장 수**(1–3)를 고릅니다
+2. **시작**을 누릅니다(**중지**로 취소). 진행 상황에 완료·성공·실패 수가 표시됩니다
+3. 결과 표(File, Summary, Status)를 검토합니다
+4. **보고서 내보내기…**는 요약을 Markdown 파일로 저장합니다
 
 ---
 
 ## 자연어 명령
 
-`NaturalLanguageCommandMatcher`와 `NLCommandParser`는 Command Palette에서 자연어 입력을 가능하게 합니다.
+**검색 ▸ AI 자연어 명령…**(명령 팔레트의 "AI Natural Language Command")은 **자연어 명령 미리보기** 시트를 엽니다. 그 뒤의 파서는 영어·한국어 키워드로 이동, 복사, 삭제, 이름 변경, 찾기, 태그, 압축, 압축 해제 의도를 인식하며, 시트는 대상 파일을 나열하고 **실행**할 수 있습니다(삭제는 휴지통으로 가며 실행 취소 가능).
 
-1. Command Palette 열기(`Cmd+Shift+P`)
-2. 자연어 명령 입력: "move all PDFs to Documents/Reports"
-3. `NLCommandParser`가 의도와 파라미터를 파싱합니다
-4. 프리뷰 시트(`NLCommandPreviewSheet`)가 해석된 명령을 표시합니다
-5. 실행 확인
-
-지원되는 명령 유형(`NLCommandTypes`):
-- 파일 작업: "copy", "move", "delete", "rename"
-- 내비게이션: "go to", "open", "show"
-- 검색: "find", "search for"
-- 정리: "sort", "group", "classify"
+하지만 1.8.0에서는 이 시트에 명령을 입력할 칸이 없습니다: 입력이 비어 있는 채로 열려 "명령을 분석 중…"에 머물고 **실행**은 비활성화됩니다. 따라서 이 버전에서는 자연어 명령을 쓸 수 없습니다. 명령 팔레트도 자연어를 해석하지 않습니다.
 
 ---
 
 ## AI 설정 및 모델 프로바이더
 
-AI 모델 설정은 **Settings > AI Models**(`AIModelProviderSettingsView`)에서 관리됩니다.
+**설정 ▸ AI**(제목 **AI 모델 제공자**)에는 다섯 가지 기능이 나열되고 각각 제공자 메뉴가 있습니다:
 
-- **LLM Model**: `LLMModelManager`가 사용하는 로컬 LLM 모델을 선택합니다
-- **Embedding Model**: 시맨틱 검색용 임베딩 모델을 선택합니다
-- **Processing Priority**: AI 작업의 CPU/GPU 할당을 설정합니다
-- **Index Location**: 벡터 인덱스가 저장될 위치를 설정합니다
-- **Auto-indexing**: 자동 백그라운드 인덱싱을 활성화/비활성화합니다
+| 기능 | 설명 |
+|------|------|
+| **Embedding** | 파일 내용의 벡터 임베딩 생성 |
+| **Classification** | 파일 유형과 분류 자동 판별 |
+| **Renaming** | 파일 내용을 바탕으로 이름 제안 |
+| **Summarization** | 파일 내용 요약 생성 |
+| **Imagedescription** | 이미지 내용 설명 생성 |
 
-설정 뷰에서는 클라우드 API 키 없이 `AIEngine` 파라미터를 설정할 수 있습니다.
+각 메뉴에는 **내장 (CoreML)**과, 해당 기능을 선언한 AI 플러그인이 설치되어 있으면 그 플러그인이 나옵니다. 선택은 저장되지만, 1.8.0에서는 선택과 관계없이 모든 AI 기능이 내장 엔진을 사용합니다.
+
+**선택된 모델 테스트**는 내장 임베딩을 예시 텍스트로 실행해 결과를 알려 줍니다(예: "Model responded — 300-dimension embedding.").
+
+API 키, 모델 다운로드, 처리 우선순위, 색인 위치, 백그라운드 색인에 대한 설정은 없습니다.
 
 ---
 
 ## 기능 등급
 
 | 기능 | 등급 |
-|---------|------|
+|------|------|
 | 시맨틱 검색 | Pro |
 | AI 자동 분류 | Pro |
 | 스마트 태그 | Pro |
 | AI 리네임 | Pro |
-| 중복 인텔리전스 | Pro |
+| 중복 파일 찾기 / 고급 중복 검사 | Pro |
 | 파일 요약 | Pro |
 | 자연어 명령 | Pro |
 | 정리 추천 | Pro |
 
-모든 AI 기능은 Pro 등급이 필요합니다.
+모든 AI 기능에는 Pro 등급이 필요합니다. 무료 등급에서는 해당 메뉴 항목이 업그레이드 시트를 엽니다.
 
 ---
 
@@ -340,7 +348,7 @@ AI 모델 설정은 **Settings > AI Models**(`AIModelProviderSettingsView`)에�
 
 ![AI 설정](images/ai-settings.png)
 
-모델 선택 드롭다운, 처리 우선순위 슬라이더, 인덱스 위치 경로, 자동 인덱싱 토글을 보여주는 AI Model Provider 설정. 설정 패널은 AI 탭이 선택된 메인 Settings 창의 일부입니다.
+AI 모델 제공자 설정: 기능마다 제공자 메뉴(모두 **내장 (CoreML)**)와 **선택된 모델 테스트** 버튼. 이 설정 패널은 메인 설정 창에서 AI 탭을 선택했을 때 표시됩니다.
 
 ---
 
@@ -348,45 +356,45 @@ AI 모델 설정은 **Settings > AI Models**(`AIModelProviderSettingsView`)에�
 
 ```
 UnifylAI Package
-├── AIEngine                        — Central coordinator
+├── AIEngine                        — 중앙 코디네이터
 ├── Embedding
-│   ├── EmbeddingEngine            — CoreML model wrapper
-│   ├── EmbeddingProvider          — Protocol for embedding backends
-│   ├── VectorStore                — SQLite storage for vectors
-│   └── VectorIndex                — HNSW approximate nearest neighbor
+│   ├── EmbeddingEngine            — NLEmbedding 영어 단어 벡터 평균(300차원)
+│   ├── EmbeddingProvider          — 임베딩 백엔드 프로토콜
+│   ├── VectorStore                — 벡터 캐시 및 유사도 검색
+│   └── VectorIndex                — 벡터·키워드·요약을 위한 SQLite 저장소
 ├── Search
-│   ├── SemanticSearchEngine       — Vector similarity search
-│   └── SearchBlender              — Multi-source result merging
+│   ├── SemanticSearchEngine       — 시맨틱 검색 프런트엔드
+│   └── SearchBlender              — 시맨틱/키워드/최신성/이름 블렌딩
 ├── Classification
-│   ├── AIClassifier               — File category prediction
-│   ├── DirectoryProfiler          — Directory analysis
-│   └── NamingPatternDetector      — Pattern recognition
+│   ├── AIClassifier               — 분류 및 주제 태그
+│   ├── DirectoryProfiler          — 디렉터리 분석
+│   └── NamingPatternDetector      — 이름 패턴 인식
 ├── Rename
-│   └── AIRenameEngine             — Content-based name generation
+│   └── AIRenameEngine             — Vision 레이블, NLP 키워드, 이름 정리
 ├── Tagging
-│   └── SmartTagger                — NLP keyword extraction
+│   └── SmartTagger                — NLP 키워드 추출
 ├── Duplicates
-│   ├── DuplicateDetector          — Multi-signal detection
-│   ├── DuplicateClusterer         — Group related files
-│   ├── MultiSignalScorer          — Combined similarity scoring
-│   ├── KeepBestAdvisor            — Recommendation engine
-│   └── SpaceSavingsCalculator     — Savings estimation
+│   ├── DuplicateDetector          — Exact / Visual / Content / Near 그룹
+│   ├── DuplicateClusterer         — 관련 파일 그룹화
+│   ├── MultiSignalScorer          — 결합 유사도 점수
+│   ├── KeepBestAdvisor            — 남길 사본 추천
+│   └── SpaceSavingsCalculator     — 절약 공간 추정
 ├── Summarization
-│   ├── SummarizationEngine        — Coordinator
-│   ├── TextSummarizer             — Document summaries
-│   ├── ImageSummarizer            — VLM image descriptions
-│   ├── SummaryCache               — Result caching
-│   └── LLMModelManager            — Local model management
+│   ├── SummarizationEngine        — 코디네이터 및 캐시
+│   ├── TextSummarizer             — 첫 문장 요약
+│   ├── ImageSummarizer            — Vision 레이블 + EXIF 캡션
+│   ├── SummaryCache               — 결과 캐싱
+│   └── LLMModelManager            — 텍스트 요약기 선택
 ├── Organization
-│   ├── OrganizationAnalyzer       — Proactive analysis
-│   ├── RecommendationEngine       — Suggestion generation
-│   └── PeriodicScanScheduler      — Background scanning
+│   ├── OrganizationAnalyzer       — 폴더 분석
+│   ├── RecommendationEngine       — 제안 생성
+│   └── PeriodicScanScheduler      — (1.8.0 앱에서는 사용되지 않음)
 ├── NL Commands
-│   ├── NLCommandParser            — Natural language parsing
-│   ├── NLCommandTypes             — Command type definitions
-│   └── NaturalLanguageCommandMatcher — Intent matching
-├── ContentExtractor               — Text extraction from files
-└── FileIndexer                    — Background indexing
+│   ├── NLCommandParser            — 자연어 파싱
+│   ├── NLCommandTypes             — 명령 유형 정의
+│   └── NaturalLanguageCommandMatcher — 의도 매칭
+├── ContentExtractor               — 파일 텍스트 추출
+└── FileIndexer                    — 폴더 색인
 ```
 
-모든 컴포넌트는 스레드 안전성을 위해 Swift Concurrency(async/await, actor)를 사용하며, 최대 성능 및 에너지 효율성을 위해 CoreML을 통해 Apple Neural Engine에서 AI 추론을 실행합니다.
+모든 구성 요소는 스레드 안전성을 위해 Swift Concurrency(async/await, actor)를 사용합니다. 분석은 Apple NaturalLanguage·Vision 프레임워크로 이루어지며, 앱에 Core ML 모델은 번들되어 있지 않습니다.

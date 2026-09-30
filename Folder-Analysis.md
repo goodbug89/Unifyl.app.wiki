@@ -1,6 +1,6 @@
 # Folder Analysis
 
-Unifyl provides visual analysis tools for understanding directory contents, comparing directories, finding large files, and detecting duplicates. These tools use treemap visualizations, color coding, and AI-powered duplicate detection to help you reclaim disk space and understand your file system.
+Unifyl provides visual analysis tools for understanding directory contents, comparing directories, finding large files, and detecting duplicates. These tools use a treemap, color coding, and content-based (optionally AI-assisted) duplicate detection to help you reclaim disk space and understand your file system.
 
 ---
 
@@ -9,6 +9,7 @@ Unifyl provides visual analysis tools for understanding directory contents, comp
 1. [Folder Size Heatmap](#folder-size-heatmap)
    - [Opening the Heatmap](#opening-the-heatmap)
    - [Treemap Visualization](#treemap-visualization)
+   - [Type Breakdown](#type-breakdown)
    - [Color by File Type](#color-by-file-type)
    - [Click to Navigate](#click-to-navigate)
    - [Scanning Process](#scanning-process)
@@ -35,17 +36,18 @@ Unifyl provides visual analysis tools for understanding directory contents, comp
 
 ## Folder Size Heatmap
 
-The Folder Size Heatmap provides a treemap visualization of all files in a directory, where each file is represented as a rectangle proportional to its size. This makes it instantly obvious which files are consuming the most disk space.
+The Folder Size Heatmap provides a treemap visualization of the largest files under the active panel's current folder, where each file is represented as a rectangle proportional to its size. This makes it instantly obvious which files are consuming the most disk space.
 
 ### Opening the Heatmap
 
-1. **Menu**: Tools > Folder Heatmap
-2. **Command Palette**: `Cmd+Shift+P`, type "Heatmap"
-3. **Context menu on a folder**: Right-click > "Folder Heatmap"
+1. **Menu**: Tools ▸ Disk & System ▸ Folder Heatmap…
+2. **Command Palette**: `Cmd+Shift+P`, type "Folder Size Heatmap"
+
+It scans the folder shown in the active panel and opens in its own panel window. Press Esc or click **Close** to close it.
 
 ### Treemap Visualization
 
-The heatmap uses a squarified treemap layout algorithm:
+The heatmap uses a treemap layout:
 
 - Each file is represented as a rectangle
 - Rectangle area is proportional to file size relative to the total directory size
@@ -53,33 +55,38 @@ The heatmap uses a squarified treemap layout algorithm:
 - The layout adapts to the window size
 
 The view shows:
-- **Total size** of all scanned files
-- **File count** in the current scan
-- **Loading indicator** while scanning is in progress
+- The **folder name** and **Total** size of all scanned files in the header
+- The file name and size inside each rectangle that is large enough to hold them; hover any rectangle for a tooltip with its name and size
+- A "Scanning files..." indicator while the scan is in progress
+
+### Type Breakdown
+
+Above the treemap, a stacked bar and legend break the scanned files down by type. Each legend entry shows the type's total size, file count and share of the total (e.g. "Video 3.2 GB · 14 · 61.0%"). Hovering a type highlights it in the bar. The breakdown covers every scanned file, not only the 200 drawn in the treemap.
 
 ### Color by File Type
 
 Each rectangle is colored according to its `FileCategory`, as determined by file extension:
 
-| Category | Typical Extensions | Color |
-|----------|-------------------|-------|
-| Image | .jpg, .png, .gif, .heic, .tiff, .svg, .webp | Custom color |
-| Video | .mp4, .mov, .avi, .mkv, .webm | Custom color |
-| Audio | .mp3, .wav, .flac, .aac, .m4a | Custom color |
-| Document | .pdf, .doc, .docx, .pages, .txt | Custom color |
-| Code | .swift, .py, .js, .ts, .html, .css | Custom color |
-| Archive | .zip, .tar, .gz, .7z, .rar | Custom color |
-| System | .app, .dmg, .pkg, .dylib | Custom color |
-| Other | Everything else | Default/gray |
+| Category | Color |
+|----------|-------|
+| Image | Green |
+| Video | Purple |
+| Audio | Orange |
+| Document | Blue |
+| Code | Cyan |
+| Archive | Brown |
+| Spreadsheet | Mint |
+| Presentation | Pink |
+| Executable | Red |
+| Font | Indigo |
+| System | Gray |
+| Other | System gray |
 
-Colors adapt to the active theme and follow the `FileCategory+Color` definitions in the design system.
+These are macOS system colors, so they adjust between light and dark mode.
 
 ### Click to Navigate
 
-Click on any rectangle in the treemap to:
-- View the file's details (name, size, path)
-- Navigate to the file's location in the file manager panel
-- Select the file for further operations
+**Double-click** any rectangle to navigate the active panel to the folder containing that file; the heatmap closes.
 
 ### Scanning Process
 
@@ -102,14 +109,14 @@ Properties fetched per file:
 
 ## Diff Heatmap
 
-The Diff Heatmap provides a treemap visualization of directory comparison results, showing which files are identical, modified, or exist only in one side.
+The Diff Heatmap shows a directory comparison as a grid of colored blocks, one per file, showing which files are identical, modified, or exist only on one side. It is also described in [Compare and Sync](Compare-and-Sync#diff-heatmap).
 
 ### Opening the Diff Heatmap
 
-1. **Menu**: Compare > Diff Heatmap
+1. **Menu**: Tools ▸ Compare ▸ Diff Heatmap…
 2. **Command Palette**: `Cmd+Shift+P`, type "Diff Heatmap"
 
-The Diff Heatmap requires two directories (typically the left and right panels) and compares them file by file.
+The Diff Heatmap compares the left panel's folder with the right panel's folder, recursively and file by file (hidden files are skipped). It opens as a sheet; Esc closes it.
 
 ### Color Meaning
 
@@ -132,6 +139,7 @@ The view displays aggregate statistics:
 | Modified count | Number of files that differ between directories |
 | Only Left count | Number of files unique to the left directory |
 | Only Right count | Number of files unique to the right directory |
+| Total files | Number of blocks in the grid |
 
 ### Block Details
 
@@ -147,99 +155,118 @@ Each `DiffBlock` stores detailed comparison information:
 | `leftDate` | Modification date in the left directory |
 | `rightDate` | Modification date in the right directory |
 
-Clicking on a block reveals its full details and allows navigation to the file.
+Clicking on a block opens a detail panel beside the grid with its name, relative path, sizes and modification dates.
 
 The `DiffHeatmapViewModel` compares directories by:
 1. Enumerating all files in both left and right directories
 2. Matching files by relative path
-3. Comparing matched files by size and content
+3. Comparing matched files: different sizes are Modified at once; equal sizes are compared byte by byte, stopping at the first difference
 4. Classifying each file into one of the four status categories
 
 ---
 
 ## Large File Finder
 
-The Large File Finder scans a directory tree and lists the largest files, helping you identify candidates for deletion or archival.
+The Large File Finder scans a directory tree and lists up to the 100 largest files above a size threshold, helping you identify candidates for deletion or archival.
 
 ### Opening Large File Finder
 
-1. **Menu**: Tools > Large File Finder
+1. **Menu**: Search ▸ Find Large Files…
 2. **Command Palette**: `Cmd+Shift+P`, type "Large File Finder"
-3. **Context menu on a folder**: Right-click > "Find Large Files"
+
+It opens as a sheet, set to scan the active panel's current folder.
+
+**Scan options (toolbar):**
+
+| Option | Description |
+|--------|-------------|
+| **Scan:** / **Change...** | The folder to scan; Change... picks another |
+| **Min Size:** | 1 MB, 10 MB, 50 MB, 100 MB (default), 500 MB or 1 GB |
+| **Filter by extension** | Show only files with a given extension |
+| **Scan** | Start the scan |
+
+Hidden files and the contents of packages (such as `.app` bundles) are skipped.
 
 ### Results Display
 
-The tool displays a sorted list of files by size (largest first), showing:
+The tool displays a table sorted by size (largest first) with:
 
-- File name and full path
-- File size in human-readable format (KB, MB, GB)
-- File type/category
-- Last modified date
+- **Name** (with a type icon)
+- **Size** in human-readable format
+- **Last Accessed** date (the modification date when no access date is recorded)
+- **Path**
+
+The footer shows how many files are listed and their total size.
 
 ### Actions on Results
 
-For each found file, you can:
-- Click to select the file in the main file manager panel
-- Delete, move, or compress the file using standard Unifyl operations
-- Reveal the file in Finder
+Each row has two action buttons:
+- **Reveal in Panel** — navigates the active panel to the file's folder and selects the file
+- **Move to Trash** — after a confirmation; the move is recorded in Undo History, so it can be undone
 
 ---
 
 ## Duplicate File Finder
 
-Unifyl provides two levels of duplicate detection: a standard file-hash-based finder and an AI-enhanced duplicate intelligence system.
+Unifyl provides two duplicate finders, both in the **Search** menu: **Find Duplicate Files…** (`Cmd+Shift+U`) and **Enhanced Duplicate Scan…**. Both scan the active panel's current folder.
 
 ### Standard Duplicate Finder
 
-The basic duplicate finder (`DuplicateFinderView`) identifies files with identical content:
+The duplicate finder (`DuplicateFinderView`, **Search ▸ Find Duplicate Files…**) opens in its own panel window and scans as it opens:
 
-1. Select a directory to scan
-2. Files are grouped by size first (files of different sizes cannot be duplicates)
-3. Files of the same size are hashed to confirm identical content
-4. Results are displayed as groups of duplicate files
+1. Files are grouped by size first (files of different sizes cannot be duplicates); empty files are ignored
+2. Within each size group, files are compared by SHA-256 (**Exact**), by a perceptual hash for images (**Visual**), and by on-device embedding similarity for text files (**Content** at 97%+ similarity, **Near** at 90–97%)
+3. Hardlinks and APFS clones of the same file are not reported, since deleting one frees nothing
+4. Results are listed as groups, with a header showing the group count and the wasted space
+
+Select a group to see its files and tick the ones to remove. **Keep Newest, Delete Others** ticks every file except the most recently modified one; **Delete Selected** moves the ticked files to the Trash after a confirmation. Files that changed since the scan are skipped. **Rescan** runs the scan again.
 
 ### Enhanced Duplicate Finder (AI)
 
-The enhanced duplicate finder (`EnhancedDuplicateView`) uses AI-powered analysis from the UnifylAI package:
+The enhanced duplicate finder (`EnhancedDuplicateView`, **Search ▸ Enhanced Duplicate Scan…**) uses analysis from the UnifylAI package. It opens as a sheet and scans on first open; **Scan** runs it again.
 
-**Multi-Signal Scoring** (`MultiSignalScorer`):
-- Byte-level hash comparison for exact duplicates
-- Perceptual hashing for visually similar images (different resolutions/formats of the same photo)
-- Embedding comparison for semantically similar documents
-- Filename similarity analysis
+**Multi-Signal Scoring** (`MultiSignalScorer`) combines, per pair of files:
+- SHA-256 content hash match for exact duplicates
+- Perceptual hashing for visually similar images (images only)
+- Embedding similarity for semantically similar documents
+- Metadata: size ratio, filename similarity and matching extension
 
 **Duplicate Clustering** (`DuplicateClusterer`):
 - Groups related files into clusters based on similarity scores
 - Each cluster represents a set of files that are duplicates or near-duplicates
 - Clusters are displayed with confidence scores
 
+**Filters:** toggle buttons **Exact Hash**, **Visual**, **Content** and **Mixed** show only clusters whose dominant signal matches, and the **Min Confidence** slider (50–100%, default 70%) hides weaker clusters.
+
 ### Duplicate Clusters
 
 Each duplicate cluster is displayed as a `DuplicateClusterRow` showing:
 
-- Representative file (typically the "best" version)
-- All duplicate files with their paths and sizes
-- Similarity score for each file in the cluster
-- A visual indicator of the total wasted space
+- The cluster's dominant signal and confidence
+- All files with their names, folders and sizes
+- The recommended file to keep ("Keep: *name*")
+- **Keep Best** (moves the other files to the Trash) and **Ignore** (removes the cluster from the list) buttons
+
+**Apply All "Keep Best"** at the bottom applies Keep Best to every cluster currently shown.
 
 ### Space Savings
 
-The `SpaceSavingsBar` component shows:
+The `SpaceSavingsBar` at the top of the enhanced finder shows:
 
-- Total space currently used by all files in the cluster
-- Space that would be recovered by keeping only the best version
-- A visual progress bar representing the savings percentage
+- The space that would be recovered ("… reclaimable") by keeping only one file per cluster
+- A bar showing that amount as a share of the total size of all duplicates
+- The number of clusters and duplicate files
 - The `SpaceSavingsCalculator` computes cluster-level and total savings
 
 ### Keep Best Advisor
 
-The `KeepBestAdvisor` in UnifylAI automatically recommends which file to keep based on:
+The `KeepBestAdvisor` in UnifylAI recommends which file to keep by scoring each file on:
 
-- **Image quality**: Higher resolution, less compression
-- **File completeness**: Larger file size (for identical formats)
-- **Path relevance**: Files in organized directories (e.g., "Photos Library") preferred over random locations
+- **Resolution**: Higher pixel count (images)
+- **File size**: Larger files preferred (a proxy for quality/completeness)
+- **Metadata**: Files with Finder tags or EXIF data score higher
 - **Recency**: More recently modified versions preferred
-- **Naming conventions**: Files with descriptive names preferred over generic names
+- **Path depth**: Less deeply nested files preferred
 
 The advisor marks one file as "Keep" and the rest as "Remove" in each cluster.
 
@@ -263,7 +290,7 @@ The advisor marks one file as "Keep" and the rest as "Remove" in each cluster.
 
 ![Folder Heatmap](images/folder-heatmap.png)
 
-The Folder Size Heatmap showing a treemap visualization of a directory. Large rectangles represent big files (videos, disk images), with colors indicating file types. The total size and file count are displayed at the top. Hovering over a rectangle shows the file name and exact size.
+The Folder Size Heatmap showing a treemap visualization of a directory. Large rectangles represent big files (videos, disk images), with colors indicating file types. The total size and the type breakdown are displayed at the top. Hovering over a rectangle shows the file name and size.
 
 ### Diff Heatmap
 
@@ -279,7 +306,7 @@ The Diff Heatmap comparing two directories. Green blocks indicate identical file
 
 - The heatmap scans up to 2,000 files but only visualizes the top 200 by size
 - Very deep directory trees with many small files may not show all files
-- Hidden files are excluded by default
+- Hidden files are always excluded
 
 ### Heatmap scanning is slow
 
@@ -291,15 +318,15 @@ The Diff Heatmap comparing two directories. Green blocks indicate identical file
 
 - Ensure both directories are at the correct level in the hierarchy
 - Files are matched by relative path, so directory structure must be comparable
-- Symlinks may not be followed depending on the comparison mode
+- The heatmap always compares the **left** panel's folder with the **right** panel's folder, whichever panel is active
 
 ### Duplicate finder reports false positives
 
-- The standard finder uses exact hash matching, so false positives should not occur
-- The AI-enhanced finder may flag similar (but not identical) files -- review the similarity score
-- Check the perceptual hash threshold in AI settings if image duplicates are too aggressively matched
+- Groups marked **Exact** are byte-identical, so they cannot be false positives
+- **Visual**, **Content** and **Near** groups are similar, not identical -- check the files before deleting
+- In the enhanced finder, raise the **Min Confidence** slider or filter to **Exact Hash** to see only the strongest matches
 
 ### Space savings calculation seems wrong
 
 - The savings calculator assumes you would keep exactly one copy of each file
-- If a cluster contains files of different sizes (near-duplicates), the savings are based on removing all but the largest/best version
+- If a cluster contains files of different sizes (near-duplicates), the savings depend on which file is kept

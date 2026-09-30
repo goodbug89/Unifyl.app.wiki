@@ -2,6 +2,8 @@
 
 Smart Folders in Unifyl are a **virtual file cart** -- a way to collect files from different directories across your filesystem and work with them as a group. Unlike macOS Spotlight Smart Folders (which are saved searches), Unifyl Smart Folders are a manually curated collection of files you pick, regardless of where they live.
 
+Smart Folders are a Pro feature: adding files with `Ctrl+S` or the context menu, and the **Smart Folders…** preset window, require Pro.
+
 ![Smart Folder Panel](images/smart-folder.png)
 
 ---
@@ -73,14 +75,14 @@ The quickest way to add files to the Smart Folder cart:
 
 1. In any panel, position the cursor on a file (or select multiple files).
 2. Press `Ctrl+S`.
-3. The file(s) are added to the Smart Folder cart.
-4. A visual confirmation appears (e.g., a brief flash or badge update).
+3. The file(s) are added to the Smart Folder cart, and the cart opens in the inactive panel.
+4. The status bar confirms how many files were added ("Already in Smart Folder" if they were in the cart already).
 
 The `Ctrl+S` shortcut follows the **selectedOrCursorItems** pattern:
 - If items are selected, all selected items are added.
 - If no items are selected, the cursor item is added.
 
-> **Note:** The `..` (parent directory) entry is never added to the cart.
+> **Note:** The `..` (parent directory) entry is never added to the cart. Only local files can be collected: files in a remote connection or inside an archive are refused with a message.
 
 ### From Advanced Search Results
 
@@ -99,7 +101,7 @@ Right-click on a file or selection in the file list:
 
 1. Right-click to open the context menu.
 2. Select **"Add to Smart Folder"** from the menu.
-3. The item(s) are added to the cart.
+3. The item(s) are added to the cart, and the cart opens.
 
 ---
 
@@ -111,10 +113,11 @@ There are multiple ways to open the Smart Folder cart:
 
 | Method | Description |
 |--------|-------------|
-| `Cmd+Shift+S` | Keyboard shortcut to open the Smart Folder cart |
+| `Cmd+Shift+S` | Keyboard shortcut to open (or close) the Smart Folder cart |
 | `Ctrl+S` | Opens the cart after adding items (if not already open) |
-| **Search** menu > **Smart Folders** | Menu bar access |
-| Command Palette | `Cmd+Shift+P`, then type "Smart Folder" |
+| **Go ▸ Smart Folder Cart** | Menu bar access |
+
+**Search ▸ Smart Folders…** opens a different window, the [preset searches](#smart-folder-presets), not the cart.
 
 ### Panel Mode Display
 
@@ -122,12 +125,13 @@ When the Smart Folder cart is opened, it displays in the **inactive panel** usin
 
 - The Smart Folder panel looks and behaves exactly like a regular file list.
 - You can sort, select, scroll, and operate on items just as you would in a normal directory.
-- The panel shows "Smart Folder" in its path bar to indicate it is in cart mode.
+- In place of the path bar, a header shows "Smart Folder", the item count and total size, how many are selected, a **Clear** button and a close (✕) button.
+- The status bar shows the full source path of the item under the cursor.
 - The Smart Folder panel has a special **Path** column (see below).
 
 The active panel remains unchanged, allowing you to continue browsing and adding more files to the cart.
 
-> **Important:** The Smart Folder panel mode uses the inactive panel. If you need to navigate in the panel currently showing the Smart Folder, close the Smart Folder first.
+> **Important:** The Smart Folder panel mode uses the inactive panel. If you need to navigate in the panel currently showing the Smart Folder, close the Smart Folder first (✕ in its header, `Cmd+Shift+S`, or Back with `Cmd+[`).
 
 ### The Path Column
 
@@ -135,12 +139,12 @@ Because Smart Folder items can come from different directories across your files
 
 ```
 Name                Size        Modified            Path
-────────────────────────────────────────────────────────────────
-report.pdf          2.1 MB      2024-03-15 10:30    ~/Documents/Work
-photo.jpg           4.5 MB      2024-03-10 14:22    ~/Pictures/2024
-notes.txt           12 KB       2024-03-14 09:15    ~/Desktop
-data.csv            890 KB      2024-03-12 16:45    ~/Projects/Analysis
-backup.zip          150 MB      2024-03-01 08:00    ~/Downloads
+────────────────────────────────────────────────────────────────────────
+report.pdf          2.1 MB      2024-03-15 10:30    /Users/you/Documents/Work
+photo.jpg           4.5 MB      2024-03-10 14:22    /Users/you/Pictures/2024
+notes.txt           12 KB       2024-03-14 09:15    /Users/you/Desktop
+data.csv            890 KB      2024-03-12 16:45    /Users/you/Projects/Analysis
+backup.zip          150 MB      2024-03-01 08:00    /Users/you/Downloads
 ```
 
 The Path column shows the **parent directory** of each file, making it easy to identify where each item originated.
@@ -162,10 +166,10 @@ Because Smart Folder items come from different source directories, the copy oper
 ### Move
 
 1. Select items in the Smart Folder panel.
-2. Press `F6` (Move) or `Cmd+Shift+D`.
+2. Press `F6` (Move).
 3. Items are moved from their original locations to the other panel's directory.
 
-> **Warning:** Moving files from the Smart Folder removes them from their original locations. The cart entries are updated to reflect the new paths, or removed if the move succeeds.
+> **Warning:** Moving files from the Smart Folder removes them from their original locations. The moved items are then removed from the cart.
 
 ### Delete
 
@@ -187,9 +191,9 @@ These operations work normally since the cart stores references to real files on
 | Operation | Behavior |
 |-----------|----------|
 | **Get Info** (`Cmd+I`) | Shows info for the selected cart item at its real path |
-| **Quick Look** (`F3`) | Previews the item using macOS Quick Look |
-| **Compress** (`Shift+F5`) | Creates an archive containing the selected cart items |
-| **Tags** (`Ctrl+1` - `Ctrl+7`) | Applies macOS tags to the selected items at their real paths |
+| **View** (`F3`) | Opens the item in the viewer (Quick Look for PDFs and documents) |
+| **Compress** (`Opt+F5`) | Creates an archive containing the selected cart items |
+| **Tags** (`Ctrl+1` - `Ctrl+7`) | Applies macOS tags to the selected items at their real paths (`Ctrl+0` clears them) |
 
 ---
 
@@ -200,15 +204,16 @@ These operations work normally since the cart stores references to real files on
 To remove specific items from the Smart Folder cart without deleting the actual files:
 
 - Select the items you want to remove from the cart.
-- Press `Delete` or use the context menu > "Remove from Smart Folder".
+- Right-click and choose **"Remove from Smart Folder"**.
 - The items are removed from the cart but remain untouched on disk.
+
+> **Warning:** The `Delete` (`⌦`) key and `Cmd+Delete` do not remove items from the cart — they move the actual files to the Trash, as in any panel.
 
 ### Clearing the Cart
 
 To remove all items from the Smart Folder cart:
 
-- Click the **"Clear All"** button in the Smart Folder panel header.
-- Or use the context menu > "Clear Smart Folder".
+- Click the **"Clear"** button in the Smart Folder panel header.
 
 > **Important:** The Smart Folder cart is **never auto-closed when empty**. If you remove or clear all items, the empty cart panel remains visible. This is by design -- you must explicitly close the Smart Folder panel. This prevents confusion from the panel suddenly disappearing after operations.
 
@@ -237,24 +242,24 @@ In addition to the manual file cart, Unifyl provides Smart Folder **presets** --
 
 To use a preset:
 
-1. Open the Smart Folder window (separate from the cart panel).
+1. Open the Smart Folders window with **Search ▸ Smart Folders…** (separate from the cart panel).
 2. Click a preset in the sidebar.
-3. The search runs in the active panel's current directory.
-4. Results appear in the right-side results list.
-5. Double-click a result to navigate to it, or click "Open in Panel" to go to the first result's directory.
+3. The search runs in the active panel's current directory and its subfolders (**Downloads Today** always searches your Downloads folder).
+4. Results appear in the right-side results list, capped at 5,000 items.
+5. Double-click a result to open its folder in the active panel, or click "Open in Panel" to go to the first result's directory.
 
 ### Custom Smart Folder Criteria
 
-Click **"Custom..."** in the Smart Folder sidebar to define your own criteria:
+Click **"Custom..."** in the Smart Folder sidebar to define your own search. Pick one criterion:
 
 | Criterion | Options |
 |-----------|---------|
 | **File Extension** | Enter comma-separated extensions (e.g., `jpg,png,pdf`) |
-| **Name Pattern** | Enter a regex pattern to match filenames |
+| **Name Pattern** | Enter a regex pattern to match filenames (case-insensitive) |
 | **File Size** | Greater than, Less than, or Between -- with a size value in MB |
 | **Modified Date** | Within last N days, Before a date, or After a date |
 
-After configuring the criteria, click **"Search"** to run the custom search. Results are capped at 5,000 items.
+After configuring the criterion, click **"Search"** to run the custom search in the active panel's current directory. Results are capped at 5,000 items.
 
 ---
 
@@ -286,8 +291,8 @@ It is important to understand the difference between the Smart Folder cart and r
 1. Navigate to `~/Projects/Design/` -- select `logo-final.png` -- press `Ctrl+S`.
 2. Navigate to `~/Projects/Copy/` -- select `website-copy.docx` -- press `Ctrl+S`.
 3. Navigate to `~/Projects/Dev/` -- select `app-v2.0.zip` -- press `Ctrl+S`.
-4. In the other panel, navigate to `~/Deliverables/Client-XYZ/`.
-5. The Smart Folder cart is now open in the inactive panel with your 3 files.
+4. The Smart Folder cart is now open in the inactive panel with your 3 files.
+5. In the panel you have been browsing, navigate to `~/Deliverables/Client-XYZ/`.
 6. Switch to the Smart Folder panel (`Tab`).
 7. Press `Cmd+A` to select all, then `F5` to copy.
 8. All 3 files are copied to the delivery folder.
@@ -302,7 +307,7 @@ It is important to understand the difference between the Smart Folder cart and r
 4. Set scope to your home directory. Click Search.
 5. Review results. Check the ones you want to delete.
 6. Click **"Add to Smart Folder"** -- this adds them to the cart for review.
-7. In the Smart Folder panel, review the collected files with their paths.
+7. Switch to the Smart Folder panel (`Tab`) and review the collected files with their paths.
 8. Select all (`Cmd+A`) and press `F8` to delete.
 
 ### Workflow 3: Collect Files from Search Results Across Multiple Searches
@@ -321,7 +326,7 @@ It is important to understand the difference between the Smart Folder cart and r
 **Goal:** Add a macOS tag to scattered files.
 
 1. Browse through your directories, adding files to the Smart Folder cart with `Ctrl+S`.
-2. Open the Smart Folder panel.
+2. Switch to the Smart Folder panel (`Tab`).
 3. Select all items (`Cmd+A`).
 4. Press `Ctrl+4` to apply the Green tag to all collected files.
 
@@ -337,7 +342,7 @@ It is important to understand the difference between the Smart Folder cart and r
 | `F5` | Copy selected Smart Folder items to the other panel |
 | `F6` | Move selected Smart Folder items to the other panel |
 | `F8` | Delete selected Smart Folder items (from original locations) |
-| `Escape` | Close the Smart Folder panel |
+| `Cmd+[` | Close the Smart Folder panel (as does ✕ in its header) |
 
 ---
 
@@ -345,7 +350,7 @@ It is important to understand the difference between the Smart Folder cart and r
 
 1. **The Smart Folder cart is never auto-closed.** Even when all items are removed or cleared, the empty cart panel stays open. You must close it explicitly. This prevents the disorienting experience of the panel disappearing unexpectedly.
 
-2. **Files are referenced by URL.** The Smart Folder cart stores references (URLs) to files, not copies. If a file is moved, renamed, or deleted outside of Unifyl while it is in the cart, the cart entry may become stale. Attempting an operation on a stale entry will show an error.
+2. **Files are referenced by URL.** The Smart Folder cart stores references (URLs) to files, not copies. If a file is moved, renamed, or deleted outside of Unifyl while it is in the cart, it no longer exists at that path and is left out the next time the cart is shown.
 
 3. **Duplicate prevention.** Adding a file that is already in the cart (same file URL) is a no-op. The cart will not contain duplicate entries for the same file.
 

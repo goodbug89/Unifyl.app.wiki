@@ -1,6 +1,6 @@
 # Compare and Sync
 
-Unifyl provides a comprehensive suite of comparison and synchronization tools for files and directories. From quick text diffs to full bidirectional folder synchronization, these tools help you identify differences and reconcile file collections across locations.
+Unifyl provides a set of comparison and synchronization tools for files and directories. From a quick side-by-side text diff to a previewed folder sync, these tools help you identify differences and reconcile file collections across locations.
 
 ![Diff Heatmap](images/diff-heatmap.png)
 
@@ -10,23 +10,24 @@ Unifyl provides a comprehensive suite of comparison and synchronization tools fo
 
 - [Overview](#overview)
 - [File Comparison](#file-comparison)
-  - [Text Diff](#text-diff)
-  - [Binary Hex Comparison](#binary-hex-comparison)
-  - [Image Overlay Comparison](#image-overlay-comparison)
+  - [Compare Files](#compare-files)
+  - [Select for Compare](#select-for-compare)
+  - [Binary Files](#binary-files)
 - [Directory Comparison](#directory-comparison)
   - [Launching a Directory Comparison](#launching-a-directory-comparison)
   - [The Comparison View](#the-comparison-view)
-  - [Diff Heatmap Visualization](#diff-heatmap-visualization)
+  - [Comparison Methods](#comparison-methods)
   - [Filtering Results](#filtering-results)
   - [Acting on Differences](#acting-on-differences)
+  - [Marking Differences in the Panels](#marking-differences-in-the-panels)
+- [Diff Heatmap](#diff-heatmap)
 - [Folder Sync](#folder-sync)
-  - [Sync Modes](#sync-modes)
+  - [Directions](#directions)
   - [Sync Preview](#sync-preview)
   - [Applying Sync](#applying-sync)
-  - [Sync Profiles](#sync-profiles)
 - [3-Way Merge](#3-way-merge)
   - [Opening a 3-Way Merge](#opening-a-3-way-merge)
-  - [The Merge Interface](#the-merge-interface)
+  - [The Merge Window](#the-merge-window)
   - [Resolving Conflicts](#resolving-conflicts)
   - [Saving the Merged Result](#saving-the-merged-result)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
@@ -36,167 +37,94 @@ Unifyl provides a comprehensive suite of comparison and synchronization tools fo
 
 ## Overview
 
-Unifyl's comparison tools are accessible from the **Compare** menu and through keyboard shortcuts:
+All comparison tools live in the **Tools ▸ Compare** submenu, and every one of them is also in the Command Palette (Cmd+Shift+P):
 
-| Tool | Menu Path | Shortcut | Description |
-|------|-----------|----------|-------------|
-| File Diff | Compare > Compare Files | Cmd+D | Side-by-side text comparison |
-| Binary Diff | Compare > Compare Binary | Cmd+Shift+D | Hex-level byte comparison |
-| Image Overlay | Compare > Compare Images | — | Visual image comparison |
-| Directory Diff | Compare > Compare Directories | Cmd+Opt+D | Recursive directory comparison |
-| Folder Sync | Compare > Synchronize Folders | Cmd+Opt+S | Directory synchronization |
-| 3-Way Merge | Compare > 3-Way Merge | Cmd+Opt+M | Three-file merge with conflict resolution |
+| Tool | Menu Path | Shortcut | Tier |
+|------|-----------|----------|------|
+| Compare Files | Tools ▸ Compare ▸ Compare Files… | Cmd+Opt+C | Free |
+| Select for Compare | Tools ▸ Compare ▸ Select for Compare | Ctrl+Opt+C | Free |
+| Compare with Selected | Tools ▸ Compare ▸ Compare with “*name*” | — | Free |
+| Directory Compare | Tools ▸ Compare ▸ Compare Directories… | — | Pro |
+| Mark Newer | Tools ▸ Compare ▸ Compare Directories (Mark Newer) | — | Pro |
+| Mark Different by Content | Tools ▸ Compare ▸ Compare Directories (Mark Different by Content) | — | Pro |
+| 3-Way Merge | Tools ▸ Compare ▸ 3-Way Merge… | — | Pro |
+| Diff Heatmap | Tools ▸ Compare ▸ Diff Heatmap… | — | Pro |
+| Folder Sync | Tools ▸ Compare ▸ Folder Sync… | — | Pro |
 
-All comparison viewers open as independent windows via the **ViewerWindowManager** — they can be resized, repositioned, and multiple comparison windows can be open simultaneously.
+Items without a default shortcut can be given one in **Settings ▸ Keyboard Shortcuts**.
+
+Compare Files, Directory Compare and 3-Way Merge open as independent windows via the **ViewerWindowManager** — they can be resized and repositioned, and several can be open at once. Diff Heatmap and Folder Sync open as sheets on the main window.
 
 ---
 
 ## File Comparison
 
-### Text Diff
+### Compare Files
 
-The text diff viewer shows two files side by side with line-by-line difference highlighting. It uses a Myers diff algorithm optimized for readability.
+The file diff window shows two text files side by side with line-by-line difference highlighting, computed with the Myers diff algorithm.
 
-**Opening a text diff:**
+**Opening a file diff:**
 
-1. Select a file in the left pane and a file in the right pane (or select two files in the same pane)
-2. Press **Cmd+D** or choose **Compare > Compare Files**
-3. The diff viewer window opens
+1. Put the cursor on a file (or mark one) in the active panel
+2. Press **Cmd+Opt+C** or choose **Tools ▸ Compare ▸ Compare Files…**
+3. Unifyl pairs it with the **same-named file in the other panel**; if there is none, it uses the first file listed in the other panel
 
-**The diff viewer interface:**
+If the other panel has no files at all, Unifyl says so instead of opening an empty comparison.
+
+**The diff window:**
 
 ```
-┌─────────────────────────────────┬─────────────────────────────────┐
-│  Left File: config_old.json     │  Right File: config_new.json    │
+┌───────────────────────────────────────────────────────────────────┐
+│ ⓧ config.json            +2 −1 ✎1   ⌃ 1 of 3 ⌄  [All|Changes|Added|Removed] │
+├─────────────────────────────────┬─────────────────────────────────┤
+│  config.json                    │  config.json                    │
 ├─────────────────────────────────┼─────────────────────────────────┤
-│ 1  {                            │ 1  {                            │
+│ 1    {                          │ 1    {                          │
 │ 2    "name": "MyApp",           │ 2    "name": "MyApp",           │
-│ 3 -  "version": "1.0.0",       │ 3 +  "version": "1.1.0",       │
+│ 3 ~  "version": "1.0.0",        │ 3 ~  "version": "1.1.0",        │
 │ 4    "debug": false,            │ 4    "debug": false,            │
-│ 5 -  "port": 8080               │ 5 +  "port": 9090,             │
-│ 6                               │ 6 +  "workers": 4              │
-│ 7  }                            │ 7  }                            │
-├─────────────────────────────────┴─────────────────────────────────┤
-│  3 differences found  │  ◄ Prev  ► Next  │  Ignore whitespace ☐  │
-└───────────────────────────────────────────────────────────────────┘
+│ 5 -  "port": 8080               │                                 │
+│                                 │ 5 +  "port": 9090,              │
+│                                 │ 6 +  "workers": 4               │
+│ 6    }                          │ 7    }                          │
+└─────────────────────────────────┴─────────────────────────────────┘
 ```
 
 **Color coding:**
 
-| Color | Meaning |
-|-------|---------|
-| **Red background** | Line removed (exists in left, not in right) |
-| **Green background** | Line added (exists in right, not in left) |
-| **Yellow background** | Line modified (different content) |
-| **Yellow character highlight** | Specific characters that changed within a modified line |
-| **No highlight** | Identical lines |
+| Marker | Color | Meaning |
+|--------|-------|---------|
+| `-` | Red | Line removed (exists in left, not in right) |
+| `+` | Green | Line added (exists in right, not in left) |
+| `~` | Orange | Line modified |
+| (none) | — | Identical line |
 
-**Diff options (toolbar):**
+The toolbar shows the added / removed / modified counts, a **"3 of 12"** position counter, and a segmented filter:
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| **Ignore whitespace** | Treat lines differing only in whitespace as identical | Off |
-| **Ignore case** | Case-insensitive comparison | Off |
-| **Ignore blank lines** | Skip blank line differences | Off |
-| **Ignore line endings** | Treat LF and CRLF as identical | On |
-| **Context lines** | Number of identical lines shown around each diff | 3 |
-| **Syntax highlighting** | Color code by language syntax | On |
-| **Word-level diff** | Highlight changed words instead of whole lines | On |
-| **Inline diff** | Show changes inline instead of side-by-side | Off |
+| Filter | Shows |
+|--------|-------|
+| **All** | Every line |
+| **Changes** | Only lines that differ |
+| **Added** | Added and modified lines |
+| **Removed** | Removed and modified lines |
 
-**Navigation:**
+**Navigation:** **Cmd+Down** jumps to the next difference and **Cmd+Up** to the previous one; both wrap around at the ends. The current difference is marked with an accent stripe at the left edge.
 
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+Down** / **F4** | Jump to next difference |
-| **Cmd+Up** / **Shift+F4** | Jump to previous difference |
-| **Cmd+G** | Go to line number |
-| **Cmd+F** | Find text in either file |
-| **Cmd+1** | Focus left pane |
-| **Cmd+2** | Focus right pane |
+The diff window is read-only. Files larger than 20 MB are not diffed.
 
-**Editing in the diff viewer:**
+### Select for Compare
 
-The diff viewer is read-only by default. You can enable editing for either side via the toolbar toggle. When editing is enabled:
+To compare two files that are not in the same place — different folders, a later tab, or two files in the same panel:
 
-- Changes are highlighted in real-time as you type
-- The diff recalculates dynamically
-- Press **Cmd+S** to save changes back to the file
-- Press **Cmd+Z** to undo edits within the diff viewer
+1. Put the cursor on the first file and press **Ctrl+Opt+C** (**Tools ▸ Compare ▸ Select for Compare**)
+2. Move to the second file anywhere
+3. Choose **Tools ▸ Compare ▸ Compare with “*first file*”**
 
-**Syntax highlighting:** The diff viewer detects file types and applies syntax highlighting for 50+ languages, matching the [Text Viewer](Viewers#1-text-viewer) syntax support.
+Both steps work on local files only.
 
-### Binary Hex Comparison
+### Binary Files
 
-For binary files (executables, images, data files), the hex comparison view shows byte-level differences in a dual-pane hex editor layout.
-
-**Opening a binary comparison:**
-
-1. Select two binary files
-2. Press **Cmd+Shift+D** or choose **Compare > Compare Binary**
-
-**The binary diff interface:**
-
-```
-┌─ Left: image_v1.dat ─────────────┬─ Right: image_v2.dat ─────────────┐
-│ Offset   Hex                ASCII │ Offset   Hex                ASCII │
-│ 00000000 89 50 4E 47 0D 0A .PNG.. │ 00000000 89 50 4E 47 0D 0A .PNG.. │
-│ 00000010 1A 0A 00 00 00 0D ......  │ 00000010 1A 0A 00 00 00 0D ...... │
-│ 00000020 49 48 44 52 00 00 IHDR.. │ 00000020 49 48 44 52 00 00 IHDR.. │
-│ 00000030 03 20 00 00 02 58 . ...X │ 00000030 04 00 00 00 03 00 ...... │  ← diff
-│ ...                               │ ...                               │
-├───────────────────────────────────┴───────────────────────────────────┤
-│  First diff at offset 0x30  │  12 byte regions differ  │  97.2% match │
-└───────────────────────────────────────────────────────────────────────┘
-```
-
-**Features:**
-
-- Side-by-side hex display with synchronized scrolling
-- Differing bytes highlighted in red/green
-- Jump between differences with Cmd+Down/Cmd+Up
-- Summary bar showing total number of differing byte regions and match percentage
-- Search for hex patterns in either file
-- Configurable bytes per row (8, 16, 32)
-
-### Image Overlay Comparison
-
-For image files, Unifyl provides visual comparison modes that go beyond raw data comparison.
-
-**Opening an image comparison:**
-
-1. Select two image files (same or different formats)
-2. Choose **Compare > Compare Images**
-
-**Comparison modes (switchable via toolbar):**
-
-| Mode | Description |
-|------|-------------|
-| **Side by Side** | Both images displayed next to each other, synchronized zoom/pan |
-| **Overlay** | Images layered on top of each other with adjustable opacity slider |
-| **Difference** | Pixel-level difference map — identical pixels are black, differences are highlighted |
-| **Onion Skin** | Fade between images with a slider (0% = left image, 100% = right image) |
-| **Swipe** | Vertical or horizontal swipe bar to reveal one image or the other |
-| **Flicker** | Auto-toggle between images at adjustable speed (highlights subtle changes) |
-
-**Comparison statistics shown below the images:**
-
-| Metric | Description |
-|--------|-------------|
-| **Dimensions** | Resolution of each image |
-| **File size** | Size of each image file |
-| **Pixel difference** | Percentage of pixels that differ |
-| **Color space** | sRGB, Display P3, etc. |
-| **SSIM** | Structural Similarity Index (1.0 = identical) |
-| **Peak difference** | Maximum color distance between any two corresponding pixels |
-
-**Zoom controls:**
-
-- Scroll wheel to zoom in/out
-- Cmd+0 to fit to window
-- Cmd+= to zoom to 100% (actual pixels)
-- Click and drag to pan (when zoomed in)
-- Zoom and pan are synchronized between both images in side-by-side mode
+If either file contains a NUL byte in its first 8 KB, it is treated as binary. The diff window then does not show a line diff; it only reports **"[Binary files are identical]"** or **"[Binary files differ]"**. For byte-level inspection, open each file in the [Hex Editor](Hex-Editor).
 
 ---
 
@@ -204,56 +132,26 @@ For image files, Unifyl provides visual comparison modes that go beyond raw data
 
 ### Launching a Directory Comparison
 
-There are several ways to compare two directories:
+1. Navigate the two panels to the two directories you want to compare
+2. Choose **Tools ▸ Compare ▸ Compare Directories…** (or run "Compare Directories" from the Command Palette)
 
-1. **Dual pane:** Navigate to one directory in the left pane and another in the right pane, then press **Cmd+Opt+D**
-2. **Menu:** Choose **Compare > Compare Directories** and select two directories
-3. **Command Palette:** Open Command Palette (Cmd+Shift+P) and type "Compare Directories"
-4. **Drag-and-drop:** Drag a folder onto the Compare Directories button in the toolbar
-
-The comparison runs recursively through all subdirectories. A progress indicator shows the scan status for large directory trees.
+The active panel's folder becomes the **left** side of the window and the other panel's folder the **right** side. Directory Compare reads both folders from this Mac, so it refuses a remote connection, an open archive or a Smart Folder — use [Folder Sync](#folder-sync) for a remote comparison.
 
 ### The Comparison View
 
-The directory comparison opens in a dedicated window with a merged directory tree:
-
 ```
-┌──────────────────────────────────────────────────────────────────────┐
-│  Compare: ~/Projects/app-v1       ←→      ~/Projects/app-v2         │
-├──────────────────────────────────────────────────────────────────────┤
-│  Status │ Name              │ Left Size │ Right Size │ Left Date     │
-│─────────┼───────────────────┼───────────┼────────────┼───────────────│
-│  ●green │ README.md         │  2.1 KB   │  2.1 KB    │ Mar 15 10:00  │
-│  ●yellow│ config.json       │  1.4 KB   │  1.8 KB    │ Mar 15 10:00  │
-│  ●red   │ old_module.swift  │  5.2 KB   │     —      │ Mar 10 09:00  │
-│  ●blue  │ new_feature.swift │     —     │  3.7 KB    │      —        │
-│  ●green │ assets/           │  [dir]    │  [dir]     │               │
-│  ●yellow│   logo.png        │  45 KB    │  52 KB     │ Mar 12 14:00  │
-│  ●green │   icon.svg        │  1.2 KB   │  1.2 KB    │ Mar 12 14:00  │
-│  ...                                                                 │
-├──────────────────────────────────────────────────────────────────────┤
-│  Summary: 142 identical, 23 modified, 5 left only, 8 right only     │
-└──────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Directory Compare  app-v1 ⇄ app-v2   ☐ Recursive ☐ Content  [All|Different|Left Only|Right Only]  Sync All  Refresh │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ 142 identical   23 different   5 left only   8 right only     178 total items │
+├──────────┬───────────────────┬───────────┬────────────┬──────────────┬──────────────┬─────────┤
+│ Status   │ Name              │ Left Size │ Right Size │ Left Modified│Right Modified│ Actions │
+│ Same     │ README.md         │  2.1 KB   │  2.1 KB    │ Mar 15, 2026 │ Mar 15, 2026 │   ⋯     │
+│ Modified │ config.json       │  1.4 KB   │  1.8 KB    │ Mar 15, 2026 │ Mar 16, 2026 │   ⋯     │
+│ Left     │ old_module.swift  │  5.2 KB   │     —      │ Mar 10, 2026 │      —       │   ⋯     │
+│ Right    │ new_feature.swift │     —     │  3.7 KB    │      —       │ Mar 16, 2026 │   ⋯     │
+└──────────┴───────────────────┴───────────┴────────────┴──────────────┴──────────────┴─────────┘
 ```
-
-### Diff Heatmap Visualization
-
-The most distinctive feature of Unifyl's directory comparison is the **Diff Heatmap** — a color-coded visual representation of file status across the entire directory tree.
-
-![Diff Heatmap](images/diff-heatmap.png)
-
-**Color meanings:**
-
-| Color | Hex Code | Status | Description |
-|-------|----------|--------|-------------|
-| **Green** | `#34C759` | Identical | File exists in both directories with identical content |
-| **Yellow** | `#FF9500` | Modified | File exists in both directories but content differs |
-| **Red** | `#FF3B30` | Only Left | File exists only in the left directory |
-| **Blue** | `#007AFF` | Only Right | File exists only in the right directory |
-
-A badge row above the grid shows the count for each of the four statuses plus the total file count. Clicking a block opens a detail panel with that file's paths, sizes and dates. The heatmap always walks the tree recursively and skips hidden files.
-
-**How the heatmap decides "identical":** if the two files differ in size they are Modified immediately. If the sizes match, both files are streamed and compared byte for byte, stopping at the first difference — so the common "changed near the top" case costs one 64 KB chunk rather than the whole file. Equal size and equal modification date are *not* enough to be called identical here; only the bytes are.
 
 ### Comparison Methods
 
@@ -261,7 +159,7 @@ The Directory Compare window has two checkboxes in its toolbar that control how 
 
 | Control | Effect |
 |---------|--------|
-| **Recursive** | Descend into subdirectories. Off by default — only the two top levels are compared. |
+| **Recursive** | Descend into subdirectories. Off by default — only the top level of each folder is compared. |
 | **Content** | Compare file contents instead of metadata. Slower, exact. |
 
 | Mode | How two same-named files are judged |
@@ -299,217 +197,126 @@ Every one of these asks for confirmation before it runs.
 
 **Sync All** (toolbar) resolves the whole comparison in one step: left-only files are copied to the right, right-only files are copied to the left, and modified files are overwritten left → right. The confirmation dialog states the exact counts for all three before you commit. The button is disabled when nothing differs.
 
-For anything more selective than that — direction rules, exclusions, dry-run preview — use [Folder Sync](#folder-sync) instead.
+For a per-file plan with a direction choice and a preview, use [Folder Sync](#folder-sync) instead.
+
+### Marking Differences in the Panels
+
+Two Total Commander-style commands compare the two panels without opening a window and simply **mark** files in both panels, so you can copy the marked set with F5:
+
+| Command | Marks |
+|---------|-------|
+| **Compare Directories (Mark Newer)** | Files that exist only on one side, or are newer than the same-named file on the other side |
+| **Compare Directories (Mark Different by Content)** | Same-named files whose bytes differ, plus files unique to each side (dates are not consulted; local files only) |
+
+A notification reports how many files were marked on each side.
+
+---
+
+## Diff Heatmap
+
+**Tools ▸ Compare ▸ Diff Heatmap…** shows the difference between the left panel's folder and the right panel's folder as a grid of colored blocks, one block per file.
+
+![Diff Heatmap](images/diff-heatmap.png)
+
+**Color meanings:**
+
+| Color | Status | Description |
+|-------|--------|-------------|
+| **Green** | Identical | File exists in both directories with identical content |
+| **Yellow** | Modified | File exists in both directories but content differs |
+| **Red** | Only Left | File exists only in the left directory |
+| **Blue** | Only Right | File exists only in the right directory |
+
+A badge row above the grid shows the count for each of the four statuses plus the total file count. Clicking a block opens a detail panel with that file's paths, sizes and dates. The heatmap always walks the tree recursively and skips hidden files.
+
+**How the heatmap decides "identical":** if the two files differ in size they are Modified immediately. If the sizes match, both files are streamed and compared byte for byte, stopping at the first difference — so the common "changed near the top" case costs one 64 KB chunk rather than the whole file. Equal size and equal modification date are *not* enough to be called identical here; only the bytes are.
 
 ---
 
 ## Folder Sync
 
-Folder Sync goes beyond comparison by providing a managed synchronization workflow with preview, conflict resolution, and execution tracking.
+Folder Sync compares the left panel's folder with the right panel's folder recursively, shows a per-file plan, and copies only what you leave ticked. Either panel may be a remote connection.
 
 ![Folder Sync](images/folder-sync.png)
 
-### Sync Modes
+### Directions
 
-| Mode | Description | Use Case |
-|------|-------------|----------|
-| **Mirror Left → Right** | Right directory becomes identical to left. Extra files in right are deleted. | Backup to external drive |
-| **Mirror Right → Left** | Left directory becomes identical to right. Extra files in left are deleted. | Restore from backup |
-| **Bidirectional** | Newer files overwrite older files in either direction. New files are copied both ways. | Two-way sync between workstations |
-| **Update Left → Right** | Copy newer/new files from left to right. Never delete from right. | Safe one-way update |
-| **Update Right → Left** | Copy newer/new files from right to left. Never delete from left. | Safe one-way update |
+| Direction | Only Left | Only Right | Different |
+|-----------|-----------|------------|-----------|
+| **Left → Right** | Copied to right | Skipped | Left copy overwrites right |
+| **Right → Left** | Skipped | Copied to left | Right copy overwrites left |
+| **Both Directions** | Copied to right | Copied to left | The newer copy overwrites the older one |
+
+Folder Sync **never deletes** a file that exists on only one side. In Both Directions, a pair whose modification times are too close to tell apart (2 seconds locally, 90 seconds when a side is remote) or that lacks a date is skipped rather than guessed.
+
+**How files are compared:** by size, then by modification time within the same tolerance. Turn on **Compare contents** to compare SHA-256 hashes instead — slower, but it catches in-place edits that keep both size and date. Hidden files are skipped.
 
 ### Sync Preview
 
-Before any files are changed, Folder Sync shows a detailed preview:
+Folder Sync compares as soon as it opens (click **Compare** to run it again). Each row shows:
 
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│  Folder Sync Preview                                                  │
-├──────────────────────────────────────────────────────────────────────┤
-│  Action │ File                    │ Size      │ Reason                │
-│─────────┼─────────────────────────┼───────────┼───────────────────────│
-│   →     │ config.json             │ 1.8 KB    │ Modified (newer)      │
-│   →     │ new_feature.swift       │ 3.7 KB    │ New file              │
-│   ←     │ styles.css              │ 4.2 KB    │ Modified (newer)      │
-│   ✕     │ old_module.swift        │ 5.2 KB    │ Deleted on right      │
-│   ≡     │ README.md               │ 2.1 KB    │ Identical (skip)      │
-│ ⚠ CONFLICT │ data.db              │ 8.1 KB    │ Modified on both sides│
-├──────────────────────────────────────────────────────────────────────┤
-│  Summary: 12 copy →, 3 copy ←, 2 delete, 1 conflict, 156 skip      │
-│                                                                       │
-│  Total data transfer: 24.7 MB                                        │
-└──────────────────────────────────────────────────────────────────────┘
-```
+| Column | Content |
+|--------|---------|
+| **Include** | Checkbox — untick to leave this file out |
+| **Status** | Only Left, Only Right, Different or Identical |
+| **Plan** | **→** will copy to right, **←** will copy to left, **–** will skip (hover for the reason) |
+| **File** | Relative path |
+| **Left Size / Right Size** | File sizes |
+| **Left Date / Right Date** | Modification dates |
 
-**Action icons in the preview:**
-
-| Icon | Action |
-|------|--------|
-| → | Copy from left to right |
-| ← | Copy from right to left |
-| ✕ | Delete file |
-| ≡ | Skip (identical) |
-| ⚠ | Conflict — requires manual decision |
-
-**Conflict resolution (bidirectional mode):**
-
-When a file has been modified on both sides since the last sync, a conflict is raised. For each conflict, you can choose:
-
-| Resolution | Description |
-|------------|-------------|
-| **Use Left** | Overwrite right with left version |
-| **Use Right** | Overwrite left with right version |
-| **Use Newer** | Keep whichever version has the later modification date |
-| **Keep Both** | Rename one copy with a suffix (e.g., `file_conflict_left.txt`) |
-| **Skip** | Leave both files unchanged |
-| **Open Diff** | View the differences before deciding |
-
-**Per-file override:** You can override the automatic sync action for any individual file by clicking the action icon and selecting a different action from the dropdown.
+The plan column updates live as you switch direction, and a summary above the list reads e.g. "178 entries — will copy 12 →, 3 ←, skip 163". Identical files are hidden unless **Show identical** is on.
 
 ### Applying Sync
 
-Once you have reviewed the preview and resolved all conflicts:
+1. Click **Sync *N* Item(s)** (or press Return)
+2. Files are copied according to the plan; the button turns into **Stop**, which cancels the remaining copies
+3. When it finishes, the status line reports how many were synced, skipped and failed, failures are listed with their reasons, and the comparison refreshes
 
-1. Click **Apply Sync** (or press Return)
-2. A confirmation dialog summarizes the operations: "Copy 12 files, delete 2 files, skip 1 conflict. Proceed?"
-3. Click **Sync** to execute
-
-During execution:
-- A progress bar shows overall completion
-- Current file being transferred is displayed
-- Speed and estimated time remaining are shown
-- You can **Pause** or **Cancel** the sync at any time
-- Pausing preserves progress — resume to continue where you left off
-
-**Post-sync report:**
-
-After completion, a report shows:
-- Files copied successfully
-- Files that failed (with error reasons)
-- Total data transferred
-- Time elapsed
-
-### Sync Profiles
-
-Save your sync configurations as reusable profiles:
-
-1. Configure a sync operation (source, destination, mode, exclusions)
-2. Click **Save Profile** in the toolbar
-3. Name the profile (e.g., "Backup to NAS", "Sync with Laptop")
-
-**Saved profile settings:**
-
-- Source and destination paths
-- Sync mode (mirror, bidirectional, update)
-- Exclude patterns
-- Conflict resolution strategy
-- Whether to preserve permissions and timestamps
-
-**Loading a profile:** Click the **Profile** dropdown to select a saved profile. All settings are restored, and you can start the preview immediately.
-
-**Scheduling:** Sync profiles can be connected to the **Automation Scheduler** for recurring execution. See the Automation documentation for setting up cron-based sync schedules.
+A local file that is overwritten goes to the Trash first, so its previous version can be recovered. Uploads to a remote are written under a temporary name and renamed into place, so an interrupted transfer never leaves a truncated file under the real name.
 
 ---
 
 ## 3-Way Merge
 
-The 3-Way Merge tool is designed for resolving conflicting changes when two people have modified the same file independently. It uses a common ancestor (base) file to intelligently determine which changes belong to which editor.
+The 3-Way Merge tool resolves conflicting changes when two people have modified the same text file independently, using the common ancestor (base) to decide which changes merge cleanly.
 
 ### Opening a 3-Way Merge
 
-1. Choose **Compare > 3-Way Merge** from the menu
-2. Select three files:
-   - **Left (Ours):** Your version of the file
-   - **Right (Theirs):** The other version of the file
-   - **Base (Ancestor):** The common ancestor / original version
-3. The merge window opens
+1. Put the cursor on your version of the file
+2. Choose **Tools ▸ Compare ▸ 3-Way Merge…**
+3. The window opens with **Left (Ours)** set to the cursor file and **Right (Theirs)** set to the same-named file in the other panel (or that panel's first file)
+4. Pick the **Base** file with **Browse…** — any of the three can be changed the same way
+5. Click **Analyze Merge**
 
-Alternatively, if you have two files selected, choose 3-Way Merge and Unifyl will prompt for the base file.
+All three files must be readable as UTF-8 text. Windows (CRLF) line endings are normalized before merging.
 
-### The Merge Interface
+### The Merge Window
 
-The 3-Way Merge window is divided into four panels:
+After analysis the window is split in two:
 
-```
-┌──────────────────┬──────────────────┬──────────────────┐
-│   Left (Ours)    │   Base (Ancestor)│  Right (Theirs)  │
-│                  │                  │                  │
-│  Line 1          │  Line 1          │  Line 1          │
-│  Line 2 (mod A)  │  Line 2 (orig)   │  Line 2 (mod B)  │
-│  Line 3          │  Line 3          │  Line 3          │
-│  Line 4 (added)  │                  │  Line 4 (added)  │
-│                  │                  │  Line 5 (added)  │
-├──────────────────┴──────────────────┴──────────────────┤
-│                    Merge Result                         │
-│                                                         │
-│  Line 1                                                 │
-│  <<<< CONFLICT: Line 2 >>>>                            │
-│  Line 3                                                 │
-│  Line 4 (from left)                                     │
-│  Line 4 (from right)                                    │
-│  Line 5 (from right)                                    │
-└─────────────────────────────────────────────────────────┘
-```
+| Area | Description |
+|------|-------------|
+| **Conflicts (*N*)** (left) | One row per conflict, showing the Ours and Theirs text with **Left**, **Right** and **Both** buttons |
+| **Merged Result** (right) | The full merged text, editable, with conflict markers highlighted |
 
-**Panel descriptions:**
-
-| Panel | Position | Description |
-|-------|----------|-------------|
-| **Left (Ours)** | Top-left | Your version of the file |
-| **Base** | Top-center | The common ancestor |
-| **Right (Theirs)** | Top-right | The other version |
-| **Result** | Bottom | The merged output (editable) |
-
-All four panels have synchronized scrolling — scrolling any panel scrolls all others to the corresponding position.
-
-### Change Categories
-
-The merge engine categorizes every change:
-
-| Category | Description | Auto-Resolution |
-|----------|-------------|-----------------|
-| **Left-only change** | Modified only in left (vs. base) | Auto-accept left |
-| **Right-only change** | Modified only in right (vs. base) | Auto-accept right |
-| **Identical change** | Same modification in both left and right | Auto-accept (either) |
-| **Conflict** | Different modifications in left and right | Requires manual resolution |
-
-Non-conflicting changes are automatically merged into the result. Only conflicts require your attention.
+Changes made on only one side, or identically on both, are merged automatically. The status line reads "Clean merge - no conflicts" or "*N* conflict(s) found".
 
 ### Resolving Conflicts
 
-Each conflict is highlighted in the result panel with a distinct marker. Click on a conflict to see resolution options:
+| Option | Result |
+|--------|--------|
+| **Left** | Use the left (ours) text for this conflict |
+| **Right** | Use the right (theirs) text |
+| **Both** | Left text followed by right text |
+| **Accept All Left** / **Accept All Right** | Resolve every remaining conflict one way |
 
-| Option | Shortcut | Description |
-|--------|----------|-------------|
-| **Accept Left** | Cmd+1 | Use the left (ours) version |
-| **Accept Right** | Cmd+2 | Use the right (theirs) version |
-| **Accept Both (Left First)** | Cmd+3 | Include both versions, left above right |
-| **Accept Both (Right First)** | Cmd+4 | Include both versions, right above left |
-| **Edit Manually** | Cmd+E | Edit the result text directly |
-
-**Conflict navigation:**
-
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+Down** | Jump to next conflict |
-| **Cmd+Up** | Jump to previous conflict |
-| **Cmd+Shift+R** | Reset conflict to unresolved |
-
-**Conflict counter:** The status bar shows "Conflict 3 of 7 (4 remaining)" to track your progress.
+A resolved conflict is labelled **Resolved**. You can also edit the Merged Result text directly.
 
 ### Saving the Merged Result
 
-Once all conflicts are resolved (the conflict counter shows 0 remaining):
+Click **Save Merged...** (or press Return) and choose a file name in the save dialog; the result is written as UTF-8 text. It never overwrites the input files unless you pick one of them yourself.
 
-1. Click **Save** or press **Cmd+S**
-2. Choose the save destination:
-   - **Overwrite Left** — Replace the left file with the merged result
-   - **Overwrite Right** — Replace the right file with the merged result
-   - **Save As...** — Save to a new file
-3. Confirm the save
-
-**Partial save:** You can save even with unresolved conflicts. Unresolved conflicts are written as conflict markers in the output:
+Unresolved conflicts are saved as conflict markers:
 
 ```
 <<<<<<< LEFT
@@ -519,80 +326,37 @@ their version here
 >>>>>>> RIGHT
 ```
 
-This matches the standard Git conflict marker format, allowing you to continue resolution in another tool if needed.
+This is the same marker shape Git uses, so you can finish the resolution in another tool.
 
 ---
 
 ## Keyboard Shortcuts
 
-### File Diff
-
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+D** | Open file diff |
-| **Cmd+Down** / **F4** | Next difference |
-| **Cmd+Up** / **Shift+F4** | Previous difference |
-| **Cmd+F** | Find in files |
-| **Cmd+G** | Go to line |
-| **Cmd+S** | Save edited file |
-| **Esc** | Close diff window |
-
-### Directory Comparison
-
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+Opt+D** | Open directory comparison |
-| **Cmd+Down** | Next difference |
-| **Cmd+Up** | Previous difference |
-| **Cmd+R** | Refresh comparison |
-| **Cmd+F** | Filter by name |
-| **Return** | Open selected file's diff |
-| **Esc** | Close comparison window |
-
-### Folder Sync
-
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+Opt+S** | Open folder sync |
-| **Return** | Apply sync |
-| **Space** | Toggle file inclusion |
-| **Cmd+R** | Refresh comparison |
-| **Esc** | Close sync window |
-
-### 3-Way Merge
-
-| Shortcut | Action |
-|----------|--------|
-| **Cmd+Opt+M** | Open 3-way merge |
-| **Cmd+1** | Accept left for current conflict |
-| **Cmd+2** | Accept right for current conflict |
-| **Cmd+3** | Accept both (left first) |
-| **Cmd+4** | Accept both (right first) |
-| **Cmd+E** | Edit conflict manually |
-| **Cmd+Down** | Next conflict |
-| **Cmd+Up** | Previous conflict |
-| **Cmd+S** | Save merged result |
-| **Esc** | Close merge window |
+| Shortcut | Where | Action |
+|----------|-------|--------|
+| **Cmd+Opt+C** | Panels | Compare Files |
+| **Ctrl+Opt+C** | Panels | Select for Compare |
+| **Cmd+Down** | File diff | Next difference |
+| **Cmd+Up** | File diff | Previous difference |
+| **Return** | Folder Sync | Sync the ticked items |
+| **Esc** | Folder Sync | Cancel — or Stop while a sync is running |
+| **Esc** | Diff Heatmap | Close |
+| **Return** | 3-Way Merge | Save Merged... |
+| **Esc** | 3-Way Merge | Close |
 
 ---
 
 ## Tips and Best Practices
 
-### Comparing files across panes
-The fastest workflow: navigate to the first directory in the left pane and the second in the right pane. Select a file in each pane, then press Cmd+D. Unifyl automatically compares the left-selected file with the right-selected file.
+### Comparing files across panels
+The fastest workflow: open the two folders side by side, put the cursor on a file, and press Cmd+Opt+C. Unifyl diffs it against the same-named file in the other panel.
 
-### Comparing files with the same name
-If both panes contain files with the same name, you can select a file in one pane and Unifyl will automatically match it with the same-named file in the other pane.
+### Using Directory Compare before Sync
+Run a directory comparison first to review what differs, then use Folder Sync to copy in one direction with a preview.
 
-### Using Directory Comparison before Sync
-Always run a directory comparison first to review differences before synchronizing. The comparison view lets you inspect individual file diffs before committing to a sync operation.
-
-### Performance with large directories
-For directories with 100,000+ files, the comparison scan may take 10-30 seconds. The progress indicator shows the current phase (scanning, hashing, comparing). You can start reviewing results as they stream in — the view updates incrementally.
-
-### Remote directory comparison
-Directory comparison works with remote filesystems (SFTP, FTP, WebDAV, cloud storage). For remote comparisons, Unifyl downloads file metadata first and fetches content hashes on demand, minimizing bandwidth usage.
+### Remote directories
+Directory Compare and Diff Heatmap read local folders only. For a comparison that involves a remote connection, use Folder Sync — it lists both sides through the connection, and with **Compare contents** on it downloads remote files to hash them.
 
 ---
 
-*See also: [Viewers](Viewers) for the hex and text viewer details, [Archive Virtual Folders](Archive-Virtual-Folders) for comparing archive contents, [Settings](Settings) for default comparison preferences.*
+*See also: [Viewers](Viewers) for the viewer windows, [Hex Editor](Hex-Editor) for byte-level inspection, [Settings](Settings) for rebinding shortcuts.*

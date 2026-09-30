@@ -1,6 +1,6 @@
 # Command Palette
 
-The Command Palette is Unifyl's universal command launcher — a keyboard-driven interface for accessing any command, tool, setting, or action in the application without navigating menus or remembering shortcuts.
+The Command Palette is Unifyl's searchable command list — a keyboard-driven way to run a command by typing part of its name instead of hunting through menus or remembering its shortcut.
 
 ![Command Palette](images/command-palette.png)
 
@@ -12,30 +12,22 @@ The Command Palette is Unifyl's universal command launcher — a keyboard-driven
 - [Opening the Command Palette](#opening-the-command-palette)
 - [The Interface](#the-interface)
 - [Searching Commands](#searching-commands)
-  - [Fuzzy Search](#fuzzy-search)
-  - [Search Syntax](#search-syntax)
+  - [How Matching Works](#how-matching-works)
   - [Category Prefixes](#category-prefixes)
 - [Command Categories](#command-categories)
-  - [File Operations](#file-operations)
-  - [Navigation](#navigation)
+  - [File](#file)
+  - [Navigate](#navigate)
   - [View](#view)
-  - [Search](#search)
-  - [Compare](#compare)
-  - [Tools](#tools)
-  - [Developer](#developer)
-  - [Automation](#automation)
-  - [Settings](#settings)
-  - [Theme](#theme)
-  - [Window](#window)
+  - [Edit](#edit)
+  - [Tab](#tab)
+  - [Panel](#panel)
+  - [General](#general)
+  - [Pro Tools](#pro-tools)
+  - [AI](#ai)
 - [Keyboard-Only Workflow](#keyboard-only-workflow)
-- [Recently Used Commands](#recently-used-commands)
 - [Using as a Quick Launcher](#using-as-a-quick-launcher)
-  - [Open File or Folder](#open-file-or-folder)
-  - [Go to Bookmark](#go-to-bookmark)
   - [Switch Theme](#switch-theme)
   - [Open Tool](#open-tool)
-  - [Run Macro](#run-macro)
-- [AI Natural Language Commands](#ai-natural-language-commands)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Tips and Tricks](#tips-and-tricks)
 
@@ -43,13 +35,13 @@ The Command Palette is Unifyl's universal command launcher — a keyboard-driven
 
 ## Overview
 
-The Command Palette provides instant access to 200+ commands in Unifyl. Instead of navigating through menu hierarchies or memorizing dozens of keyboard shortcuts, you can:
+The Command Palette lists about 140 commands (fewer in the Mac App Store edition, which leaves out the tools its sandbox cannot run). Instead of navigating menus or memorizing shortcuts, you can:
 
 1. Press **Cmd+Shift+P** to open the palette
 2. Type a few characters of what you want to do
 3. Press **Return** to execute
 
-The palette uses fuzzy matching — you do not need to type the exact command name. Typing "comp dir" matches "Compare Directories", and "hex" matches "Open Hex Editor".
+You do not need the exact command name: typing "comp dir" finds "Compare Directories", and "hex" finds "Hex Editor".
 
 ---
 
@@ -57,364 +49,284 @@ The palette uses fuzzy matching — you do not need to type the exact command na
 
 | Method | Action |
 |--------|--------|
-| **Cmd+Shift+P** | Primary shortcut (always available) |
-| **Automation > Command Palette** | Menu bar entry |
-| **Toolbar button** | If the Command Palette button is added to the toolbar |
+| **Cmd+Shift+P** | Default shortcut (remappable in Settings > Keyboard Shortcuts) |
+| **Tools > Automation > Command Palette…** | Menu bar entry |
+| **Toolbar ⋯ menu > Command Palette** | The toolbar's overflow menu |
 
-The palette opens as a floating panel centered at the top of the active window, similar to Spotlight or VS Code's command palette.
+The palette opens over the main window with the rest of the window dimmed. Clicking outside it closes it.
 
 ---
 
 ## The Interface
 
 ```
-┌───────────────────────────────────────────────────────────────┐
-│  🔍  Type a command...                                    ✕   │
-├───────────────────────────────────────────────────────────────┤
-│  ★  Compare Files                              Cmd+D          │
-│  ★  Compare Directories                        Cmd+Opt+D      │
-│     Compress Selected Files                    Cmd+Shift+C    │
-│     Copy Files                                 F5             │
-│     Copy Path to Clipboard                     Cmd+Opt+C      │
-│     Create New Folder                          Cmd+Shift+N    │
-│     ...                                                       │
-├───────────────────────────────────────────────────────────────┤
-│  120+ commands available  │  ↑↓ Navigate  │  ⏎ Execute        │
-└───────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  🔍  Search commands…                                    │
+├──────────────────────────────────────────────────────────┤
+│  FILE                                                    │
+│  ▣  Copy to Opposite Panel                      ⌘D       │
+│  ▣  Compare Files                               ⌥⌘C      │
+│  NAVIGATE                                                │
+│  ▣  Go Up                                       ⌘↑       │
+│  PRO TOOLS                                               │
+│  ▣  Hex Editor  PRO                                      │
+│     ...                                                  │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **Interface elements:**
 
 | Element | Description |
 |---------|-------------|
-| **Search field** | Text input with auto-focus; start typing immediately |
-| **Command list** | Scrollable list of matching commands |
-| **Command name** | The command's display name |
-| **Shortcut badge** | Keyboard shortcut (if assigned) shown on the right |
-| **Star icon** | Indicates recently used commands (appear first) |
-| **Category badge** | Small colored label showing the command's category |
-| **Status bar** | Shows total matching commands and navigation hints |
+| **Search field** | Focused as soon as the palette opens; start typing immediately |
+| **Group headers** | Results are grouped by category (File, Navigate, View, Edit, Tab, Panel, General, Pro Tools, AI) |
+| **Command row** | Icon and the command's name, in the app's language |
+| **PRO pill** | Shown on commands that need Unifyl Pro while Pro is not unlocked; running one opens the upgrade sheet |
+| **Shortcut badge** | The command's keyboard shortcut, when it has one, shown on the right |
+
+When nothing matches, the palette shows **No commands found**.
 
 ---
 
 ## Searching Commands
 
-### Fuzzy Search
+### How Matching Works
 
-The Command Palette uses intelligent fuzzy matching that:
+Search is case-insensitive and compares what you type against the command's displayed name and its English name. Results are ranked:
 
-- Matches characters in order but not necessarily consecutively
-- Prioritizes matches at word boundaries
-- Ranks by relevance (exact matches > prefix matches > fuzzy matches)
-- Is case-insensitive
+1. The name is exactly what you typed
+2. The name starts with what you typed
+3. The name contains what you typed
+4. A word in the name starts with what you typed
+5. Every word you typed appears somewhere in the name
+
+The match is on whole characters in order, not on scattered letters — "cpy" does not find "Copy".
 
 **Examples:**
 
-| You Type | Top Match | Why |
-|----------|-----------|-----|
-| `comp dir` | Compare Directories | Matches "comp" in Compare, "dir" in Directories |
-| `hex` | Open Hex Editor | Matches "Hex" |
-| `cpy` | Copy Files | Matches "C", "p", "y" in "Copy" |
-| `git push` | Git: Push | Matches "git" and "push" |
-| `theme dark` | Set Theme: Midnight | Matches theme-related command with "dark" |
-| `rnm` | Multi-Rename | Matches "R", "n", "m" in "Rename" |
-| `new tab` | New Tab | Exact word match |
+| You Type | Finds | Why |
+|----------|-------|-----|
+| `new tab` | New Tab | Exact name |
+| `hex` | Hex Editor | Name starts with "hex" |
+| `rename` | Multi-Rename, Regex Rename with Preview, AI Smart Rename | "rename" appears in each name |
+| `comp dir` | Compare Directories (and its Mark Newer / Mark Different by Content variants) | Both words appear in the name |
+| `theme` | Theme Editor and every Theme: … command | "theme" appears in each name |
 
-### Search Syntax
-
-**Special search operators:**
-
-| Operator | Example | Description |
-|----------|---------|-------------|
-| `>` prefix | `>git` | Show only commands from a specific category |
-| `@` prefix | `@bookmark` | Search bookmarks and locations |
-| `#` prefix | `#macro` | Search saved macros |
-| `:` prefix | `:settings` | Jump directly to a settings section |
-| Plain text | `compare` | Search all commands by name |
+If Unifyl runs in another language, type the translated command name; the English name works as well.
 
 ### Category Prefixes
 
-Use the `>` prefix to filter by category:
+Type a category name followed by a colon to limit the list to that group. Anything after the colon is searched within the group.
 
-| Prefix | Category |
-|--------|----------|
-| `>file` | File operations |
-| `>nav` or `>go` | Navigation |
-| `>view` | View options |
-| `>search` | Search commands |
-| `>compare` or `>diff` | Comparison tools |
-| `>tools` | Utility tools |
-| `>dev` | Developer tools |
-| `>auto` | Automation |
-| `>settings` or `>pref` | Settings |
-| `>theme` | Theme switching |
-| `>window` | Window management |
+| Prefix | Group |
+|--------|-------|
+| `file:` | File |
+| `navigate:` | Navigate |
+| `view:` | View |
+| `edit:` | Edit |
+| `tab:` | Tab |
+| `panel:` | Panel |
+| `general:` | General |
+| `pro:` | Pro Tools |
+| `ai:` | AI |
 
-**Example:** Typing `>dev` shows only Developer category commands (Git, Docker, SSH, etc.).
+**Example:** `ai:` lists every AI command; `pro:hex` finds Hex Editor within Pro Tools.
 
 ---
 
 ## Command Categories
 
-### File Operations
+The palette's groups and the commands in each. A shortcut is listed where the command has one by default; every command can also be run from the palette without one. Commands marked *(Direct)* are not in the Mac App Store edition.
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| New Tab | Cmd+T | Open a new tab |
-| Close Tab | Cmd+W | Close the current tab |
-| New Folder | Cmd+Shift+N | Create a new folder |
-| Copy Files | F5 | Copy selected files to other pane |
-| Move Files | F6 | Move selected files to other pane |
-| Delete Files | Cmd+Delete | Move to Trash |
-| Rename | Return | Inline rename |
-| Multi-Rename | Ctrl+M | Open Multi-Rename tool |
-| Compress | Cmd+Shift+C | Create archive from selection |
-| Get Info | Cmd+I | File information |
-| Duplicate | Cmd+D | Duplicate selected files |
-| Create Alias | Cmd+L | Create symbolic link |
-| Copy Path | Cmd+Opt+C | Copy file path to clipboard |
-| Copy Name | Cmd+Shift+C | Copy filename to clipboard |
+### File
 
-### Navigation
+| Command | Shortcut |
+|---------|----------|
+| Copy to Opposite Panel | Cmd+D |
+| Move to Opposite Panel | Cmd+Shift+D |
+| Delete Selected | Cmd+Delete |
+| Open Selected | Cmd+O |
+| New Folder | Cmd+Shift+N |
+| Copy As… / Move As… | Ctrl+F5 / Ctrl+F6 |
+| Edit Comment… | Ctrl+Z |
+| Change Attributes… | Opt+Cmd+A |
+| Calculate Occupied Space | Ctrl+L |
+| File Permissions | — |
+| Undo Last File Operation | Cmd+Z |
+| Undo History | — |
+| Compress… | — |
+| Extract Here / Extract to New Folder | — |
+| Test Archive Integrity | — |
+| Download from Remote / Upload to Remote | — |
+| Select for Compare | Ctrl+Opt+C |
+| Compare with Selected | — |
+| Compare Files | Opt+Cmd+C |
+| Compare Directories / Compare Directories (Mark Newer) | — |
+| Checksum Verification | — |
+| Batch Change Extension | — |
+| File Split / Merge | — |
+| Text Tools | — |
+| Regex Rename with Preview | — |
+| Folder Sync | — |
+| Diff Heatmap | — |
+| File X-Ray (Binary Structure) | — |
+| Tag Red, Tag Orange, Tag Yellow, Tag Green, Tag Blue, Tag Purple, Tag Gray | Ctrl+1 … Ctrl+7 |
+| Clear Tags | Ctrl+0 |
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Go Back | Cmd+[ | Navigate to previous directory |
-| Go Forward | Cmd+] | Navigate to next directory |
-| Go Up | Cmd+Up | Navigate to parent directory |
-| Go Home | Cmd+Shift+H | Navigate to home directory |
-| Go to Folder | Cmd+G | Open "Go to Folder" dialog |
-| Go to Desktop | Cmd+Shift+D | Navigate to Desktop |
-| Go to Downloads | Cmd+Shift+L | Navigate to Downloads |
-| Go to Documents | Cmd+Shift+O | Navigate to Documents |
-| Go to Applications | Cmd+Shift+A | Navigate to Applications |
-| Open Bookmark | — | Select from saved bookmarks |
-| Switch Pane | Tab | Move focus between panes |
-| Focus Path Bar | Cmd+Opt+P | Focus the path bar for editing |
+### Navigate
+
+| Command | Shortcut |
+|---------|----------|
+| Go Up | Cmd+Up |
+| Go Back / Go Forward | Cmd+[ / Cmd+] |
+| Go to Home | — |
+| Bookmarks | Cmd+B |
+| Directory Hotlist | Ctrl+D |
+| Folder History | Opt+Down |
+| Volumes for Left Panel / Volumes for Right Panel | Opt+F1 / Opt+F2 |
+| Open Cursor Folder in Opposite Panel | Ctrl+Opt+Right |
+| Exit Archive | — |
+| Disconnect Remote Panel | — |
+| Save Current Layout / Restore Layout | — |
+| Git History *(Direct)* | — |
 
 ### View
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Toggle Hidden Files | Cmd+Shift+. | Show/hide hidden files |
-| Toggle Dual Pane | Cmd+Opt+2 | Switch between single and dual pane |
-| Toggle Preview | Cmd+Shift+I | Show/hide file preview panel |
-| Toggle Thumbnails | — | Show/hide image thumbnails in list |
-| Sort by Name | — | Sort file list by name |
-| Sort by Date | — | Sort file list by modification date |
-| Sort by Size | — | Sort file list by file size |
-| Sort by Extension | — | Sort file list by file extension |
-| Increase Font Size | Cmd+= | Increase file list font |
-| Decrease Font Size | Cmd+- | Decrease file list font |
-| Reset Font Size | Cmd+0 | Reset to default font size |
+| Command | Shortcut |
+|---------|----------|
+| Toggle Hidden Files | Cmd+Shift+. |
+| Toggle Compact List Density | — |
+| Sort by Name / Size / Date / Kind | — |
+| Sort by Extension | Ctrl+Opt+E |
+| Reverse Sort Order | Ctrl+Opt+R |
+| Brief View | Ctrl+Opt+B |
+| Linked Browsing | Opt+Cmd+L |
+| Refresh Both Panels | — |
+| Panels Above Each Other | — |
+| Theme Editor | — |
+| Theme: … (one per built-in theme) | — |
 
-### Search
+### Edit
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Filter | Cmd+F | Activate real-time filename filter |
-| Advanced Search | Cmd+Shift+F | Open Advanced Search panel |
-| Search File Contents | — | Full-text content search |
-| AI Semantic Search | — | AI-powered semantic file search |
-| Find Duplicates | — | Launch duplicate file finder |
+| Command | Shortcut |
+|---------|----------|
+| Deselect All | Ctrl+Cmd+A |
+| Restore Selection | Ctrl+Opt+/ |
+| Select Same Name | — |
+| Mirror Selection to Opposite Panel | — |
+| Save Selection to File… / Load Selection from File… | — |
+| Copy Listing (Name, Size, Date) | — |
+| Save Listing to File… | — |
+| Show Context Menu | Shift+F10 |
 
-### Compare
+### Tab
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Compare Files | Cmd+D | Open file diff viewer |
-| Compare Binary | Cmd+Shift+D | Open hex comparison |
-| Compare Directories | Cmd+Opt+D | Open directory comparison |
-| Compare Images | — | Open image overlay comparison |
-| Synchronize Folders | Cmd+Opt+S | Open folder sync |
-| 3-Way Merge | Cmd+Opt+M | Open 3-way merge tool |
+| Command | Shortcut |
+|---------|----------|
+| New Tab | Cmd+T |
+| Close Tab | Cmd+W |
+| Reopen Closed Tab | Cmd+Shift+T |
 
-### Tools
+### Panel
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Checksum | — | Calculate file checksums |
-| Open Hex Editor | — | Open file in hex editor |
-| Open Log Viewer | — | Open real-time log viewer |
-| Open EXIF Editor | — | Edit image EXIF metadata |
-| Incremental Backup | — | Run incremental backup |
-| QR Code Generator | — | Generate QR code from text/URL |
-| Media Info | — | Show media file information |
+| Command | Shortcut |
+|---------|----------|
+| Switch Panel Focus | Tab |
 
-### Developer
+### General
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Git: Status | — | Show Git status panel |
-| Git: Commit | — | Open Git commit dialog |
-| Git: Push | — | Push to remote |
-| Git: Pull | — | Pull from remote |
-| Git: Stage File | — | Stage selected file |
-| Git: Unstage File | — | Unstage selected file |
-| Docker: List Containers | — | Show running Docker containers |
-| SSH: Connect | — | Open SSH connection manager |
-| SSH: Tunnel Manager | — | Manage SSH port forwarding |
+| Command | Shortcut |
+|---------|----------|
+| Open Command Palette | Cmd+Shift+P |
+| File History | — |
+| Statistics | — |
+| Reclaim Space | — |
+| Large File Finder | — |
+| Folder Report Export | — |
+| Convert Text Encoding to UTF-8 | — |
+| Log Viewer (Tail File) | — |
+| Tips | — |
+| Toggle Terminal Panel *(Direct)* | Opt+Cmd+T |
+| Toggle Quick Terminal *(Direct)* | ` (backtick) |
+| Media Info, Media Converter, Subtitle Preview, Audio Converter, Audio Metadata Editor *(Direct)* | — |
+| Git Panel *(Direct)* | — |
+| Restart Unifyl *(Direct)* | Opt+Cmd+R |
 
-### Automation
+### Pro Tools
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Open Terminal | Cmd+Opt+T | Toggle inline terminal |
-| Run Macro | — | Execute a saved macro |
-| Record Macro | — | Start/stop macro recording |
-| Open Scheduler | — | Open task scheduler |
-| Plugin Manager | — | Open plugin management |
+| Command | Shortcut |
+|---------|----------|
+| Multi-Rename | Cmd+Shift+R |
+| Search File Contents | Opt+Cmd+F |
+| Find Duplicate Files | Cmd+Shift+U |
+| Clipboard History | Ctrl+H |
+| Compare Directories (Mark Different by Content) | — |
+| 3-Way File Merge | — |
+| Hex Editor | — |
+| EXIF / Metadata Editor | — |
+| PDF Merge / Split | — |
+| Smart Folders | — |
+| Folder Size Heatmap | — |
+| File Monitor | — |
+| Incremental Backup | — |
+| App Uninstaller | — |
+| Macro Recorder | — |
+| Manage Automations / Run Automations on Selection *(Direct)* | — |
+| Scheduled Tasks *(Direct)* | — |
+| SSH Tunnel Manager *(Direct)* | — |
+| Docker Container Explorer *(Direct)* | — |
+| Process File Map (lsof) *(Direct)* | — |
+| Port / Socket Viewer *(Direct)* | — |
 
-### Settings
+### AI
 
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Open Settings | Cmd+, | Open Settings window |
-| Settings: General | — | Jump to General tab |
-| Settings: Terminal | — | Jump to Terminal tab |
-| Settings: File Colors | — | Jump to File Colors tab |
-| Settings: AI | — | Jump to AI tab |
-| Settings: Keyboard Shortcuts | — | Jump to Keyboard Shortcuts tab |
-| Settings: Icon Themes | — | Jump to Icon Themes tab |
-
-### Theme
-
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Set Theme: Default | — | Switch to Default theme |
-| Set Theme: Classic Navy | — | Switch to Classic Navy theme |
-| Set Theme: Midnight | — | Switch to Midnight theme |
-| Set Theme: Nord | — | Switch to Nord theme |
-| Set Theme: Solarized Light | — | Switch to Solarized Light theme |
-| Set Theme: Solarized Dark | — | Switch to Solarized Dark theme |
-| Set Theme: Monokai | — | Switch to Monokai theme |
-| Set Theme: Dracula | — | Switch to Dracula theme |
-| Set Theme: One Dark | — | Switch to One Dark theme |
-| Set Theme: Gruvbox | — | Switch to Gruvbox theme |
-| Set Theme: Catppuccin | — | Switch to Catppuccin theme |
-| Set Theme: Tokyo Night | — | Switch to Tokyo Night theme |
-| Appearance: Light | — | Switch to Light mode |
-| Appearance: Dark | — | Switch to Dark mode |
-| Appearance: Auto | — | Switch to Auto mode |
-| Open Theme Editor | — | Open the custom theme editor |
-
-### Window
-
-| Command | Shortcut | Description |
-|---------|----------|-------------|
-| Close All Viewers | Cmd+Opt+W | Close all viewer windows |
-| Minimize | Cmd+M | Minimize window |
-| Zoom | — | Toggle window zoom (maximize) |
-| Enter Full Screen | Cmd+Ctrl+F | Toggle fullscreen mode |
-| Save Workspace | — | Save current tab/pane layout |
-| Load Workspace | — | Restore a saved workspace layout |
+| Command | Shortcut |
+|---------|----------|
+| AI Semantic Search | Opt+Cmd+S |
+| AI Auto-Classify | — |
+| AI Smart Rename | — |
+| AI Smart Tagging | — |
+| AI Natural Language Command | — |
+| AI Summarize | — |
+| AI Organize | — |
+| Enhanced Duplicate Scan | — |
 
 ---
 
 ## Keyboard-Only Workflow
 
-The Command Palette is designed for a complete keyboard-driven workflow:
+The Command Palette works entirely from the keyboard:
 
 | Step | Key | Action |
 |------|-----|--------|
 | 1 | **Cmd+Shift+P** | Open palette |
 | 2 | Type characters | Filter commands |
-| 3 | **Up/Down arrows** | Navigate results |
+| 3 | **Up/Down arrows** | Move through the results, in the order shown |
 | 4 | **Return** | Execute selected command |
 | 5 | **Esc** | Cancel and close |
 
-**Additional keyboard interactions:**
-
-| Key | Action |
-|-----|--------|
-| **Tab** | Auto-complete to the top match (fills search field) |
-| **Cmd+Backspace** | Clear the search field |
-| **Cmd+Up** | Jump to first result |
-| **Cmd+Down** | Jump to last result |
-| **Page Up / Page Down** | Scroll results by page |
-
-**Tip:** You never need to use the mouse. The palette is designed so that every action can be discovered and executed with the keyboard alone.
-
----
-
-## Recently Used Commands
-
-The Command Palette remembers your recently executed commands and surfaces them at the top of the list:
-
-- **Empty search field:** Shows up to 10 most recently used commands, marked with a star icon
-- **While typing:** Recent matches are boosted in ranking, appearing higher than equally-relevant non-recent commands
-- **Persistence:** Recent commands are saved across application restarts
-
-This means the commands you use most frequently become easier to access over time — often just Cmd+Shift+P followed by Return to repeat the last command.
+The selection returns to the first result whenever the search text changes. You can also click a row to run it.
 
 ---
 
 ## Using as a Quick Launcher
 
-Beyond executing built-in commands, the Command Palette serves as a quick launcher for various resources:
-
-### Open File or Folder
-
-Type `@` followed by a path segment to search for files and folders:
-
-| Input | Behavior |
-|-------|----------|
-| `@downloads` | Navigate to ~/Downloads |
-| `@project/src` | Navigate to a bookmarked path containing "project/src" |
-| `@readme` | Navigate to any bookmarked location matching "readme" |
-
-### Go to Bookmark
-
-Type `@` to list all saved bookmarks. Start typing to filter:
-
-```
-@proj     →  Shows: /Users/me/Projects (bookmarked)
-@nas      →  Shows: smb://nas.local/share (bookmarked remote)
-```
-
 ### Switch Theme
 
-Type `theme` to see all theme-switching commands. Select one to switch instantly with live preview — the theme changes as you highlight each option with arrow keys, and reverts if you press Esc.
+Type `theme` to see a **Theme: …** command for each built-in theme (for example Theme: Nord, Theme: Dracula). Choosing one switches to that theme.
 
 ### Open Tool
 
-Type the tool name to launch it:
+Type part of the tool's name to launch it:
 
 | Input | Opens |
 |-------|-------|
-| `hex` | Hex Editor (for selected file) |
-| `log` | Log Viewer |
-| `exif` | EXIF Editor |
-| `checksum` | Checksum Calculator |
-| `git` | Git Panel |
-| `terminal` | Inline Terminal |
-
-### Run Macro
-
-Type `#` followed by a macro name to run a saved macro:
-
-```
-#cleanup   →  Runs the "cleanup" macro
-#organize  →  Runs the "organize files" macro
-```
-
----
-
-## AI Natural Language Commands
-
-When the AI engine is enabled, the Command Palette supports natural language input. Instead of knowing the exact command name, you can describe what you want to do:
-
-| Natural Language Input | Interpreted Command |
-|-----------------------|-------------------|
-| "show me hidden files" | Toggle Hidden Files |
-| "compare these two folders" | Compare Directories |
-| "make a zip of selected files" | Compress Selected Files |
-| "find large files over 1GB" | Advanced Search (pre-configured for size > 1GB) |
-| "rename photos with dates" | Multi-Rename (EXIF Date mode) |
-| "connect to my server" | SSH: Connect |
-| "sort by newest first" | Sort by Date (descending) |
-
-Natural language processing runs locally using CoreML. A small indicator shows when AI interpretation is active. If the AI interpretation is wrong, you can still scroll through the traditional command list.
+| `hex` | Hex Editor |
+| `log` | Log Viewer (Tail File) |
+| `exif` | EXIF / Metadata Editor |
+| `checksum` | Checksum Verification |
+| `git` | Git Panel, Git History *(Direct)* |
+| `terminal` | Toggle Terminal Panel, Toggle Quick Terminal *(Direct)* |
 
 ---
 
@@ -422,32 +334,23 @@ Natural language processing runs locally using CoreML. A small indicator shows w
 
 | Shortcut | Action |
 |----------|--------|
-| **Cmd+Shift+P** | Open/close Command Palette |
+| **Cmd+Shift+P** | Open Command Palette |
 | **Return** | Execute selected command |
 | **Esc** | Close Command Palette |
 | **Up/Down** | Navigate command list |
-| **Tab** | Auto-complete |
-| **Cmd+Backspace** | Clear search |
-| **Page Up/Down** | Scroll by page |
 
 ---
 
 ## Tips and Tricks
 
 ### Discovering keyboard shortcuts
-The Command Palette is an excellent way to discover keyboard shortcuts. Search for any command to see its assigned shortcut displayed on the right side. This is faster than browsing Settings > Keyboard Shortcuts.
-
-### Repeating the last command
-Press **Cmd+Shift+P** then immediately **Return** to repeat your most recently executed command.
-
-### Theme preview
-When browsing theme commands, the application live-previews each theme as you highlight it with arrow keys. Press Return to confirm, or Esc to revert to the previous theme.
+Search for a command to see its shortcut badge on the right. To change a shortcut, use **Settings > Keyboard Shortcuts**.
 
 ### Chaining with other tools
 Many palette commands open dialogs or tools that have their own keyboard workflows. For example: Cmd+Shift+P > "multi rename" > Return opens Multi-Rename, where you can continue working entirely with the keyboard.
 
-### Command Palette in any context
-The Command Palette works from any context in Unifyl — main window, viewer windows, settings, or while inside an archive. Some commands may be disabled depending on context (e.g., "Compare Files" requires files to be selected).
+### Pro commands
+Commands that need Unifyl Pro stay in the list with a **PRO** pill, so you can see what is there. Running one without Pro opens the upgrade sheet instead.
 
 ---
 

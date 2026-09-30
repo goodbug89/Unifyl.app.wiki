@@ -2,6 +2,8 @@
 
 Unifyl provides a suite of media processing tools for video conversion, audio conversion, EXIF metadata editing, and PDF manipulation. These tools are designed for common media workflows -- converting videos for social media, batch-editing photo metadata, and splitting or merging PDF documents.
 
+All of them live in the **Tools ▸ Media** submenu. The Media Converter and Audio Converter run external tools (`ffmpeg`, `afconvert`) that macOS sandboxing does not allow, so they are available only in the direct-download version, not the Mac App Store version; the EXIF Editor and PDF Tools are in both.
+
 ---
 
 ## Table of Contents
@@ -39,11 +41,11 @@ The Media Converter transforms video (and audio) files between formats using eit
 ### Opening the Media Converter
 
 1. **Select one or more media files** in the file list
-2. **Menu**: Tools > Media Converter
+2. **Menu**: Tools ▸ Media ▸ Media Converter…
 3. **Command Palette**: `Cmd+Shift+P`, type "Media Converter"
-4. **Context menu**: Right-click selected files > "Convert Media"
+4. **Context menu**: Right-click video or audio files > "Convert Media..."
 
-The converter opens as a floating panel (minimum 550x450 pixels) and automatically detects whether the selected files are video or audio.
+The converter opens as a sheet (minimum 550x450 points) listing the source files.
 
 ### Conversion Presets
 
@@ -68,42 +70,38 @@ Toggle off "Use Preset Profile" to access custom format options. The format pick
 **Video Formats:**
 - MP4 (H.264)
 - MP4 (H.265/HEVC)
-- MOV (H.264)
 - MOV (ProRes)
-- WebM (VP9)
-- AVI
 
 **Audio Formats:**
+- WAV
+- AIFF
+- FLAC
 - MP3
 - AAC (M4A)
-- WAV
-- FLAC
-- AIFF
-- OGG
 
 ### Output Directory
 
 - By default, the output directory is set to the same directory as the first source file
 - Click "Choose..." to select a different output directory via a standard macOS open panel
 - The current output path is displayed in a truncated text label
+- Each output is named `<original name>_converted.<extension>`
 
 ### Conversion Process
 
 1. Select your source files, preset or custom format, and output directory
 2. Click **Convert** (or press Return as the default action)
-3. A progress bar appears showing:
-   - Overall progress (percentage)
-   - Status text describing the current operation
-   - Completed file count
+3. A progress bar appears with a status line such as "Converting 2/5: clip.mov"; when all files are done it reads "Completed: 5/5 files"
 4. Errors are collected and displayed in a red "Errors" section below the output directory
-5. Click **Cancel** (or press Escape) to abort
+5. Click **Cancel** (or press Escape) to close the converter
 
 ### FFmpeg Detection
 
 On launch, the converter checks for FFmpeg availability by running `which ffmpeg`:
 
-- **FFmpeg available**: A green checkmark badge "ffmpeg available" appears in the header. All formats and presets are supported.
-- **FFmpeg not available**: An orange info badge "Using AVFoundation (limited formats)" appears. Only formats supported by Apple's AVFoundation are available (MP4 H.264, MOV, M4A, WAV, AIFF).
+- **FFmpeg available**: A green checkmark badge "ffmpeg available" appears in the header. Formats and presets that prefer FFmpeg are encoded with it.
+- **FFmpeg not available**: An orange info badge "Using AVFoundation (limited formats)" appears, and every conversion goes through Apple's AVFoundation export presets instead. Not every format can be produced that way — FLAC and MP3 output need FFmpeg — and the Instagram and TikTok / Shorts presets fall back to AVFoundation's 1920x1080 preset rather than the square or vertical sizes listed above.
+
+The Audio AAC and Apple ProRes presets, and the MOV (ProRes) and AAC (M4A) formats, always use AVFoundation.
 
 To install FFmpeg: `brew install ffmpeg`
 
@@ -138,33 +136,36 @@ The Audio Converter supports 6 output formats:
 | **WAV** | .wav | Lossless | No | Little-endian 16-bit integer |
 | **AIFF** | .aiff | Lossless | No | Big-endian 16-bit integer |
 | **FLAC** | .flac | Lossless compressed | No | Free Lossless Audio Codec |
-| **MP3** | .mp3 | Lossy | Yes | May require FFmpeg for encoding |
+| **MP3** | .mp3 | Lossy | Yes | `afconvert` may not be able to encode MP3 (see Troubleshooting) |
 | **AAC** | .m4a | Lossy | Yes | Apple Audio Codec in M4A container |
 | **ALAC** | .m4a | Lossless compressed | No | Apple Lossless in M4A container |
 
 The converter uses macOS's built-in `afconvert` tool with the appropriate format and data format identifiers for each output type.
+
+**Opening:** Tools ▸ Media ▸ Audio Converter…, or right-click audio files > "Convert Audio...". It opens as a sheet.
 
 ### Custom Audio Settings
 
 When not using a preset, you can configure:
 - **Output format**: Select from the 6 supported formats
 - **Sample rate**: Choose from standard rates (22050, 44100, 48000, 88200, 96000, 176400, 192000 Hz)
-- **Bit depth**: 16-bit or 24-bit
-- **Bitrate**: For lossy formats (MP3, AAC), select the target bitrate in kbps
+- **Bit depth**: 16-bit, 24-bit or 32-bit
+- **Output directory**: "Same directory as source" by default, or pick one with "Choose..."; each output keeps the original name with the new extension
+- **Bitrate**: For lossy formats (MP3, AAC), select the target bitrate: 96, 128, 160, 192, 224, 256 or 320 kbps
 
 ---
 
 ## EXIF Batch Editor
 
-The EXIF Batch Editor allows you to view and modify EXIF metadata across multiple image files simultaneously. It uses Apple's `CGImageSource` APIs for reading and writing metadata.
+The EXIF Batch Editor allows you to view and modify EXIF metadata across multiple image files at once. It uses Apple's `CGImageSource` / `CGImageDestination` APIs for reading and writing metadata.
 
 ### Opening the Editor
 
-1. **Select one or more image files** in the file list
-2. **Menu**: Tools > EXIF Editor
-3. **Context menu**: Right-click selected images > "Edit EXIF Metadata"
+1. **Mark one or more image files** in the file list (or just put the cursor on one)
+2. **Menu**: Tools ▸ Media ▸ EXIF Editor…
+3. **Command Palette**: `Cmd+Shift+P`, type "EXIF / Metadata Editor"
 
-The editor opens as a floating panel showing a table of all selected images with their editable metadata fields.
+The editor opens as an independent window titled "EXIF Editor", showing a table of the chosen images with their editable metadata fields. Non-image files in the selection are left out.
 
 ### Editable Fields
 
@@ -184,21 +185,21 @@ The metadata table has the following columns:
 
 1. Open the EXIF editor with multiple images selected
 2. The table displays one row per image with all current metadata values
-3. Click on any editable cell to modify its value
-4. Select multiple rows using the standard selection mechanism (Shift+click for range, Cmd+click for individual)
-5. Apply changes to write the modified metadata back to the image files
-6. A status message confirms success or reports errors
+3. Click on any editable cell to modify its value — each row is edited separately
+4. Click **Apply Changes** (or press Return) to write every row back to its file. Empty fields are left as they are in the file.
+5. A status message confirms success or reports errors; if any file failed, a "View failures" list gives the reason per file
+
+Only the metadata block is rewritten — the image data is copied through unchanged, so a JPEG is not re-compressed (a few multi-image formats fall back to re-encoding). For files up to 1 GiB, the original is kept as a hidden sidecar and the edit is recorded in Undo History, so **Edit ▸ Undo File Operation** (`Cmd+Z`) restores it.
 
 ### Supported Image Formats
 
-The EXIF editor works with any image format that `CGImageSource` supports:
+The editor picks up files with these extensions, and writes them through `CGImageSource` / `CGImageDestination`:
 
 - JPEG (.jpg, .jpeg)
-- HEIC (.heic)
+- HEIC / HEIF (.heic, .heif)
 - TIFF (.tiff, .tif)
-- PNG (.png) -- limited EXIF support
-- DNG (.dng) -- raw files
-- CR2, NEF, ARW, RAF -- various camera raw formats
+- PNG (.png), GIF (.gif), BMP (.bmp), WebP (.webp) -- limited or no EXIF support in these formats
+- DNG, CR2, NEF, ARW, .raw -- camera raw formats
 
 ---
 
@@ -208,21 +209,20 @@ The PDF Tools panel provides two core operations: merging multiple PDFs into one
 
 ### Opening PDF Tools
 
-1. **Menu**: Tools > PDF Tools
-2. **Command Palette**: `Cmd+Shift+P`, type "PDF Tools"
-3. **Context menu on PDF files**: Right-click > "PDF Tools"
+1. **Menu**: Tools ▸ Media ▸ PDF Tools…
+2. **Command Palette**: `Cmd+Shift+P`, type "PDF Merge / Split"
 
-The panel opens with a segmented control to switch between Merge and Split modes (minimum 700x500 pixels).
+The panel opens as a sheet with a segmented control to switch between **Merge PDFs** and **Split PDF** (minimum 700x500 points). It starts empty — add the PDFs inside the panel.
 
 ### Merge PDFs
 
 The Merge tab lets you combine multiple PDF files into a single document:
 
 1. **Add PDFs**: Click "Add PDFs..." to open a file picker, or drag and drop PDF files into the drop zone
-2. **Reorder**: Rearrange the file order in the list (the final PDF follows this order)
-3. **Preview**: Each file shows a thumbnail preview of its first page
+2. **Reorder**: Drag rows to rearrange the file order (the final PDF follows this order)
+3. **Preview**: Each file shows a thumbnail of its first page and its page count
 4. **Clear**: Click "Clear All" to remove all files and start over
-5. **Merge**: Click the merge button to combine all files
+5. **Merge**: Click **Merge PDFs** to combine all files
 6. **Save**: Choose the output location for the merged PDF
 
 The file count is displayed in the header (e.g., "3 file(s)"). When no files are added, a drop zone with the message "Drop PDF Files Here" is displayed.
@@ -231,11 +231,11 @@ The file count is displayed in the header (e.g., "3 file(s)"). When no files are
 
 The Split tab lets you extract specific pages from a PDF:
 
-1. **Select PDF**: Choose the PDF file to split
+1. **Select PDF**: Click "Select PDF..." to choose the PDF file to split
 2. **Page thumbnails**: A grid of page thumbnails is generated for visual selection
 3. **Page selection**: Click pages to select/deselect them. Use Shift+click for range selection.
-4. **Page range input**: Enter page ranges in the text field (e.g., "1-3, 5, 8-12")
-5. **Split**: Click the split button to extract the selected pages into a new PDF
+4. **Page range input**: Enter page ranges in the "Page ranges:" field (e.g., "1-3, 5, 8-12")
+5. **Extract**: Click **Extract Pages** to write the selected pages into a new PDF
 6. **Save**: Choose the output location
 
 The split view shows:
@@ -255,12 +255,12 @@ Both merge and split modes generate page thumbnails:
 
 ## Feature Tier
 
-| Tool | Tier |
-|------|------|
-| Media Converter | Pro |
-| Audio Converter | Pro |
-| EXIF Batch Editor | Pro |
-| PDF Tools | Pro |
+| Tool | Tier | Mac App Store version |
+|------|------|-----------------------|
+| Media Converter | Pro | Not available |
+| Audio Converter | Pro | Not available |
+| EXIF Batch Editor | Pro | Available |
+| PDF Tools | Pro | Available |
 
 ---
 
@@ -300,11 +300,11 @@ Then restart Unifyl. The converter checks for FFmpeg each time it opens.
 
 ### Audio conversion fails for MP3 format
 
-macOS's built-in `afconvert` tool may not support MP3 encoding. Install FFmpeg for full MP3 encoding support. Alternatively, use AAC or ALAC as the output format.
+The Audio Converter encodes with macOS's built-in `afconvert`, which may not support MP3 encoding. Use AAC or ALAC as the output format, or convert to MP3 with the **Media Converter** with FFmpeg installed (its MP3 output uses FFmpeg).
 
 ### EXIF editor shows "No Image Files"
 
-Ensure you have selected image files (not folders, PDFs, or other file types). The editor only processes files that `CGImageSource` can read.
+Ensure you have selected image files (not folders, PDFs, or other file types). The editor only includes files with the image extensions listed under [Supported Image Formats](#supported-image-formats).
 
 ### PDF merge produces a blank page
 
