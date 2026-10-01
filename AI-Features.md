@@ -52,7 +52,7 @@ Unifyl's AI features run on your Mac using Apple's built-in NaturalLanguage and 
 | **No model downloads** | Nothing is downloaded before the AI features work; they use frameworks that ship with macOS |
 | **Your data stays yours** | The search index and cached summaries are stored in a local SQLite database |
 
-One exception to "nothing leaves the Mac": when **AI Summarize** describes a photo that carries GPS coordinates, Unifyl asks Apple's geocoding service (`CLGeocoder`) for the place name, which sends those coordinates to Apple.
+Photo locations stay on the Mac too: **AI Summarize** shows a GPS-tagged photo's coordinates as written in its EXIF. (Before 2.0 it looked the place name up through Apple's geocoding service, which sent the coordinates to Apple.)
 
 The AI engine is built in the `UnifylAI` package, which contains:
 - `AIEngine` -- central coordinator
@@ -286,7 +286,7 @@ For text and source-code files, PDFs and Office documents, the summary is the **
 
 ### Image Summarization
 
-For images, a one-line description is composed from Vision classification labels (up to three), the place name for GPS-tagged photos (looked up through Apple's geocoding service) and the EXIF date taken — e.g. "Image showing beach, sky, ocean; Lisbon, Portugal; taken on 2024:05:01 14:22:10."
+For images, a one-line description is composed from Vision classification labels (up to three), the coordinates of GPS-tagged photos and the EXIF date taken — e.g. "Image showing beach, sky, ocean; 38.7223°N, 9.1393°W; taken on 2024:05:01 14:22:10." The description is in the app's language; the Vision labels themselves are English.
 
 ### Batch Summarization
 
