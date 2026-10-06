@@ -98,7 +98,7 @@ For key authentication, choose **SSH Key** under Auth and enter the path to your
 | Authentication | Username/password, or Anonymous |
 | Encryption | **Use TLS (https)** checkbox, on by default. When it is off, the sheet warns "Password sent unencrypted" |
 | Features | Browse, upload, download, rename, delete, create directories |
-| Tier | Pro |
+| Tier | Pro, direct download only. The Mac App Store edition cannot run `smbclient` (the sandbox blocks Homebrew's folder); there, connect in Finder (Go ▸ Connect to Server…, `smb://server/share`) and open the share under `/Volumes` |
 
 ### SMB
 
