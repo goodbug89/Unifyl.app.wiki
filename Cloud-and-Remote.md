@@ -85,7 +85,9 @@ Saved connections appear in the Connections sidebar (toggle it with the server i
 | Features | Browse, upload, download, rename, delete, create directories; transfers keep modification times |
 | Tier | Free |
 
-For key authentication, choose **SSH Key** under Auth and enter the path to your private key in **Key file** (or click **Browse**). A new server's host key is accepted automatically on the first connection.
+For key authentication, choose **SSH Key** under Auth and enter the path to your private key in **Key file** (or click **Browse**). A new server's host key is accepted automatically on the first connection. In the Mac App Store edition, pick the key with **Browse** — that edition can only read a file you choose there, and the choice is remembered across relaunches.
+
+If a server's key later changes (after a reinstall, for instance), the connection is refused and the panel says so. If you expected the change, right-click the saved connection, choose **Forget Host Key** and connect again; if you did not, do not connect.
 
 ### WebDAV
 
