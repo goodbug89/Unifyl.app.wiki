@@ -22,7 +22,7 @@ Auto-pilot watches your Downloads folder — and any other folder you add — an
 
 1. **A file arrives** in a watched folder. Files that were already there when you switched Auto-pilot on are left alone (you can ask for them — see *Propose existing files* below).
 2. **It waits for the file to finish.** A file has to stop growing for 3 seconds. Browser downloads in progress (`.crdownload`, `.download`, `.part`, `.partial`) are ignored, and an empty placeholder — Firefox creates the final name empty while it writes — waits until it holds data.
-3. **It works out what the file is and where it fits.** The same on-device classifier and folder profiles that power [AI Organize](AI-Features) compare the file with the folders you already keep things in.
+3. **It works out what the file is and where it fits.** The same on-device classifier and folder profiles that power [AI Organize](AI-Features) compare the file with the folders you already keep things in. Names the English word model cannot read — Korean, Japanese, Chinese, `IMG_4021.HEIC` — are matched on the names themselves: a file goes where the folder's name, or several of the files already in it, look like it. Sharing an extension is not a match by itself.
 4. **It proposes a folder, or stays quiet.** Below 55% confidence there is no proposal. The confidence shown is capped at 95%, and drops when the runner-up folder is close behind.
 5. **You approve** in the Auto-pilot Inbox. The file moves off the main thread; a name that is already taken lands as "name 2". The landing is recorded, so **⌘Z** puts it back exactly.
 
@@ -42,7 +42,7 @@ Each row reads *file → folder*, how well it matches, and why ("6 related file(
 
 | Action | Mouse | Keyboard |
 |---|---|---|
-| Approve one | **Approve** | **↩** on the highlighted row |
+| Approve one | **Approve** | **↩** on the highlighted row (one press, one file — holding it does not repeat) |
 | Dismiss one | **Dismiss** | **⌫** on the highlighted row |
 | Approve or dismiss everything | **Approve All** / **Dismiss All** | — |
 | Close | **Close** | **Esc** |
@@ -62,7 +62,7 @@ Each row reads *file → folder*, how well it matches, and why ("6 related file(
 - **Messenger and browser receive folders** — KakaoTalk, WeChat, LINE, Daou, Whale, Telegram, Slack — are never proposed as destinations.
 - **Watched folders** are never destinations.
 
-**No single folder takes over a batch.** One pass sends at most eight files to the same folder, counting proposals already waiting, so **Approve All** cannot pour a whole download session into the one folder that happens to hold the most documents.
+**No single folder takes over a batch.** One pass sends at most eight files to the same folder, counting proposals already waiting, so **Approve All** cannot pour a whole download session into the one folder that happens to hold the most documents. The files that did not fit are proposed once the inbox has room.
 
 ## How it learns
 
