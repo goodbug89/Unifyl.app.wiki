@@ -6,7 +6,7 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
-## v2.0.0 — RELEASE-DATE
+## v2.0.0 — 2026-10-13
 
 Live on both channels — direct download and the Mac App Store.
 
