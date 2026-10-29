@@ -6,7 +6,7 @@
 
 **Unifyl** is a next-generation, AI-powered dual-pane file manager built natively for macOS. It combines the power-user functionality of Total Commander, the design elegance of ForkLift, and the intelligence of local AI processing into a single, premium file management experience.
 
-> **Latest release:** v2.0.0 (2026-10-13) — **[Auto-pilot](Auto-Pilot): Downloads tidies itself, with your approval.** Unifyl watches Downloads (and any folder you add), proposes a folder for each new file using the on-device AI, and moves nothing until you approve it in the Auto-pilot Inbox — every move is one ⌘Z away. Also new: a quieter, editorial look (the folder you are in is the path bar's title, size and date in monospace), drag files straight out of a ZIP/7z/tar/RAR to Finder, S3 presets for NAVER Cloud, KakaoCloud, Cloudflare R2, Wasabi and DigitalOcean, Help and recent folders in the command palette, and a Help manual rewritten in all 15 languages. Pro is **$24.99** one-time. See [Changelog](Changelog) for the full list.
+> **Latest release:** v2.0.0 (2026-10-31) — **[Auto-pilot](Auto-Pilot): Downloads tidies itself, with your approval.** Unifyl watches Downloads (and any folder you add), proposes a folder for each new file using the on-device AI, and moves nothing until you approve it in the Auto-pilot Inbox — every move is one ⌘Z away. Also new: a quieter, editorial look (the folder you are in is the path bar's title, size and date in monospace), drag files straight out of a ZIP/7z/tar/RAR to Finder, S3 presets for NAVER Cloud, KakaoCloud, Cloudflare R2, Wasabi and DigitalOcean, Help and recent folders in the command palette, and a Help manual rewritten in all 15 languages. Pro is **$24.99** one-time. See [Changelog](Changelog) for the full list.
 
 ---
 
