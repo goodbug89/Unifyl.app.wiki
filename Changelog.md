@@ -14,6 +14,10 @@ Live on both channels — direct download and the Mac App Store.
 - **A quieter, editorial look.** The folder you are in is the path bar's title and never clips; the full path follows in small monospace. Size and date sit in monospace and step back behind the name; the size gauge takes the theme's accent; the toolbar keeps to navigation and the function-key bar is one line of "F5 Copy" pairs. Checked for contrast on every built-in theme.
 - **Drag out of an archive.** Rows inside a ZIP, 7z, tar or RAR drag to Finder, the Desktop or the other panel and are extracted where they land.
 - **S3 service presets** — NAVER Cloud, KakaoCloud, Cloudflare R2, Wasabi, DigitalOcean Spaces — fill in the region and endpoint.
+- **AI reads names and text in any language.** Auto-pilot matches Korean, Japanese and Chinese file names and camera names like `IMG_4021`, which it could not read before. AI search indexes the words of Korean, Japanese and Chinese documents (re-index to pick this up for files indexed earlier), and several search words no longer have to sit side by side. Find Duplicates no longer lists unrelated non-English notes, or large text files with similar names, as duplicates.
+- **SFTP in the Mac App Store edition.** Password login works, an SSH key chosen with Browse keeps working after a relaunch, and the edition no longer offers SMB, which its sandbox cannot run. See [Cloud and Remote](Cloud-and-Remote).
+- **A server whose SFTP key changed can be reached again:** the panel says what happened, and a saved connection's menu has **Forget Host Key**.
+- **One ⌘Z undoes a whole Approve All** in Auto-pilot.
 - **The command palette** opens **Unifyl Help** and lists your most-visited folders as you type.
 - **The Help manual is rewritten for 2.0 in all 15 languages**, with a shortcut list generated from the app itself. Every language now names each feature one way.
 - **The direct download checks for updates once a day again.** Automatic checks had been off since 1.0.3, so installs only found an update through Unifyl ▸ Check for Updates…. An older install needs that one manual check to reach 2.0.

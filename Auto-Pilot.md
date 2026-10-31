@@ -46,7 +46,7 @@ Each row reads *file → folder*, how well it matches, and why ("6 related file(
 | Dismiss one | **Dismiss** | **⌫** on the highlighted row |
 | Approve or dismiss everything | **Approve All** / **Dismiss All** | — |
 | Close | **Close** | **Esc** |
-| Undo a move | — | **⌘Z** |
+| Undo a move, or a whole Approve All | — | **⌘Z** |
 
 - **Propose existing files** asks Auto-pilot about the files that were already in the folder before you switched it on.
 - The line at the bottom reports what happened: "Moved *invoice.pdf* to *Clients* — ⌘Z undoes it", or why a move failed. A move that fails stays in the inbox with the reason, so you can fix the cause and approve it again. **Approve All** reports how many moved.
