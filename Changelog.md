@@ -6,6 +6,10 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.1 — 2026-11-12
+
+- **Memory no longer grows the longer Unifyl stays open.** Each file list stayed in memory after the panel was rebuilt, with every row it had shown, so a session left open for days could reach gigabytes (one two-week session reached 19 GB; 2.0.0 sat at 619 MB after two days). Replaced lists are now freed.
+
 ## v2.0.0 — 2026-10-31
 
 Live on both channels — direct download and the Mac App Store.
