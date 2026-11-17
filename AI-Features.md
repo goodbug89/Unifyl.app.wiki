@@ -14,7 +14,7 @@ Unifyl's AI features run on your Mac using Apple's built-in NaturalLanguage and 
    - [Using Semantic Search](#using-semantic-search)
    - [Search Blending](#search-blending)
    - [Indexing](#indexing)
-3. [AI Auto-Classify](#ai-auto-classify)
+3. [AI Category Tags](#ai-category-tags)
    - [How Classification Works](#how-classification-works)
    - [Using AI Classify](#using-ai-classify)
    - [Organization Recommendations](#organization-recommendations)
@@ -28,7 +28,7 @@ Unifyl's AI features run on your Mac using Apple's built-in NaturalLanguage and 
    - [Using AI Rename](#using-ai-rename)
 6. [Duplicate Intelligence](#duplicate-intelligence)
    - [Find Duplicate Files](#find-duplicate-files)
-   - [Enhanced Duplicate Scan](#enhanced-duplicate-scan)
+   - [Find Similar Files](#find-similar-files)
    - [Multi-Signal Scoring](#multi-signal-scoring)
    - [Keep Best Advisor](#keep-best-advisor)
 7. [File Summarization](#file-summarization)
@@ -117,9 +117,9 @@ There is no automatic background indexing. If the index cannot be saved to its n
 
 ---
 
-## AI Auto-Classify
+## AI Category Tags
 
-AI Auto-Classify looks at the files you marked (or the file under the cursor), assigns each a category and suggests topic tags for it.
+AI Category Tags looks at the files you marked (or the file under the cursor), assigns each a category and suggests topic tags for it.
 
 ### How Classification Works
 
@@ -134,18 +134,18 @@ Each result shows the category, the suggested tags and a confidence (80% for fil
 ### Using AI Classify
 
 1. **Select files** in the file list
-2. **Menu**: **Search ▸ AI Auto-Classify…**
+2. **Menu**: **Search ▸ AI Category Tags…**
 3. Click **Start Analysis**; results appear file by file
 4. **Choose**: files above 60% confidence are pre-selected; use **Select All** / **Deselect All** or the checkboxes
 5. **Apply Tags** writes the suggested tags to the selected files as macOS Finder tags, replacing their existing tags
 
 The **Classify** tab of the AI Search window offers the same analysis (**Classify Selected**, then **Apply Tags** per file).
 
-AI Auto-Classify does not move files. For folder restructuring, see Organization Recommendations below.
+AI Category Tags does not move files. For folder restructuring, see Organization Recommendations below.
 
 ### Organization Recommendations
 
-**Search ▸ AI Organize…** analyses the folder shown in the active pane and lists suggestions, most important first:
+**Search ▸ AI Folder Suggestions…** analyses the folder shown in the active pane and lists suggestions, most important first:
 
 - Group a crowded flat folder into subfolders by file type
 - Move misplaced files to a better folder
@@ -162,7 +162,7 @@ Smart Tagging generates tags from file contents and writes them as macOS Finder 
 
 ### NLP Keyword Extraction
 
-Tags come from the same analysis as AI Auto-Classify:
+Tags come from the same analysis as AI Category Tags:
 
 1. **Natural Language framework**: Apple's tagger finds names of people, organizations and places, then frequent nouns, in the file name and the first 2 KB of text
 2. **Code files**: a language tag is added
@@ -243,9 +243,9 @@ Two tools find duplicates beyond simple byte comparison. Both compare only files
 
 Mark files and **Delete Selected**, or use **Keep Newest, Delete Others**; removed files go to the Trash.
 
-### Enhanced Duplicate Scan
+### Find Similar Files
 
-**Search ▸ Enhanced Duplicate Scan…** scores every same-size pair in the active folder (see [Multi-Signal Scoring](#multi-signal-scoring)) and groups pairs into clusters:
+**Search ▸ Find Similar Files…** scores every same-size pair in the active folder (see [Multi-Signal Scoring](#multi-signal-scoring)) and groups pairs into clusters:
 
 - **Filter** by **Exact Hash**, **Visual**, **Content** or **Mixed**
 - **Min Confidence** slider (50–100%)
@@ -332,10 +332,10 @@ There are no fields for API keys, model downloads, processing priority, index lo
 | Feature | Tier |
 |---------|------|
 | Semantic Search | Pro |
-| AI Auto-Classify | Pro |
+| AI Category Tags | Pro |
 | Smart Tagging | Pro |
 | AI Rename | Pro |
-| Find Duplicate Files / Enhanced Duplicate Scan | Pro |
+| Find Duplicate Files / Find Similar Files | Pro |
 | File Summarization | Pro |
 | Natural Language Commands | Pro |
 | Organization Recommendations | Pro |

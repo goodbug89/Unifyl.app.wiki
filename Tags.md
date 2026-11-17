@@ -24,7 +24,7 @@ Unifyl reads and writes macOS native Finder tags. Tags show in the file list, ca
 - [AI Smart Tagging](#ai-smart-tagging)
   - [How AI Tagging Works](#how-ai-tagging-works)
   - [Reviewing and Applying Tags](#reviewing-and-applying-tags)
-  - [AI Auto-Classify](#ai-auto-classify)
+  - [AI Category Tags](#ai-category-tags)
 - [Tag Sync and Compatibility](#tag-sync-and-compatibility)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Tips and Best Practices](#tips-and-best-practices)
@@ -220,9 +220,9 @@ AI tags are never applied automatically. The **Smart Tags** sheet lists each fil
 
 **Apply to Files** writes exactly the tags shown for each file, **replacing** any tags the file already had. If a volume does not accept tags, the sheet stays open and reports how many files could not be tagged.
 
-### AI Auto-Classify
+### AI Category Tags
 
-**Search ▸ AI Auto-Classify…** (Pro) runs the same analysis and adds a file category. Click **Start Analysis**, review the results (files above 60% confidence are pre-selected), then **Apply Tags**. As with Smart Tagging, applying replaces the file's existing tags with the suggested ones.
+**Search ▸ AI Category Tags…** (Pro) runs the same analysis and adds a file category. Click **Start Analysis**, review the results (files above 60% confidence are pre-selected), then **Apply Tags**. As with Smart Tagging, applying replaces the file's existing tags with the suggested ones.
 
 ---
 

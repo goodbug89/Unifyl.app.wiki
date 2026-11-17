@@ -6,6 +6,21 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.2 — 2026-11-17
+
+Direct download today; the Mac App Store build follows once review finishes.
+
+- **SFTP downloads and uploads work.** Every transfer failed with "No such file or directory" — only browsing worked. The remote path was sent to `scp` in shell quotes, and the `scp` in current macOS takes the quotes as part of the name. Names with spaces, quotes, `*`, `?` and `[` now transfer as themselves.
+- **A remote panel's path bar stays on the server.** Clicking a parent folder, or typing a path, on an SFTP or cloud panel opened that path on the Mac and dropped the connection.
+- **Forget Host Key works in the Mac App Store edition**, so a server whose key has changed can be reached again.
+- **S3.** A space pasted after the region no longer crashes the app; deleting or copying a folder finishes and acts on that folder only.
+- **Tool windows follow the theme.** With a dark theme on a light system, Settings, Multi-Rename, the Theme Editor, alerts and menus were drawn light.
+- **Auto-pilot** proposes files that arrived while Unifyl was closed, counts Dismiss All as one "no" per kind of file, and has **Ask About Every Kind Again** in Settings ▸ General ▸ Auto-pilot. It stops watching when Pro is no longer active and never proposes a package (an app, an `.rtfd`) as a destination.
+- **Three commands are named for what they do.** AI Auto-Classify is **AI Category Tags**, AI Organize is **AI Folder Suggestions**, and Enhanced Duplicate Scan is **Find Similar Files**.
+- **Previews.** The video preview stops when you move to another file; thumbnail view holds far less memory; the preview pane's folder size no longer walks into Photos, Music or another app's data.
+- **About a hundred labels that were English in every language are translated** — the Multi-Rename rule editor, the Theme Editor's colour names, Media Info, table column titles, the delete confirmations for a server and for online-only cloud files.
+- **Smaller fixes.** The path bar's sibling-folder menus load in the background; Settings ▸ General lists your shortcuts as they are bound; Advanced Search's last button is Show in Panel; the line under a short file list no longer says that nothing matches the other pane.
+
 ## v2.0.1 — 2026-11-12
 
 - **Memory no longer grows the longer Unifyl stays open.** Each file list stayed in memory after the panel was rebuilt, with every row it had shown, so a session left open for days could reach gigabytes (one two-week session reached 19 GB; 2.0.0 sat at 619 MB after two days). Replaced lists are now freed.

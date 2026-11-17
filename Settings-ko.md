@@ -307,7 +307,7 @@ Mac App Store 판에서는 이 탭에 "플러그인은 Direct Distribution 버�
 | **File** | 35 | New Tab, Rename, Copy (F5), Move (F6), Compress to ZIP, Get Info |
 | **Edit** | 22 | Undo File Operation, Copy Files, Select All, Invert Selection, Clipboard History |
 | **Navigate** | 1 | Disconnect Remote |
-| **AI** | 7 | AI Rename…, AI Auto-Classify…, AI Summarize… |
+| **AI** | 7 | AI Rename…, AI Category Tags…, AI Summarize… |
 | **Tools** | 15 | Statistics…, Checksum, Hex Editor, Log Viewer, EXIF Editor |
 | **View** | 20 | Toggle Hidden Files, Sort by Name, Preview Panel, Thumbnail Grid, Brief View |
 | **General** | 1 | Restart Unifyl |

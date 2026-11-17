@@ -208,7 +208,7 @@ Each row has two action buttons:
 
 ## Duplicate File Finder
 
-Unifyl provides two duplicate finders, both in the **Search** menu: **Find Duplicate Files…** (`Cmd+Shift+U`) and **Enhanced Duplicate Scan…**. Both scan the active panel's current folder.
+Unifyl provides two duplicate finders, both in the **Search** menu: **Find Duplicate Files…** (`Cmd+Shift+U`) and **Find Similar Files…**. Both scan the active panel's current folder.
 
 ### Standard Duplicate Finder
 
@@ -223,7 +223,7 @@ Select a group to see its files and tick the ones to remove. **Keep Newest, Dele
 
 ### Enhanced Duplicate Finder (AI)
 
-The enhanced duplicate finder (`EnhancedDuplicateView`, **Search ▸ Enhanced Duplicate Scan…**) uses analysis from the UnifylAI package. It opens as a sheet and scans on first open; **Scan** runs it again.
+The enhanced duplicate finder (`EnhancedDuplicateView`, **Search ▸ Find Similar Files…**) uses analysis from the UnifylAI package. It opens as a sheet and scans on first open; **Scan** runs it again.
 
 **Multi-Signal Scoring** (`MultiSignalScorer`) combines, per pair of files:
 - SHA-256 content hash match for exact duplicates

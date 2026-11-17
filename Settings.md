@@ -306,7 +306,7 @@ The search field matches the command name, the category name, or the shortcut as
 | **File** | 35 | New Tab, Rename, Copy (F5), Move (F6), Compress to ZIP, Get Info |
 | **Edit** | 22 | Undo File Operation, Copy Files, Select All, Invert Selection, Clipboard History |
 | **Navigate** | 1 | Disconnect Remote |
-| **AI** | 7 | AI Rename…, AI Auto-Classify…, AI Summarize… |
+| **AI** | 7 | AI Rename…, AI Category Tags…, AI Summarize… |
 | **Tools** | 15 | Statistics…, Checksum, Hex Editor, Log Viewer, EXIF Editor |
 | **View** | 20 | Toggle Hidden Files, Sort by Name, Preview Panel, Thumbnail Grid, Brief View |
 | **General** | 1 | Restart Unifyl |

@@ -92,7 +92,7 @@ Unifyl is available in two tiers: **Free** and **Pro**. The Free tier provides c
 | Feature | Free | Pro |
 |---------|:----:|:---:|
 | Semantic Search | - | Yes |
-| AI Auto-Classify | - | Yes |
+| AI Category Tags | - | Yes |
 | AI Rename | - | Yes |
 | Duplicate Detector | - | Yes |
 | Smart Tagging (NLP) | - | Yes |

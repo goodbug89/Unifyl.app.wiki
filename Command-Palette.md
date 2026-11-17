@@ -283,13 +283,13 @@ The palette's groups and the commands in each. A shortcut is listed where the co
 | Command | Shortcut |
 |---------|----------|
 | AI Semantic Search | Opt+Cmd+S |
-| AI Auto-Classify | — |
+| AI Category Tags | — |
 | AI Smart Rename | — |
 | AI Smart Tagging | — |
 | AI Natural Language Command | — |
 | AI Summarize | — |
-| AI Organize | — |
-| Enhanced Duplicate Scan | — |
+| AI Folder Suggestions | — |
+| Find Similar Files | — |
 
 ---
 
