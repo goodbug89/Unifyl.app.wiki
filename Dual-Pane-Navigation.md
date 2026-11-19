@@ -279,7 +279,7 @@ Press `Ctrl+Q` again to turn preview mode off and bring back the panel's file li
 | **Text and code** (TXT, XML, YAML, Swift, Python, etc.) | Syntax-highlighted text preview |
 | **Markdown, JSON, CSV/TSV, plist, HTML** | Rendered or structured preview |
 | **PDFs** | PDF rendering |
-| **Office and iWork documents**, **HWPX** | Document preview |
+| **Office and iWork documents**, **HWP / HWPX** | Document preview |
 | **Videos** (MP4, MOV, AVI, MKV, WebM, M4V) | Video player |
 | **Archives** | Contents listing |
 | **3D models, SQLite databases, fonts** | Model viewer, table browser, font sample |

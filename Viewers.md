@@ -102,7 +102,7 @@ The F3 viewer picks a renderer from the file's extension (and, for files without
 | `.ttf`, `.otf`, `.woff`, `.woff2` | Font specimen |
 | `.stl`, `.obj`, `.usdz`, `.dae`, `.scn` | 3D model |
 | Archives (`.zip`, `.7z`, `.tar`, `.gz`, `.rar`, …) | Archive listing |
-| `.hwpx` | Document text |
+| `.hwp`, `.hwpx` | The document as laid-out pages |
 | Anything else | macOS Quick Look view embedded in the window |
 
 A small colored badge in the toolbar shows the detected format (for example "Swift", "JPEG", "SQLite").
@@ -161,7 +161,7 @@ The viewer generates a strip of thumbnails across the video. Click a thumbnail t
 | **Fonts** | Specimen of the font at several sizes, with an editable sample text |
 | **3D models** | Interactive SceneKit view with vertex and face counts |
 | **Archives** | Listing of the entries with a summary ("N files, N folders — size") |
-| **HWPX** | The document's text |
+| **HWP / HWPX** | The document as pages — tables, pictures, text boxes, fonts and colours (2.0.3). A password-protected document shows the short preview text it carries |
 
 ### Everything Else
 

@@ -6,6 +6,21 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.3 — 2026-11-20
+
+Direct download today; the Mac App Store build follows once review finishes.
+
+- **Hancom documents preview as documents.** The viewer (F3) and the preview pane draw `.hwp` and `.hwpx` the way they were written: pages on paper-sized sheets, tables with borders, shading and merged cells, pictures, text boxes, fonts, colours, numbering and footnotes. The older binary `.hwp` showed only an icon before. No Hancom Office is needed and nothing is converted or written to disk. Not drawn: headers and footers, lines and freehand shapes, WMF/EMF pictures and OLE objects (a frame holds their place), multi-column layout.
+- **Unifyl opens at once while a cloud provider is busy.** Launch restored every remembered folder permission before showing a window; with a provider re-syncing and a hundred such folders inside it, no window appeared for minutes.
+- **Hex Editor, EXIF Editor, Git History and Find Duplicate Files open again.** Choosing any of the four quit Unifyl before its window appeared.
+- **A short folder no longer hides its first rows under the column header** on macOS 26.
+- **Themes.** macOS (Automatic) follows the Mac again after a dark theme; Thumbnail and Brief view follow the theme; the panes return to equal width after Panels Above Each Other.
+- **Errors and status messages are in your language.** About 200 strings were English in all fifteen languages — "Copy failed", every archive error, the progress heading, Undo's confirmations. And a failure is no longer shown in green: seven tools chose the colour by looking for the English word "Error".
+- **Sizes agree between tools.** Get Info shows a folder's size and its size on disk; both duplicate tools count what deleting frees.
+- **Reclaim Space no longer lists apps you use every day as unused.** It read the date on the app's folder, which launching does not change.
+- **Media Info reads pictures**; Reveal in Opposite Panel puts the cursor on the file; Folder History lists each folder once; palette commands with nothing to act on say why; `/` no longer lists a second "Macintosh HD".
+- **Layout.** Regex Rename's presets, Go to Folder, AI Folder Suggestions, Find Large Files, Manage Automations, Manage Plugins, the path bar, the status bar, the Folder Heatmap legend and the EXIF Editor no longer cut or float their contents.
+
 ## v2.0.2 — 2026-11-17
 
 Direct download today; the Mac App Store build follows once review finishes.

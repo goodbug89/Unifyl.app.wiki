@@ -279,7 +279,7 @@ Unifyl은 워크스페이스 상태를 자동으로 저장하고 다음 실행 �
 | **텍스트와 코드** (TXT, XML, YAML, Swift, Python 등) | 구문 강조 텍스트 프리뷰 |
 | **Markdown, JSON, CSV/TSV, plist, HTML** | 렌더링 또는 구조화된 프리뷰 |
 | **PDF** | PDF 렌더링 |
-| **Office·iWork 문서**, **HWPX** | 문서 프리뷰 |
+| **Office·iWork 문서**, **HWP / HWPX** | 문서 프리뷰 |
 | **비디오** (MP4, MOV, AVI, MKV, WebM, M4V) | 비디오 플레이어 |
 | **아카이브** | 내용 목록 |
 | **3D 모델, SQLite 데이터베이스, 글꼴** | 모델 뷰어, 테이블 브라우저, 글꼴 견본 |
