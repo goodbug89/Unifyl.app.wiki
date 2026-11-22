@@ -6,6 +6,15 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.4 — 2026-11-22
+
+Direct download today; the Mac App Store build follows once review finishes.
+
+- **Unifyl no longer quits on macOS 14 and 15 while you browse.** A few seconds after you began moving between folders the app could close ("quit unexpectedly"). macOS 14 and 15 sometimes draw part of a window off the main thread, and a runtime check in the path bar mistook that for a bug. Reported by a user on an M4 MacBook Air with macOS 15.7.7 — thank you.
+- **Document Versions.** When a document exists in several versions on your Mac, the newest gets a green tick in the file list; on an older one the status bar says where the newer one is and when it was saved. **Search ▸ Show Document Versions** lists every version Unifyl has seen, newest first, with how many lines each one added and removed. **Compare with Older Version** puts two side by side; **Keep Newest…** moves the older ones to the Trash, and one ⌘Z brings them all back. Versions are told by what the documents say — Hancom `.hwp`/`.hwpx`, Word, Excel, PowerPoint, PDF and text — so `report_final.hwp` and `report_261105.hwp` are found to be one document, and the date saved inside the file decides which is newest. Free for everyone; nothing leaves your Mac. Not read: online-only cloud files, the text of `.xls` and `.ppt`.
+- **The preview's Hex tab** shows its offset column and fits a narrow panel. Viewing bytes is free; editing them is part of Pro, as in Tools ▸ Hex Editor.
+- **Compare (text)** fills its window instead of drawing a narrow block in the middle.
+
 ## v2.0.3 — 2026-11-20
 
 Direct download today; the Mac App Store build follows once review finishes.
