@@ -6,6 +6,13 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.5 — 2026-11-23
+
+A stability update for macOS 14 and 15; Direct download and Mac App Store.
+
+- **The last places where Unifyl could quit on macOS 14 and 15.** 2.0.4 removed the runtime check behind the browsing crash from the app itself; the same check was still in the file list and the other built-in libraries — clicks, typing, drags, drawing, Quick Look and the context menu. Each could close the app the same way. A release build now carries none, and the release scripts refuse one that does. Checked on macOS 15.7.7: every menu item and palette command, run one after another.
+- **Icons that were blank on macOS 14** show again: Git History in the command palette, the EXIF Editor's empty state, and AI Folder Suggestions' "No Recommendations".
+
 ## v2.0.4 — 2026-11-22
 
 Direct download today; the Mac App Store build follows once review finishes.
