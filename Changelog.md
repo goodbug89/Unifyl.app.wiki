@@ -6,6 +6,21 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.6 — 2026-11-28
+
+Direct download today; the Mac App Store build follows once review finishes.
+
+- **HTML and SVG previews no longer run the file's scripts or load anything from the internet**, so a file someone sent you can't report that you opened it. The preview can't navigate away either.
+- **The terminal's `$F`, `$S` and other variables are safe inside quotes** (Direct download). Typed inside quotes, as in `open "$F"`, a file named `x$(command).txt` used to run the command. A file name is no longer part of the command text at all: the values are set as shell variables at the start of the command, and `$F` refers to one. See [Developer Tools](Developer-Tools#variable-insertion).
+- **Big files on external and network drives.** Compare Directories, Folder Sync's checksum mode, Reclaim Space, the diff heatmap, File Split/Merge, the binary diff, File X-Ray and the preview's file-type check read whole files where a stream or a few bytes would do; on a USB or network volume, comparing two 3 GB files took 6.4 GB of memory. They now read in pieces (9 MB for the same pair). Merging split parts onto a full disk no longer quits the app.
+- **The preview's Hex view follows the cursor.** It kept showing the first file's bytes under the next file's name. A Pro user with unsaved byte edits is asked before the cursor moves on.
+- **"1 lines added", "1 items", "1 files".** Counts use the singular where the language has one, in all 15 languages, including Russian's and Arabic's several forms, and follow the language Unifyl is shown in rather than the Mac's region.
+- **Tools ▸ Automation has its six built-in automations** (Direct download). They never appeared before, and three of them would have failed on their first run. Convert Images to WebP is now Convert Images to HEIC, because macOS can't write WebP.
+- **Moving a file off a read-only disk** is refused up front with the disk's name, and a failed move no longer leaves a copy behind.
+- **Select by Pattern:** `*.*` now means every file, including `Makefile` and `README`, and `*.` means files without an extension, as in Total Commander.
+- **Settings ▸ General ▸ Show path bar** and the Tips window's **Don't show tips at launch** now work.
+- Also: Amazon S3 requests are signed for the right query string; FTP names with double spaces open; Find Duplicates no longer offers two unreadable files as duplicates; text encoding conversion accepts UTF-16; "1024.0 KB" reads "1.0 MB"; an SMB name containing ";" is refused instead of running as extra commands (Direct download); a 100,000-item folder lists in 1.9 s instead of 2.3 s.
+
 ## v2.0.5 — 2026-11-23
 
 A stability update for macOS 14 and 15; Direct download and Mac App Store.

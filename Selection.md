@@ -188,6 +188,8 @@ item in the active panel matching a Total Commander-style mask.
 | `*.txt` | every `.txt` file |
 | `*.txt;*.doc` | either extension — masks split on `;`, `,` or space are OR'd |
 | `report*` | names starting with `report` |
+| `*.*` | every file, with or without an extension |
+| `*.` | files with no extension (`Makefile`, `README`) |
 | `*.* \| *.bak;*.tmp` | everything **except** `.bak` and `.tmp` — `\|` splits include from exclude |
 
 Matching is case-insensitive. A toast reports how many items the mask matched, so a mask that hits nothing is

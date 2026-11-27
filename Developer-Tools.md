@@ -51,16 +51,16 @@ The terminals are not available in the Mac App Store edition.
 
 ### Variable Insertion
 
-The `TerminalVariableExpander` replaces special `$` tokens in your command input before execution. All path values are automatically shell-escaped using single quotes with proper escaping of embedded quotes.
+Before a command runs, Unifyl replaces these `$` tokens. A file name never becomes part of the command text: each value is set as a shell variable at the start of the command, and the token refers to that variable. The shell doesn't parse a variable's value again, so a name like `x$(rm -rf ~).txt` stays a name whether you write `$F`, `"$F"`, `'$F'` or `"$(basename $F)"`.
 
 | Variable | Meaning | Example Value |
 |----------|---------|---------------|
-| `$F` | Full path of the current (cursor) file | `'/Users/me/Documents/report.pdf'` |
-| `$D` | Current directory path | `'/Users/me/Documents'` |
-| `$S` | Space-separated list of all selected file paths | `'/Users/me/a.txt' '/Users/me/b.txt'` |
-| `$f` | Filename only (with extension) | `'report.pdf'` |
-| `$n` | Filename without extension | `'report'` |
-| `$e` | File extension only | `'pdf'` |
+| `$F` | Full path of the current (cursor) file | `/Users/me/Documents/report.pdf` |
+| `$D` | Current directory path | `/Users/me/Documents` |
+| `$S` | All selected file paths, one argument each | `/Users/me/a.txt`, `/Users/me/b.txt` |
+| `$f` | Filename only (with extension) | `report.pdf` |
+| `$n` | Filename without extension | `report` |
+| `$e` | File extension only | `pdf` |
 
 #### Usage Examples
 
@@ -83,12 +83,10 @@ ffmpeg -i $F $D/$n.mp4
 
 #### How Variable Expansion Works
 
-The expander uses a single-pass replacement algorithm to prevent double-expansion:
-
-1. At each character position the tokens are checked in a fixed order (`$S`, `$F`, `$D`, `$f`, `$n`, `$e`)
-2. When a `$` token matches, it is replaced with the expanded value
-3. The scan continues after the replacement, not re-scanning expanded content
-4. If there is no file under the cursor, `$F`, `$f`, `$n` and `$e` expand to an empty string
+1. At each character position the tokens are checked in a fixed order (`$S`, `$F`, `$D`, `$f`, `$n`, `$e`). A token after a backslash (`\$F`) is left alone.
+2. A matched token becomes a reference to a shell variable that holds the value, in the form the surrounding quotes need: on its own, inside `"…"` or inside `'…'`. It always expands to exactly that path, spaces and all.
+3. The values are assigned once, single-quoted, before the command: `cp $F /tmp` runs as `__unifyl_F='/Users/me/report.pdf'; cp "${__unifyl_F}" /tmp`.
+4. If there is no file under the cursor, `$F`, `$f`, `$n` and `$e` expand to nothing; with nothing selected, so does `$S`.
 
 ### Shell and Working Directory
 
