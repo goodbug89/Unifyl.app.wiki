@@ -6,6 +6,21 @@ For the full engineering-detail changelog (commit-level), see [CHANGELOG.md](htt
 
 ---
 
+## v2.0.7 — 2026-12-06
+
+Direct download today; the Mac App Store build follows once review finishes.
+
+- **A file you overwrite goes to the Trash, and ⌘Z brings it back.** F5, F6, ⌘D, drag and drop, paste, downloads and Folder Sync replaced files for good or left the old version in the Trash after undo. Now the new copy is written in full first, the old one goes to the Trash, and ⌘Z puts it back. On a disk without a Trash, replacing a folder is refused instead.
+- **A copy that fails or is cancelled leaves no cut-off file** under the real name, and no hidden temporary copy.
+- **Cancel in the "already exists" dialog** stops the whole copy or move; Escape means Cancel. Paste, drag and drop, downloads, uploads and drops into archives and server folders now ask too.
+- **Only files matching** in the F5/F6 sheet: type `*.jpg;*.png` (exclusions after `|`) and only those are copied or moved, inside selected folders too, keeping their structure. **Add to Queue** runs the operation in the background.
+- **View ▸ Show Only Marked (⌃⌥M)** narrows the list to the marked files.
+- **Copying unmarks what was copied**, as in Total Commander; skipped and failed files stay marked. **The cursor stays on its file** after a delete or move.
+- **Size, Date Modified and Kind** read at a glance: 1 GB+ in orange, "Today 9:41", a colour dot per file type. Settings ▸ General ▸ "Richer size, date and kind columns".
+- **Archives.** A folder holding one file came out of an archive as a file (since April). Names with `[`, `*` or `?` were read as patterns and deleted other entries. Moving or renaming a folder in a ZIP left the old one behind. Deleting thousands of entries at once quit the app. A failed TAR rewrite could lose the whole archive. Renaming onto an existing entry replaced it. Extract Here ▸ Replace trashed whole folders. All fixed; moving out of an archive and copying into one can be undone.
+- **Copying a folder lost a subfolder next to a symbolic link** (an app bundle kept 92 of 213 files). Copies now keep permissions, tags and dates, and TAR stores relative paths instead of your account name.
+- Also: verify-after-move runs; a speed-limited copy no longer quits when the disk goes away; Shift+F8 inside an archive no longer deletes a real file beside it; marked names are readable on the cursor row in Nord, Solarized and Gruvbox; the seven tag commands in the palette are translated.
+
 ## v2.0.6 — 2026-11-28
 
 Direct download today; the Mac App Store build follows once review finishes.
